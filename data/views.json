@@ -1,0 +1,2630 @@
+{
+ "_about": "What the camera sees, read by crates/core/src/game.rs: the room's cameras and layers (the room is data/room.json, in millimetres), and Puddleglen's places and casts (data/places.json and data/cast.json, in the characters' units). Presentation numbers only; the rules are the core's. hands is the play view (T9: the monitor fills most of it, the keys and fingers below); eyes is the wider view for the title and the endings.",
+ "room": {
+  "w": 1600,
+  "h": 900,
+  "light": [
+   30,
+   90,
+   -40
+  ],
+  "ambient": 78,
+  "diffuse": 26,
+  "ink": "ink",
+  "ink_permille": 22,
+  "cameras": {
+   "hands": {
+    "eye": [
+     0,
+     1120,
+     -60
+    ],
+    "target": [
+     0,
+     920,
+     740
+    ],
+    "fov": 58
+   },
+   "eyes": {
+    "eye": [
+     0,
+     1240,
+     -360
+    ],
+    "target": [
+     0,
+     920,
+     620
+    ],
+    "fov": 60
+   },
+   "lean": {
+    "eye": [
+     0,
+     1060,
+     140
+    ],
+    "target": [
+     0,
+     1040,
+     740
+    ],
+    "fov": 58
+   },
+   "phone": {
+    "eye": [
+     -360,
+     1060,
+     330
+    ],
+    "target": [
+     -360,
+     752,
+     452
+    ],
+    "fov": 34
+   }
+  },
+  "back": [
+   "wall",
+   "decor",
+   "desk",
+   "back",
+   "monitor"
+  ],
+  "front": [
+   "front",
+   "keyboard",
+   "hands"
+  ],
+  "tap": {
+   "down_ms": 90,
+   "gap_ms": 120,
+   "least": 3,
+   "most": 6,
+   "lit": "gold",
+   "dip": 6
+  },
+  "left_keys": "QWERTASDFGZXCVB",
+  "sound": {
+   "_about": "The click-clack (AG-Q12): quiet, one short click per tap.",
+   "wave": "square",
+   "hz": 1900,
+   "gain": 0.03,
+   "floor": 0.0001,
+   "seconds": 0.03
+  },
+  "phone": {
+   "_about": "The phone on the desk (tools/world/make_world.py): its top's centre, width and depth, in millimetres.",
+   "centre": [
+    -360,
+    752,
+    440
+   ],
+   "w": 100,
+   "d": 190
+  }
+ },
+ "world": {
+  "w": 1000,
+  "h": 600,
+  "light": [
+   45,
+   80,
+   55
+  ],
+  "ambient": 50,
+  "diffuse": 45,
+  "ink": "pgInk",
+  "ink_permille": 35,
+  "shadow": "pgPineDark"
+ },
+ "places": {
+  "square": {
+   "sky": "pgSky",
+   "ground": "pgGrassB",
+   "horizon_pct": 38,
+   "eye": [
+    -585,
+    409,
+    -1330
+   ],
+   "target": [
+    150,
+    150,
+    0
+   ],
+   "fov": 30,
+   "props": [
+    {
+     "id": "path",
+     "at": [
+      200,
+      0,
+      0
+     ],
+     "yaw": 0
+    },
+    {
+     "id": "tower",
+     "at": [
+      1700,
+      0,
+      700
+     ],
+     "yaw": 0
+    },
+    {
+     "id": "wall",
+     "at": [
+      1650,
+      0,
+      -100
+     ],
+     "yaw": 0
+    },
+    {
+     "id": "tower",
+     "at": [
+      1700,
+      0,
+      -900
+     ],
+     "yaw": 0,
+     "scale": 80
+    },
+    {
+     "id": "pine",
+     "at": [
+      -500,
+      0,
+      1300
+     ],
+     "yaw": 0
+    },
+    {
+     "id": "pine",
+     "at": [
+      900,
+      0,
+      1500
+     ],
+     "yaw": 0,
+     "scale": 80
+    },
+    {
+     "id": "tree",
+     "at": [
+      -1100,
+      0,
+      700
+     ],
+     "yaw": 0
+    },
+    {
+     "id": "mailbox",
+     "at": [
+      -200,
+      0,
+      520
+     ],
+     "yaw": 0
+    },
+    {
+     "id": "bush",
+     "at": [
+      1100,
+      0,
+      -700
+     ],
+     "yaw": 0
+    },
+    {
+     "id": "pine",
+     "at": [
+      700,
+      0,
+      -1300
+     ],
+     "yaw": 0
+    }
+   ]
+  },
+  "gate": {
+   "sky": "pgSky",
+   "ground": "pgGrassA",
+   "horizon_pct": 36,
+   "eye": [
+    -585,
+    409,
+    -1330
+   ],
+   "target": [
+    150,
+    150,
+    0
+   ],
+   "fov": 30,
+   "props": [
+    {
+     "id": "path",
+     "at": [
+      300,
+      0,
+      0
+     ],
+     "yaw": 0
+    },
+    {
+     "id": "stone",
+     "at": [
+      900,
+      0,
+      450
+     ],
+     "yaw": 10
+    },
+    {
+     "id": "stone",
+     "at": [
+      900,
+      0,
+      -450
+     ],
+     "yaw": -10
+    },
+    {
+     "id": "pine",
+     "at": [
+      1500,
+      0,
+      900
+     ],
+     "yaw": 0
+    },
+    {
+     "id": "pine",
+     "at": [
+      1700,
+      0,
+      -700
+     ],
+     "yaw": 0
+    },
+    {
+     "id": "pine",
+     "at": [
+      -300,
+      0,
+      1300
+     ],
+     "yaw": 0,
+     "scale": 90
+    },
+    {
+     "id": "mushroom",
+     "at": [
+      300,
+      0,
+      -700
+     ],
+     "yaw": 0
+    },
+    {
+     "id": "bush",
+     "at": [
+      -600,
+      0,
+      -600
+     ],
+     "yaw": 0
+    },
+    {
+     "id": "rock",
+     "at": [
+      600,
+      0,
+      900
+     ],
+     "yaw": 0
+    }
+   ]
+  },
+  "lure": {
+   "sky": "pgSkyLow",
+   "ground": "pgGrassC",
+   "horizon_pct": 36,
+   "eye": [
+    -585,
+    409,
+    -1330
+   ],
+   "target": [
+    150,
+    150,
+    0
+   ],
+   "fov": 30,
+   "props": [
+    {
+     "id": "stone",
+     "at": [
+      800,
+      0,
+      500
+     ],
+     "yaw": 10
+    },
+    {
+     "id": "stone",
+     "at": [
+      850,
+      0,
+      -500
+     ],
+     "yaw": -10
+    },
+    {
+     "id": "stone",
+     "at": [
+      1100,
+      0,
+      0
+     ],
+     "yaw": 0
+    },
+    {
+     "id": "sign",
+     "at": [
+      600,
+      0,
+      -300
+     ],
+     "yaw": 90
+    },
+    {
+     "id": "pine",
+     "at": [
+      1600,
+      0,
+      900
+     ],
+     "yaw": 0
+    },
+    {
+     "id": "pine",
+     "at": [
+      -400,
+      0,
+      1200
+     ],
+     "yaw": 0
+    },
+    {
+     "id": "rock",
+     "at": [
+      -500,
+      0,
+      -700
+     ],
+     "yaw": 0
+    }
+   ]
+  },
+  "hollow": {
+   "sky": "pgSkyLow",
+   "ground": "pgMoss",
+   "horizon_pct": 34,
+   "eye": [
+    -640,
+    440,
+    -1400
+   ],
+   "target": [
+    200,
+    160,
+    0
+   ],
+   "fov": 32,
+   "props": [
+    {
+     "id": "pond",
+     "at": [
+      1100,
+      0,
+      800
+     ],
+     "yaw": 0
+    },
+    {
+     "id": "lily",
+     "at": [
+      1000,
+      0,
+      700
+     ],
+     "yaw": 0
+    },
+    {
+     "id": "lily",
+     "at": [
+      1250,
+      0,
+      900
+     ],
+     "yaw": 0
+    },
+    {
+     "id": "rock",
+     "at": [
+      1500,
+      0,
+      -600
+     ],
+     "yaw": 0,
+     "scale": 160
+    },
+    {
+     "id": "mushroom",
+     "at": [
+      -300,
+      0,
+      800
+     ],
+     "yaw": 0
+    },
+    {
+     "id": "mushroom",
+     "at": [
+      400,
+      0,
+      -800
+     ],
+     "yaw": 0,
+     "scale": 130
+    },
+    {
+     "id": "pine",
+     "at": [
+      2000,
+      0,
+      400
+     ],
+     "yaw": 0
+    },
+    {
+     "id": "pine",
+     "at": [
+      1900,
+      0,
+      -1200
+     ],
+     "yaw": 0
+    },
+    {
+     "id": "pine",
+     "at": [
+      -900,
+      0,
+      1400
+     ],
+     "yaw": 0
+    }
+   ]
+  },
+  "thorn": {
+   "sky": "pgGrey",
+   "ground": "pgThornGround",
+   "horizon_pct": 40,
+   "eye": [
+    700,
+    800,
+    -1700
+   ],
+   "target": [
+    -170,
+    120,
+    -40
+   ],
+   "fov": 26,
+   "props": [
+    {
+     "id": "pvp_area",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "yaw": -180
+    }
+   ]
+  },
+  "select": {
+   "sky": "pgSky",
+   "ground": "pgGrassB",
+   "horizon_pct": 40,
+   "eye": [
+    -420,
+    300,
+    -1150
+   ],
+   "target": [
+    140,
+    115,
+    0
+   ],
+   "fov": 30,
+   "props": [
+    {
+     "id": "pine",
+     "at": [
+      700,
+      0,
+      1300
+     ],
+     "yaw": 0
+    },
+    {
+     "id": "pine",
+     "at": [
+      -900,
+      0,
+      1600
+     ],
+     "yaw": 0,
+     "scale": 110
+    },
+    {
+     "id": "tower",
+     "at": [
+      200,
+      0,
+      2600
+     ],
+     "yaw": 0
+    },
+    {
+     "id": "stone",
+     "at": [
+      -450,
+      0,
+      500
+     ],
+     "yaw": 15
+    },
+    {
+     "id": "mushroom",
+     "at": [
+      500,
+      0,
+      400
+     ],
+     "yaw": 0
+    },
+    {
+     "id": "bush",
+     "at": [
+      -700,
+      0,
+      200
+     ],
+     "yaw": 0
+    }
+   ]
+  }
+ },
+ "scenes": {
+  "title": {
+   "place": "gate",
+   "cast": [],
+   "ui": "title",
+   "launcher": true
+  },
+  "s1": {
+   "place": "square",
+   "ui": "mail",
+   "speaker": [],
+   "cast": [
+    {
+     "id": "juniper",
+     "at": [
+      100,
+      0,
+      100
+     ],
+     "yaw": 35
+    },
+    {
+     "id": "bandit",
+     "at": [
+      1300,
+      0,
+      -550
+     ],
+     "yaw": 160
+    }
+   ],
+   "acts": {
+    "arrive": [
+     {
+      "who": "juniper",
+      "at": 0,
+      "ms": 1400,
+      "path": [
+       [
+        -120,
+        0,
+        380
+       ]
+      ],
+      "pose": "walk",
+      "then": "idle",
+      "yaw": 35
+     }
+    ],
+    "A": [
+     {
+      "who": "juniper",
+      "at": 0,
+      "ms": 900,
+      "path": [
+       [
+        -120,
+        0,
+        380
+       ]
+      ],
+      "pose": "cheer",
+      "then": "cheer"
+     }
+    ],
+    "C": [
+     {
+      "who": "juniper",
+      "at": 0,
+      "ms": 1600,
+      "path": [
+       [
+        150,
+        0,
+        420
+       ],
+       [
+        380,
+        0,
+        480
+       ]
+      ],
+      "pose": "walk",
+      "then": "cheer",
+      "yaw": 165
+     }
+    ],
+    "mistake": [
+     {
+      "who": "juniper",
+      "at": 0,
+      "ms": 600,
+      "path": [
+       [
+        -120,
+        0,
+        380
+       ]
+      ],
+      "pose": "slump",
+      "then": "slump"
+     },
+     {
+      "who": "bandit",
+      "at": 300,
+      "ms": 2400,
+      "path": [
+       [
+        100,
+        0,
+        -150
+       ]
+      ],
+      "pose": "walk",
+      "then": "cheer",
+      "yaw": 140
+     }
+    ]
+   }
+  },
+  "s2": {
+   "place": "square",
+   "ui": "chat",
+   "speaker": [
+    "bramble"
+   ],
+   "cast": [
+    {
+     "id": "juniper",
+     "at": [
+      0,
+      0,
+      150
+     ],
+     "yaw": 35
+    },
+    {
+     "id": "bramble",
+     "at": [
+      850,
+      0,
+      -400
+     ],
+     "yaw": 165
+    }
+   ],
+   "acts": {
+    "arrive": [
+     {
+      "who": "bramble",
+      "at": 0,
+      "ms": 1500,
+      "path": [
+       [
+        300,
+        0,
+        -250
+       ]
+      ],
+      "pose": "walk",
+      "then": "wave",
+      "yaw": 165
+     }
+    ],
+    "mistake": [
+     {
+      "who": "juniper",
+      "at": 0,
+      "ms": 900,
+      "path": [
+       [
+        0,
+        0,
+        150
+       ]
+      ],
+      "pose": "dance",
+      "then": "dance"
+     }
+    ],
+    "B": [
+     {
+      "who": "juniper",
+      "at": 0,
+      "ms": 900,
+      "path": [
+       [
+        0,
+        0,
+        150
+       ]
+      ],
+      "pose": "cheer",
+      "then": "cheer"
+     }
+    ],
+    "D": [
+     {
+      "who": "bramble",
+      "at": 0,
+      "ms": 1200,
+      "path": [
+       [
+        300,
+        0,
+        -250
+       ]
+      ],
+      "pose": "shake",
+      "then": "idle"
+     },
+     {
+      "who": "juniper",
+      "at": 0,
+      "ms": 900,
+      "path": [
+       [
+        0,
+        0,
+        150
+       ]
+      ],
+      "pose": "idle",
+      "then": "idle"
+     }
+    ]
+   }
+  },
+  "trim": {
+   "place": "square",
+   "ui": "trade",
+   "speaker": [
+    "trimmer"
+   ],
+   "cast": [
+    {
+     "id": "juniper",
+     "at": [
+      -50,
+      0,
+      100
+     ],
+     "yaw": 35
+    },
+    {
+     "id": "trimmer",
+     "at": [
+      900,
+      0,
+      -500
+     ],
+     "yaw": 165
+    },
+    {
+     "id": "wren",
+     "at": [
+      -950,
+      200,
+      650
+     ],
+     "yaw": 165
+    }
+   ],
+   "acts": {
+    "arrive": [
+     {
+      "who": "trimmer",
+      "at": 0,
+      "ms": 1500,
+      "path": [
+       [
+        250,
+        0,
+        -150
+       ]
+      ],
+      "pose": "walk",
+      "then": "cheer",
+      "yaw": 165
+     }
+    ],
+    "mistake": [
+     {
+      "who": "juniper",
+      "at": 0,
+      "ms": 900,
+      "path": [
+       [
+        130,
+        0,
+        0
+       ]
+      ],
+      "pose": "walk",
+      "then": "idle",
+      "yaw": 165
+     },
+     {
+      "who": "trimmer",
+      "at": 900,
+      "ms": 1400,
+      "path": [
+       [
+        600,
+        80,
+        -350
+       ],
+       [
+        1000,
+        0,
+        -650
+       ]
+      ],
+      "pose": "hop",
+      "then": "idle",
+      "yaw": 165
+     }
+    ],
+    "A": [
+     {
+      "who": "wren",
+      "at": 0,
+      "ms": 1500,
+      "path": [
+       [
+        -500,
+        120,
+        400
+       ],
+       [
+        -350,
+        0,
+        250
+       ]
+      ],
+      "pose": "hop",
+      "then": "wave",
+      "yaw": 165
+     },
+     {
+      "who": "trimmer",
+      "at": 1500,
+      "ms": 1500,
+      "path": [
+       [
+        1000,
+        0,
+        -650
+       ]
+      ],
+      "pose": "walk",
+      "then": "slump",
+      "yaw": 165
+     }
+    ],
+    "B": [
+     {
+      "who": "juniper",
+      "at": 0,
+      "ms": 900,
+      "path": [
+       [
+        -50,
+        0,
+        100
+       ]
+      ],
+      "pose": "cheer",
+      "then": "cheer"
+     },
+     {
+      "who": "trimmer",
+      "at": 600,
+      "ms": 1500,
+      "path": [
+       [
+        1000,
+        0,
+        -650
+       ]
+      ],
+      "pose": "walk",
+      "then": "slump",
+      "yaw": 165
+     }
+    ]
+   }
+  },
+  "rune": {
+   "place": "square",
+   "ui": "stall",
+   "speaker": [
+    "tuck"
+   ],
+   "cast": [
+    {
+     "id": "juniper",
+     "at": [
+      100,
+      0,
+      100
+     ],
+     "yaw": 35
+    },
+    {
+     "id": "tuck",
+     "at": [
+      1025,
+      0,
+      690
+     ],
+     "yaw": 165
+    },
+    {
+     "id": "rune_of_safety",
+     "at": [
+      1064,
+      194,
+      700
+     ],
+     "scale": 140
+    }
+   ],
+   "acts": {
+    "arrive": [
+     {
+      "who": "juniper",
+      "at": 0,
+      "ms": 1300,
+      "path": [
+       [
+        690,
+        0,
+        690
+       ]
+      ],
+      "pose": "walk",
+      "then": "idle",
+      "yaw": 20
+     }
+    ],
+    "safe": [
+     {
+      "who": "juniper",
+      "at": 0,
+      "ms": 900,
+      "path": [
+       [
+        690,
+        0,
+        690
+       ]
+      ],
+      "pose": "cheer",
+      "then": "cheer"
+     },
+     {
+      "who": "tuck",
+      "at": 0,
+      "ms": 1200,
+      "path": [
+       [
+        1025,
+        0,
+        690
+       ]
+      ],
+      "pose": "wave",
+      "then": "idle"
+     }
+    ],
+    "mistake": [
+     {
+      "who": "juniper",
+      "at": 0,
+      "ms": 1400,
+      "path": [
+       [
+        -300,
+        0,
+        100
+       ]
+      ],
+      "pose": "walk",
+      "then": "idle",
+      "yaw": 35
+     }
+    ]
+   }
+  },
+  "g1": {
+   "place": "square",
+   "ui": "chat",
+   "speaker": [
+    "wren"
+   ],
+   "cast": [
+    {
+     "id": "juniper",
+     "at": [
+      0,
+      0,
+      150
+     ],
+     "yaw": 35
+    },
+    {
+     "id": "wren",
+     "at": [
+      900,
+      150,
+      -500
+     ],
+     "yaw": 165
+    }
+   ],
+   "acts": {
+    "arrive": [
+     {
+      "who": "wren",
+      "at": 0,
+      "ms": 1400,
+      "path": [
+       [
+        500,
+        80,
+        -350
+       ],
+       [
+        300,
+        0,
+        -250
+       ]
+      ],
+      "pose": "hop",
+      "then": "wave",
+      "yaw": 165
+     }
+    ],
+    "A": [
+     {
+      "who": "juniper",
+      "at": 0,
+      "ms": 1700,
+      "path": [
+       [
+        900,
+        0,
+        -300
+       ]
+      ],
+      "pose": "walk",
+      "then": "idle",
+      "yaw": 165
+     },
+     {
+      "who": "wren",
+      "at": 200,
+      "ms": 1700,
+      "path": [
+       [
+        950,
+        0,
+        -550
+       ]
+      ],
+      "pose": "hop",
+      "then": "idle",
+      "yaw": 165
+     }
+    ],
+    "B": [
+     {
+      "who": "juniper",
+      "at": 0,
+      "ms": 1600,
+      "path": [
+       [
+        -500,
+        0,
+        600
+       ]
+      ],
+      "pose": "walk",
+      "then": "idle",
+      "yaw": 35
+     }
+    ]
+   }
+  },
+  "ally": {
+   "place": "gate",
+   "ui": "chat",
+   "speaker": [
+    "ally"
+   ],
+   "cast": [
+    {
+     "id": "juniper",
+     "at": [
+      -100,
+      0,
+      250
+     ],
+     "yaw": 35
+    },
+    {
+     "id": "wren",
+     "at": [
+      -250,
+      0,
+      -50
+     ],
+     "yaw": 35
+    },
+    {
+     "id": "ally",
+     "at": [
+      1100,
+      0,
+      -200
+     ],
+     "yaw": 165
+    }
+   ],
+   "acts": {
+    "arrive": [
+     {
+      "who": "ally",
+      "at": 0,
+      "ms": 1600,
+      "path": [
+       [
+        350,
+        0,
+        0
+       ]
+      ],
+      "pose": "walk",
+      "then": "wave",
+      "yaw": 165
+     }
+    ],
+    "A": [
+     {
+      "who": "ally",
+      "at": 0,
+      "ms": 1300,
+      "path": [
+       [
+        -360,
+        0,
+        120
+       ]
+      ],
+      "pose": "walk",
+      "then": "cheer",
+      "yaw": 130
+     }
+    ],
+    "B": [
+     {
+      "who": "ally",
+      "at": 0,
+      "ms": 1800,
+      "path": [
+       [
+        700,
+        0,
+        500
+       ],
+       [
+        1200,
+        0,
+        900
+       ]
+      ],
+      "pose": "walk",
+      "then": "idle",
+      "yaw": 300
+     }
+    ]
+   }
+  },
+  "g2": {
+   "place": "gate",
+   "ui": "pack",
+   "speaker": [],
+   "cast": [
+    {
+     "id": "juniper",
+     "at": [
+      0,
+      0,
+      100
+     ],
+     "yaw": 165,
+     "pose": "ready"
+    },
+    {
+     "id": "wren",
+     "at": [
+      -250,
+      0,
+      -200
+     ],
+     "yaw": 35
+    }
+   ],
+   "acts": {
+    "A": [
+     {
+      "who": "juniper",
+      "at": 0,
+      "ms": 1100,
+      "path": [
+       [
+        0,
+        0,
+        100
+       ]
+      ],
+      "pose": "strike",
+      "then": "ready"
+     }
+    ],
+    "B": [
+     {
+      "who": "juniper",
+      "at": 0,
+      "ms": 1100,
+      "path": [
+       [
+        0,
+        0,
+        100
+       ]
+      ],
+      "pose": "mend",
+      "then": "mend"
+     }
+    ]
+   }
+  },
+  "s3": {
+   "place": "hollow",
+   "ui": "network",
+   "speaker": [],
+   "cast": [
+    {
+     "id": "juniper",
+     "at": [
+      1000,
+      0,
+      -400
+     ],
+     "yaw": 165
+    },
+    {
+     "id": "wren",
+     "at": [
+      800,
+      0,
+      -650
+     ],
+     "yaw": 165
+    }
+   ],
+   "acts": {
+    "arrive": [
+     {
+      "who": "juniper",
+      "at": 0,
+      "ms": 1600,
+      "path": [
+       [
+        700,
+        0,
+        -150
+       ]
+      ],
+      "pose": "walk",
+      "then": "idle",
+      "yaw": 165
+     },
+     {
+      "who": "wren",
+      "at": 200,
+      "ms": 1600,
+      "path": [
+       [
+        350,
+        0,
+        -150
+       ]
+      ],
+      "pose": "walk",
+      "then": "idle",
+      "yaw": 35
+     }
+    ],
+    "mistake": [
+     {
+      "who": "juniper",
+      "at": 0,
+      "ms": 1000,
+      "path": [
+       [
+        700,
+        0,
+        -150
+       ]
+      ],
+      "pose": "shake",
+      "then": "idle"
+     }
+    ],
+    "safe": [
+     {
+      "who": "juniper",
+      "at": 0,
+      "ms": 900,
+      "path": [
+       [
+        700,
+        0,
+        -150
+       ]
+      ],
+      "pose": "cheer",
+      "then": "cheer"
+     }
+    ]
+   }
+  },
+  "s3b": {
+   "place": "hollow",
+   "ui": "popup",
+   "speaker": [],
+   "cast": [
+    {
+     "id": "juniper",
+     "at": [
+      700,
+      0,
+      -150
+     ],
+     "yaw": 165
+    },
+    {
+     "id": "wren",
+     "at": [
+      350,
+      0,
+      -150
+     ],
+     "yaw": 35
+    }
+   ],
+   "acts": {
+    "mistake": [
+     {
+      "who": "juniper",
+      "at": 0,
+      "ms": 900,
+      "path": [
+       [
+        700,
+        0,
+        -150
+       ]
+      ],
+      "pose": "slump",
+      "then": "slump"
+     }
+    ],
+    "safe": [
+     {
+      "who": "juniper",
+      "at": 0,
+      "ms": 900,
+      "path": [
+       [
+        700,
+        0,
+        -150
+       ]
+      ],
+      "pose": "cheer",
+      "then": "cheer"
+     }
+    ]
+   }
+  },
+  "battle": {
+   "place": "hollow",
+   "cast": [
+    {
+     "id": "juniper",
+     "at": [
+      -150,
+      0,
+      400
+     ],
+     "yaw": 35,
+     "pose": "ready"
+    },
+    {
+     "id": "wren",
+     "at": [
+      -420,
+      0,
+      620
+     ],
+     "yaw": 35,
+     "pose": "ready"
+    },
+    {
+     "id": "snail",
+     "at": [
+      700,
+      0,
+      100
+     ],
+     "yaw": 200,
+     "pose": "idle",
+     "scale": 150
+    }
+   ],
+   "ui": "battle"
+  },
+  "lure": {
+   "place": "lure",
+   "ui": "chat",
+   "speaker": [
+    "lurer"
+   ],
+   "cast": [
+    {
+     "id": "juniper",
+     "at": [
+      -150,
+      0,
+      200
+     ],
+     "yaw": 35
+    },
+    {
+     "id": "wren",
+     "at": [
+      -350,
+      0,
+      -150
+     ],
+     "yaw": 35
+    },
+    {
+     "id": "lurer",
+     "at": [
+      1000,
+      0,
+      0
+     ],
+     "yaw": 165
+    }
+   ],
+   "acts": {
+    "arrive": [
+     {
+      "who": "lurer",
+      "at": 0,
+      "ms": 1500,
+      "path": [
+       [
+        350,
+        0,
+        0
+       ]
+      ],
+      "pose": "walk",
+      "then": "beckon",
+      "yaw": 165
+     }
+    ],
+    "mistake": [
+     {
+      "who": "lurer",
+      "at": 0,
+      "ms": 1600,
+      "path": [
+       [
+        1050,
+        0,
+        0
+       ]
+      ],
+      "pose": "walk",
+      "then": "beckon",
+      "yaw": 300
+     },
+     {
+      "who": "juniper",
+      "at": 300,
+      "ms": 1800,
+      "path": [
+       [
+        750,
+        0,
+        120
+       ]
+      ],
+      "pose": "walk",
+      "then": "idle",
+      "yaw": 300
+     },
+     {
+      "who": "wren",
+      "at": 500,
+      "ms": 1800,
+      "path": [
+       [
+        650,
+        0,
+        -180
+       ]
+      ],
+      "pose": "walk",
+      "then": "idle",
+      "yaw": 300
+     }
+    ],
+    "safe": [
+     {
+      "who": "lurer",
+      "at": 0,
+      "ms": 1700,
+      "path": [
+       [
+        1100,
+        0,
+        400
+       ],
+       [
+        1400,
+        0,
+        700
+       ]
+      ],
+      "pose": "walk",
+      "then": "idle",
+      "yaw": 300
+     }
+    ]
+   }
+  },
+  "pvp": {
+   "place": "thorn",
+   "cast": [
+    {
+     "id": "juniper",
+     "at": [
+      220,
+      0,
+      120
+     ],
+     "yaw": 180,
+     "pose": "ready"
+    },
+    {
+     "id": "wren",
+     "at": [
+      150,
+      0,
+      -60
+     ],
+     "yaw": 180,
+     "pose": "ready"
+    },
+    {
+     "id": "champion",
+     "at": [
+      -250,
+      0,
+      0
+     ],
+     "yaw": 0,
+     "pose": "strike"
+    }
+   ],
+   "ui": "battle"
+  },
+  "pvp_ally": {
+   "place": "thorn",
+   "ui": "battle",
+   "speaker": [],
+   "cast": [
+    {
+     "id": "juniper",
+     "at": [
+      220,
+      0,
+      120
+     ],
+     "yaw": 180,
+     "pose": "ready"
+    },
+    {
+     "id": "wren",
+     "at": [
+      150,
+      0,
+      -60
+     ],
+     "yaw": 180,
+     "pose": "ready"
+    },
+    {
+     "id": "ally",
+     "at": [
+      1000,
+      0,
+      -200
+     ],
+     "yaw": 180
+    },
+    {
+     "id": "champion",
+     "at": [
+      -250,
+      0,
+      0
+     ],
+     "yaw": 0,
+     "pose": "strike"
+    }
+   ],
+   "acts": {
+    "arrive": [
+     {
+      "who": "ally",
+      "at": 0,
+      "ms": 1500,
+      "path": [
+       [
+        200,
+        0,
+        650
+       ]
+      ],
+      "pose": "walk",
+      "then": "charge",
+      "yaw": 125
+     },
+     {
+      "who": "ally",
+      "at": 3100,
+      "ms": 300,
+      "path": [
+       [
+        200,
+        0,
+        650
+       ]
+      ],
+      "pose": "release",
+      "then": "release",
+      "yaw": 125
+     },
+     {
+      "who": "champion",
+      "at": 3400,
+      "ms": 600,
+      "path": [
+       [
+        -430,
+        0,
+        0
+       ]
+      ],
+      "pose": "slump",
+      "then": "slump"
+     },
+     {
+      "who": "juniper",
+      "at": 3600,
+      "ms": 400,
+      "path": [
+       [
+        220,
+        0,
+        120
+       ]
+      ],
+      "pose": "cheer",
+      "then": "cheer"
+     }
+    ],
+    "won": []
+   }
+  },
+  "s4": {
+   "place": "gate",
+   "ui": "signin",
+   "speaker": [],
+   "cast": [],
+   "launcher": true
+  },
+  "s5": {
+   "place": "gate",
+   "ui": "setup",
+   "speaker": [],
+   "cast": [],
+   "launcher": true
+  },
+  "s6": {
+   "place": "square",
+   "ui": "phone",
+   "speaker": [
+    "bandit"
+   ],
+   "cast": [
+    {
+     "id": "juniper",
+     "at": [
+      0,
+      0,
+      150
+     ],
+     "yaw": 35
+    },
+    {
+     "id": "bandit",
+     "at": [
+      900,
+      0,
+      -550
+     ],
+     "yaw": 165
+    }
+   ],
+   "acts": {
+    "arrive": [
+     {
+      "who": "bandit",
+      "at": 0,
+      "ms": 1500,
+      "path": [
+       [
+        400,
+        0,
+        -250
+       ]
+      ],
+      "pose": "walk",
+      "then": "idle",
+      "yaw": 165
+     }
+    ],
+    "mistake": [
+     {
+      "who": "bandit",
+      "at": 0,
+      "ms": 1500,
+      "path": [
+       [
+        300,
+        0,
+        300
+       ],
+       [
+        450,
+        0,
+        480
+       ]
+      ],
+      "pose": "walk",
+      "then": "cheer",
+      "yaw": 165
+     }
+    ],
+    "safe": [
+     {
+      "who": "bandit",
+      "at": 0,
+      "ms": 600,
+      "path": [
+       [
+        400,
+        0,
+        -250
+       ]
+      ],
+      "pose": "slump",
+      "then": "slump"
+     },
+     {
+      "who": "bandit",
+      "at": 600,
+      "ms": 1400,
+      "path": [
+       [
+        950,
+        0,
+        -600
+       ]
+      ],
+      "pose": "walk",
+      "then": "slump",
+      "yaw": 165
+     }
+    ]
+   }
+  },
+  "ending_harsh": {
+   "place": "square",
+   "cast": [
+    {
+     "id": "juniper",
+     "at": [
+      0,
+      0,
+      150
+     ],
+     "yaw": 35,
+     "pose": "slump"
+    },
+    {
+     "id": "bandit",
+     "at": [
+      500,
+      0,
+      -300
+     ],
+     "yaw": 165,
+     "pose": "cheer"
+    }
+   ],
+   "ui": "ending"
+  },
+  "ending_playful": {
+   "place": "square",
+   "cast": [
+    {
+     "id": "juniper",
+     "at": [
+      0,
+      0,
+      150
+     ],
+     "yaw": 35,
+     "pose": "cheer"
+    },
+    {
+     "id": "wren",
+     "at": [
+      300,
+      0,
+      -250
+     ],
+     "yaw": 165,
+     "pose": "cheer"
+    },
+    {
+     "id": "bramble",
+     "at": [
+      350,
+      0,
+      300
+     ],
+     "yaw": 165,
+     "pose": "wave"
+    }
+   ],
+   "ui": "ending"
+  },
+  "ending_dancing": {
+   "place": "square",
+   "cast": [
+    {
+     "id": "juniper",
+     "at": [
+      0,
+      0,
+      150
+     ],
+     "yaw": 120,
+     "pose": "dance"
+    }
+   ],
+   "ui": "ending"
+  },
+  "ending_robbed": {
+   "place": "thorn",
+   "cast": [
+    {
+     "id": "juniper",
+     "at": [
+      260,
+      0,
+      0
+     ],
+     "yaw": 180,
+     "pose": "slump"
+    },
+    {
+     "id": "champion",
+     "at": [
+      -250,
+      0,
+      0
+     ],
+     "yaw": 0,
+     "pose": "cheer"
+    }
+   ],
+   "ui": "ending"
+  },
+  "ending_rescued": {
+   "place": "thorn",
+   "cast": [
+    {
+     "id": "juniper",
+     "at": [
+      300,
+      0,
+      60
+     ],
+     "yaw": 180,
+     "pose": "cheer"
+    },
+    {
+     "id": "ally",
+     "at": [
+      50,
+      0,
+      0
+     ],
+     "yaw": 180,
+     "pose": "wave"
+    }
+   ],
+   "ui": "ending"
+  },
+  "checkout": {
+   "place": "square",
+   "ui": "checkout",
+   "speaker": [
+    "tuck"
+   ],
+   "cast": [
+    {
+     "id": "juniper",
+     "at": [
+      0,
+      0,
+      150
+     ],
+     "yaw": 35
+    },
+    {
+     "id": "tuck",
+     "at": [
+      1025,
+      0,
+      690
+     ],
+     "yaw": 165
+    }
+   ],
+   "acts": {
+    "arrive": [
+     {
+      "who": "juniper",
+      "at": 0,
+      "ms": 1600,
+      "path": [
+       [
+        690,
+        0,
+        690
+       ]
+      ],
+      "pose": "walk",
+      "then": "idle",
+      "yaw": 20
+     }
+    ],
+    "landing": [
+     {
+      "who": "juniper",
+      "at": 0,
+      "ms": 900,
+      "path": [
+       [
+        690,
+        0,
+        690
+       ]
+      ],
+      "pose": "cheer",
+      "then": "cheer"
+     }
+    ]
+   }
+  },
+  "select": {
+   "place": "select",
+   "cast": [
+    {
+     "id": "juniper",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "yaw": 115,
+     "pose": "idle"
+    }
+   ],
+   "ui": "select"
+  },
+  "town_wide": {
+   "place": "square",
+   "ui": "town",
+   "camera": {
+    "eye": [
+     -1700,
+     1500,
+     -3300
+    ],
+    "target": [
+     400,
+     -60,
+     250
+    ],
+    "fov": 36
+   },
+   "cast": [
+    {
+     "id": "juniper",
+     "at": [
+      0,
+      0,
+      150
+     ],
+     "yaw": 120,
+     "pose": "idle"
+    },
+    {
+     "id": "tuck",
+     "at": [
+      1025,
+      0,
+      690
+     ],
+     "yaw": 165
+    }
+   ]
+  },
+  "town": {
+   "place": "square",
+   "ui": "town",
+   "cast": [
+    {
+     "id": "juniper",
+     "at": [
+      0,
+      0,
+      150
+     ],
+     "yaw": 120,
+     "pose": "idle"
+    },
+    {
+     "id": "tuck",
+     "at": [
+      1025,
+      0,
+      690
+     ],
+     "yaw": 165
+    }
+   ]
+  }
+ },
+ "endings": {
+  "cleaned_out": "ending_harsh",
+  "dancing": "ending_dancing",
+  "robbed": "ending_robbed",
+  "rescued": "ending_rescued"
+ },
+ "moves": {
+  "_about": "Juniper's pose for the move she just made, and the foe's for its tell.",
+  "A": "strike",
+  "Q": "shell_crack",
+  "W": "guard",
+  "E": "mend",
+  "R": "cheer",
+  "tells": {
+   "rear": "rear",
+   "trail": "idle",
+   "curl": "curl",
+   "quake": "slam",
+   "axe": "strike"
+  }
+ },
+ "motion": {
+  "_about": "T10, T11: the camera's move; the tilt between places; how long a wave plays on; how long windows take to leave before the camera moves; how long a turn of the body takes; the walk's stride per frame and bob height; how far before a corner a walker starts to turn; when Mothwick's blast charges, is released and hits; when the friends list opens, the friend is picked, the message types and sends, the friend types, and the reply arrives (ms). T47: how long the town's wide view and the close-in on Juniper hold before the game goes on, with Motion on (`town_ms`) and off (`town_still_ms`). T48: how long the Wi-Fi symbol shows plain before it goes red with its X, when the drop begins (`wifi_lose_ms`; at once with Motion off).",
+  "camera_ms": 1100,
+  "sky_lift": 900,
+  "loop_ms": 2400,
+  "leave_ms": 240,
+  "turn_ms": 320,
+  "stride": 30,
+  "bob": 5,
+  "corner": 30,
+  "blast": {
+   "charge_at": 1500,
+   "release_at": 3100,
+   "hit_at": 3400,
+   "end_at": 4000,
+   "from": [
+    180,
+    330,
+    650
+   ],
+   "to": [
+    -250,
+    300,
+    0
+   ]
+  },
+  "chat": {
+   "open_at": 200,
+   "pick_at": 800,
+   "type_from": 1300,
+   "type_ms": 1400,
+   "sent_ms": 200,
+   "typing_ms": 1100,
+   "gap_ms": 500
+  },
+  "rejoin": 450,
+  "town_ms": [
+   1000,
+   600
+  ],
+  "town_still_ms": [
+   1800,
+   900
+  ],
+  "wifi_lose_ms": 700
+ },
+ "layout": {
+  "_about": "T10: where widgets go, in thousandths of the glass (window_w, card_w, wide_w for the title and debrief, bubble_w, margin) or of the picture (note: left, the highest its top may reach, width, gap from the bottom; phone_bubble: width, height above the phone). hp_w and hp_gap: a fighter's hearts bar, its width and its gap above the head, of the picture; hotbar_w: the moves' width, of the glass. launcher: the sign-in's panels inside Puddleglen's launcher, of the glass: left, top, width, the most height (T43). tray: the Wi-Fi tray at the glass's top right (T46): its width and height, then its width and height when it says the Wi-Fi is down, of the glass.",
+  "window_w": 480,
+  "card_w": 600,
+  "bubble_w": 420,
+  "margin": 30,
+  "note": [
+   12,
+   420,
+   400,
+   20
+  ],
+  "phone_bubble": [
+   300,
+   220
+  ],
+  "wide_w": 920,
+  "hp_w": 130,
+  "hp_gap": 12,
+  "hotbar_w": 900,
+  "hp_h": 72,
+  "stop_on": [
+   "security"
+  ],
+  "verdict": [
+   12,
+   300,
+   520,
+   20
+  ],
+  "opening": [
+   150,
+   110,
+   700,
+   800
+  ],
+  "launcher": [
+   555,
+   70,
+   415,
+   860
+  ],
+  "tray": [
+   150,
+   50,
+   440,
+   160
+  ]
+ },
+ "cast_poses": {
+  "_about": "T10, T11: walking (eight frames, a whole stride over a cycle), hopping, and Mothwick's charge and release; ours, beside the asset agent's poses; offsets only, like theirs. A model faces +x.",
+  "hop1": {
+   "offsets": {
+    "leg_l": [
+     0,
+     10,
+     0
+    ],
+    "leg_r": [
+     0,
+     10,
+     0
+    ],
+    "arm_l": [
+     0,
+     30,
+     0
+    ],
+    "arm_r": [
+     0,
+     30,
+     0
+    ]
+   }
+  },
+  "hop2": {
+   "offsets": {
+    "leg_l": [
+     0,
+     0,
+     0
+    ],
+    "leg_r": [
+     0,
+     0,
+     0
+    ],
+    "arm_l": [
+     0,
+     -6,
+     0
+    ],
+    "arm_r": [
+     0,
+     -6,
+     0
+    ]
+   }
+  },
+  "walk0": {
+   "offsets": {
+    "leg_l": [
+     0,
+     0,
+     0
+    ],
+    "leg_r": [
+     0,
+     0,
+     0
+    ],
+    "arm_l": [
+     0,
+     0,
+     0
+    ],
+    "arm_r": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "walk1": {
+   "offsets": {
+    "leg_l": [
+     11,
+     7,
+     0
+    ],
+    "leg_r": [
+     -11,
+     0,
+     0
+    ],
+    "arm_l": [
+     -7,
+     0,
+     0
+    ],
+    "arm_r": [
+     7,
+     0,
+     0
+    ]
+   }
+  },
+  "walk2": {
+   "offsets": {
+    "leg_l": [
+     16,
+     10,
+     0
+    ],
+    "leg_r": [
+     -16,
+     0,
+     0
+    ],
+    "arm_l": [
+     -10,
+     0,
+     0
+    ],
+    "arm_r": [
+     10,
+     0,
+     0
+    ]
+   }
+  },
+  "walk3": {
+   "offsets": {
+    "leg_l": [
+     11,
+     7,
+     0
+    ],
+    "leg_r": [
+     -11,
+     0,
+     0
+    ],
+    "arm_l": [
+     -7,
+     0,
+     0
+    ],
+    "arm_r": [
+     7,
+     0,
+     0
+    ]
+   }
+  },
+  "walk4": {
+   "offsets": {
+    "leg_l": [
+     0,
+     0,
+     0
+    ],
+    "leg_r": [
+     0,
+     0,
+     0
+    ],
+    "arm_l": [
+     0,
+     0,
+     0
+    ],
+    "arm_r": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "walk5": {
+   "offsets": {
+    "leg_l": [
+     -11,
+     0,
+     0
+    ],
+    "leg_r": [
+     11,
+     7,
+     0
+    ],
+    "arm_l": [
+     7,
+     0,
+     0
+    ],
+    "arm_r": [
+     -7,
+     0,
+     0
+    ]
+   }
+  },
+  "walk6": {
+   "offsets": {
+    "leg_l": [
+     -16,
+     0,
+     0
+    ],
+    "leg_r": [
+     16,
+     10,
+     0
+    ],
+    "arm_l": [
+     10,
+     0,
+     0
+    ],
+    "arm_r": [
+     -10,
+     0,
+     0
+    ]
+   }
+  },
+  "walk7": {
+   "offsets": {
+    "leg_l": [
+     -11,
+     0,
+     0
+    ],
+    "leg_r": [
+     11,
+     7,
+     0
+    ],
+    "arm_l": [
+     7,
+     0,
+     0
+    ],
+    "arm_r": [
+     -7,
+     0,
+     0
+    ]
+   }
+  },
+  "charge": {
+   "offsets": {
+    "arm_l": [
+     6,
+     70,
+     -10
+    ],
+    "arm_r": [
+     6,
+     70,
+     10
+    ],
+    "head": [
+     0,
+     0,
+     6
+    ]
+   }
+  },
+  "release": {
+   "offsets": {
+    "arm_l": [
+     40,
+     30,
+     -6
+    ],
+    "arm_r": [
+     40,
+     30,
+     6
+    ]
+   }
+  }
+ },
+ "cast_animations": {
+  "_about": "T10: walking and hopping, two frames each; the still is shown with Motion off.",
+  "walk": {
+   "frames": [
+    "walk0",
+    "walk1",
+    "walk2",
+    "walk3",
+    "walk4",
+    "walk5",
+    "walk6",
+    "walk7"
+   ],
+   "still": "idle",
+   "ms": 110
+  },
+  "hop": {
+   "frames": [
+    "hop1",
+    "hop2"
+   ],
+   "still": "idle",
+   "ms": 160
+  }
+ },
+ "graphics": {
+  "_about": "T13, T14: the WebGL path and the simple 2d path. The simple path draws at simple_pct of the room's size and swaps the meshes in simple_lod; Auto times measure_frames of WebGL on the title and takes the simple path when their median is over budget_ms; bias is how far each later WebGL instance wins a tie in depth (top over bottom).",
+  "simple_pct": 75,
+  "simple_lod": {},
+  "measure_frames": 40,
+  "budget_ms": 25,
+  "bias": [
+   1,
+   8000000
+  ]
+ }
+}

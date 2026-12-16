@@ -1,0 +1,5967 @@
+{
+ "_about": "Puddleglen's characters in pg3d's form (metres, facing -z), copied from the asset agent's export/puddleglen-models.json at its commit 8fd17ec (R4.2): its version is the made one. The game itself draws data/cast.json (the same characters in the Spheres' units) through crates/core/src/view.rs. `places` is this project's own.",
+ "models": {
+  "ally": {
+   "name": "Mothwick",
+   "kind": "character",
+   "about": "Mothwick (T2, T3), the odd, kind stranger strong enough to beat Grimtusk: a tall, gangly moth in mismatched armour (one steel shoulder, one leather), feathery antennae, big dark eyes and a long lantern hammer. Quirky, not suspicious (PG-Q14).",
+   "role": "ally",
+   "height": 1.068,
+   "poses": [
+    "idle",
+    "cheer",
+    "slump",
+    "wave",
+    "strike"
+   ],
+   "parts": [
+    {
+     "name": "leg_l",
+     "mesh": "cyl",
+     "at": [
+      0.06,
+      0,
+      0
+     ],
+     "size": [
+      0.03,
+      0.264,
+      0.03
+     ],
+     "color": "pgMothDark",
+     "joint": "legL"
+    },
+    {
+     "name": "leg_r",
+     "mesh": "cyl",
+     "at": [
+      -0.06,
+      0,
+      0
+     ],
+     "size": [
+      0.03,
+      0.264,
+      0.03
+     ],
+     "color": "pgMothDark",
+     "joint": "legR"
+    },
+    {
+     "name": "foot_l",
+     "mesh": "ball",
+     "at": [
+      0.06,
+      0.03,
+      -0.024
+     ],
+     "size": [
+      0.042,
+      0.03,
+      0.06
+     ],
+     "color": "pgMothDark",
+     "joint": "legL"
+    },
+    {
+     "name": "foot_r",
+     "mesh": "ball",
+     "at": [
+      -0.06,
+      0.03,
+      -0.024
+     ],
+     "size": [
+      0.042,
+      0.03,
+      0.06
+     ],
+     "color": "pgMothDark",
+     "joint": "legR"
+    },
+    {
+     "name": "wing_l",
+     "mesh": "ball",
+     "at": [
+      0.15,
+      0.51,
+      0.12
+     ],
+     "size": [
+      0.12,
+      0.195,
+      0.024
+     ],
+     "color": "pgMoth",
+     "rot": [
+      0,
+      0,
+      20
+     ]
+    },
+    {
+     "name": "wing_r",
+     "mesh": "ball",
+     "at": [
+      -0.15,
+      0.51,
+      0.12
+     ],
+     "size": [
+      0.12,
+      0.195,
+      0.024
+     ],
+     "color": "pgMoth",
+     "rot": [
+      0,
+      0,
+      -20
+     ]
+    },
+    {
+     "name": "wing_spot_l",
+     "mesh": "ball",
+     "at": [
+      0.174,
+      0.54,
+      0.144
+     ],
+     "size": [
+      0.039,
+      0.045,
+      0.009
+     ],
+     "color": "pgMothDark",
+     "rot": [
+      0,
+      0,
+      20
+     ]
+    },
+    {
+     "name": "wing_spot_r",
+     "mesh": "ball",
+     "at": [
+      -0.174,
+      0.54,
+      0.144
+     ],
+     "size": [
+      0.039,
+      0.045,
+      0.009
+     ],
+     "color": "pgMothDark",
+     "rot": [
+      0,
+      0,
+      -20
+     ]
+    },
+    {
+     "name": "body",
+     "mesh": "ball",
+     "at": [
+      0,
+      0.42,
+      0
+     ],
+     "size": [
+      0.117,
+      0.18,
+      0.12
+     ],
+     "color": "pgMoth"
+    },
+    {
+     "name": "fluff",
+     "mesh": "ball",
+     "at": [
+      0,
+      0.558,
+      -0.06
+     ],
+     "size": [
+      0.114,
+      0.06,
+      0.096
+     ],
+     "color": "pgCream"
+    },
+    {
+     "name": "belt",
+     "mesh": "cyl",
+     "at": [
+      0,
+      0.315,
+      0
+     ],
+     "size": [
+      0.123,
+      0.03,
+      0.123
+     ],
+     "color": "pgBrownDark"
+    },
+    {
+     "name": "pad_l",
+     "mesh": "ball",
+     "at": [
+      0.138,
+      0.588,
+      0
+     ],
+     "size": [
+      0.06,
+      0.045,
+      0.066
+     ],
+     "color": "pgSteel"
+    },
+    {
+     "name": "pad_r",
+     "mesh": "ball",
+     "at": [
+      -0.138,
+      0.588,
+      0
+     ],
+     "size": [
+      0.06,
+      0.045,
+      0.066
+     ],
+     "color": "pgBrown"
+    },
+    {
+     "name": "head",
+     "mesh": "ball",
+     "at": [
+      0,
+      0.75,
+      0
+     ],
+     "size": [
+      0.144,
+      0.135,
+      0.144
+     ],
+     "color": "pgMoth",
+     "joint": "head"
+    },
+    {
+     "name": "eye_big_l",
+     "mesh": "ball",
+     "at": [
+      0.072,
+      0.762,
+      -0.114
+     ],
+     "size": [
+      0.045,
+      0.057,
+      0.033
+     ],
+     "color": "pgEye",
+     "joint": "head",
+     "outline": false
+    },
+    {
+     "name": "eye_big_r",
+     "mesh": "ball",
+     "at": [
+      -0.072,
+      0.762,
+      -0.114
+     ],
+     "size": [
+      0.045,
+      0.057,
+      0.033
+     ],
+     "color": "pgEye",
+     "joint": "head",
+     "outline": false
+    },
+    {
+     "name": "shine_l",
+     "mesh": "ball",
+     "at": [
+      0.06,
+      0.792,
+      -0.144
+     ],
+     "size": [
+      0.0105,
+      0.0135,
+      0.009
+     ],
+     "color": "pgWhite",
+     "joint": "head",
+     "outline": false
+    },
+    {
+     "name": "shine_r",
+     "mesh": "ball",
+     "at": [
+      -0.084,
+      0.792,
+      -0.144
+     ],
+     "size": [
+      0.0105,
+      0.0135,
+      0.009
+     ],
+     "color": "pgWhite",
+     "joint": "head",
+     "outline": false
+    },
+    {
+     "name": "smile",
+     "mesh": "box",
+     "at": [
+      0,
+      0.684,
+      -0.138
+     ],
+     "size": [
+      0.054,
+      0.012,
+      0.012
+     ],
+     "color": "pgMothDark",
+     "joint": "head",
+     "outline": false
+    },
+    {
+     "name": "antenna_l",
+     "mesh": "cone",
+     "at": [
+      0.1284,
+      0.8649,
+      0
+     ],
+     "size": [
+      0.015,
+      0.21,
+      0.045
+     ],
+     "color": "pgMothDark",
+     "rot": [
+      0,
+      0,
+      25
+     ],
+     "joint": "head"
+    },
+    {
+     "name": "antenna_r",
+     "mesh": "cone",
+     "at": [
+      -0.1284,
+      0.8649,
+      0
+     ],
+     "size": [
+      0.015,
+      0.21,
+      0.045
+     ],
+     "color": "pgMothDark",
+     "rot": [
+      0,
+      0,
+      -25
+     ],
+     "joint": "head"
+    },
+    {
+     "name": "arm_l",
+     "mesh": "cyl",
+     "at": [
+      0.156,
+      0.342,
+      0
+     ],
+     "size": [
+      0.039,
+      0.222,
+      0.039
+     ],
+     "color": "pgMoth",
+     "joint": "armL"
+    },
+    {
+     "name": "hand_l",
+     "mesh": "ball",
+     "at": [
+      0.162,
+      0.342,
+      -0.018
+     ],
+     "size": [
+      0.048,
+      0.048,
+      0.048
+     ],
+     "color": "pgMoth",
+     "joint": "armL"
+    },
+    {
+     "name": "arm_r",
+     "mesh": "cyl",
+     "at": [
+      -0.156,
+      0.342,
+      0
+     ],
+     "size": [
+      0.039,
+      0.222,
+      0.039
+     ],
+     "color": "pgMoth",
+     "joint": "armR"
+    },
+    {
+     "name": "hand_r",
+     "mesh": "ball",
+     "at": [
+      -0.162,
+      0.342,
+      -0.018
+     ],
+     "size": [
+      0.048,
+      0.048,
+      0.048
+     ],
+     "color": "pgMoth",
+     "joint": "armR"
+    },
+    {
+     "name": "hammer_haft",
+     "mesh": "cyl",
+     "at": [
+      -0.18,
+      0.21,
+      -0.042
+     ],
+     "size": [
+      0.015,
+      0.6,
+      0.015
+     ],
+     "color": "pgBrown",
+     "joint": "armR"
+    },
+    {
+     "name": "hammer_head",
+     "mesh": "box",
+     "at": [
+      -0.18,
+      0.816,
+      -0.042
+     ],
+     "size": [
+      0.18,
+      0.102,
+      0.12
+     ],
+     "color": "pgSteelDark",
+     "joint": "armR"
+    },
+    {
+     "name": "hammer_lamp",
+     "mesh": "ball",
+     "at": [
+      -0.18,
+      0.9,
+      -0.042
+     ],
+     "size": [
+      0.036,
+      0.036,
+      0.036
+     ],
+     "color": "pgLamp",
+     "joint": "armR",
+     "outline": false
+    }
+   ]
+  },
+  "bandit": {
+   "name": "The Turnip Bandit",
+   "kind": "hero",
+   "about": "The Turnip Bandit, a raccoon rogue: a dark mask, glowing amber eyes, a striped tail and a sack with a turnip.",
+   "height": 0.9,
+   "poses": [
+    "idle",
+    "cheer",
+    "slump",
+    "wave"
+   ],
+   "parts": [
+    {
+     "name": "leg_l",
+     "mesh": "cyl",
+     "at": [
+      0.072,
+      0.048,
+      0
+     ],
+     "size": [
+      0.045,
+      0.132,
+      0.045
+     ],
+     "color": "pgGreyDark",
+     "joint": "legL"
+    },
+    {
+     "name": "foot_l",
+     "mesh": "ball",
+     "at": [
+      0.072,
+      0.033,
+      -0.024
+     ],
+     "size": [
+      0.051,
+      0.033,
+      0.069
+     ],
+     "color": "pgGreyDark",
+     "joint": "legL"
+    },
+    {
+     "name": "leg_r",
+     "mesh": "cyl",
+     "at": [
+      -0.072,
+      0.048,
+      0
+     ],
+     "size": [
+      0.045,
+      0.132,
+      0.045
+     ],
+     "color": "pgGreyDark",
+     "joint": "legR"
+    },
+    {
+     "name": "foot_r",
+     "mesh": "ball",
+     "at": [
+      -0.072,
+      0.033,
+      -0.024
+     ],
+     "size": [
+      0.051,
+      0.033,
+      0.069
+     ],
+     "color": "pgGreyDark",
+     "joint": "legR"
+    },
+    {
+     "name": "tail_a",
+     "mesh": "ball",
+     "at": [
+      0,
+      0.21,
+      0.156
+     ],
+     "size": [
+      0.066,
+      0.066,
+      0.066
+     ],
+     "color": "pgGrey"
+    },
+    {
+     "name": "tail_b",
+     "mesh": "ball",
+     "at": [
+      0,
+      0.3,
+      0.222
+     ],
+     "size": [
+      0.063,
+      0.063,
+      0.063
+     ],
+     "color": "pgGreyDark"
+    },
+    {
+     "name": "tail_c",
+     "mesh": "ball",
+     "at": [
+      0,
+      0.402,
+      0.252
+     ],
+     "size": [
+      0.06,
+      0.06,
+      0.06
+     ],
+     "color": "pgGrey"
+    },
+    {
+     "name": "tail_d",
+     "mesh": "ball",
+     "at": [
+      0,
+      0.498,
+      0.264
+     ],
+     "size": [
+      0.051,
+      0.051,
+      0.051
+     ],
+     "color": "pgGreyDark"
+    },
+    {
+     "name": "body",
+     "mesh": "ball",
+     "at": [
+      0,
+      0.33,
+      0
+     ],
+     "size": [
+      0.138,
+      0.15,
+      0.138
+     ],
+     "color": "pgGrey"
+    },
+    {
+     "name": "belly",
+     "mesh": "ball",
+     "at": [
+      0,
+      0.312,
+      -0.048
+     ],
+     "size": [
+      0.105,
+      0.114,
+      0.099
+     ],
+     "color": "pgStone"
+    },
+    {
+     "name": "scarf",
+     "mesh": "cyl",
+     "at": [
+      0,
+      0.45,
+      0
+     ],
+     "size": [
+      0.12,
+      0.048,
+      0.12
+     ],
+     "color": "pgRed"
+    },
+    {
+     "name": "head",
+     "mesh": "ball",
+     "at": [
+      0,
+      0.642,
+      0
+     ],
+     "size": [
+      0.183,
+      0.168,
+      0.189
+     ],
+     "color": "pgGrey",
+     "joint": "head"
+    },
+    {
+     "name": "muzzle",
+     "mesh": "ball",
+     "at": [
+      0,
+      0.594,
+      -0.162
+     ],
+     "size": [
+      0.084,
+      0.06,
+      0.078
+     ],
+     "color": "pgCream",
+     "joint": "head"
+    },
+    {
+     "name": "nose",
+     "mesh": "ball",
+     "at": [
+      0,
+      0.606,
+      -0.24
+     ],
+     "size": [
+      0.021,
+      0.018,
+      0.021
+     ],
+     "color": "pgEye",
+     "joint": "head"
+    },
+    {
+     "name": "mask",
+     "mesh": "ball",
+     "at": [
+      0,
+      0.66,
+      -0.108
+     ],
+     "size": [
+      0.186,
+      0.039,
+      0.105
+     ],
+     "color": "pgInk",
+     "joint": "head"
+    },
+    {
+     "name": "ear_l",
+     "mesh": "cone",
+     "at": [
+      0.114,
+      0.756,
+      0.024
+     ],
+     "size": [
+      0.039,
+      0.12,
+      0.054
+     ],
+     "color": "pgGrey",
+     "joint": "head"
+    },
+    {
+     "name": "ear_r",
+     "mesh": "cone",
+     "at": [
+      -0.114,
+      0.756,
+      0.024
+     ],
+     "size": [
+      0.039,
+      0.12,
+      0.054
+     ],
+     "color": "pgGrey",
+     "joint": "head"
+    },
+    {
+     "name": "eye_l",
+     "mesh": "ball",
+     "at": [
+      0.078,
+      0.666,
+      -0.21
+     ],
+     "size": [
+      0.024,
+      0.024,
+      0.015
+     ],
+     "color": "pgAmber",
+     "joint": "head",
+     "outline": false
+    },
+    {
+     "name": "eye_r",
+     "mesh": "ball",
+     "at": [
+      -0.078,
+      0.666,
+      -0.21
+     ],
+     "size": [
+      0.024,
+      0.024,
+      0.015
+     ],
+     "color": "pgAmber",
+     "joint": "head",
+     "outline": false
+    },
+    {
+     "name": "arm_l",
+     "mesh": "cyl",
+     "at": [
+      0.174,
+      0.294,
+      0
+     ],
+     "size": [
+      0.039,
+      0.15,
+      0.039
+     ],
+     "color": "pgGrey",
+     "joint": "armL"
+    },
+    {
+     "name": "hand_l",
+     "mesh": "ball",
+     "at": [
+      0.18,
+      0.294,
+      -0.018
+     ],
+     "size": [
+      0.048,
+      0.048,
+      0.048
+     ],
+     "color": "pgGreyDark",
+     "joint": "armL"
+    },
+    {
+     "name": "arm_r",
+     "mesh": "cyl",
+     "at": [
+      -0.174,
+      0.294,
+      0
+     ],
+     "size": [
+      0.039,
+      0.15,
+      0.039
+     ],
+     "color": "pgGrey",
+     "joint": "armR"
+    },
+    {
+     "name": "hand_r",
+     "mesh": "ball",
+     "at": [
+      -0.18,
+      0.294,
+      -0.018
+     ],
+     "size": [
+      0.048,
+      0.048,
+      0.048
+     ],
+     "color": "pgGreyDark",
+     "joint": "armR"
+    },
+    {
+     "name": "sack",
+     "mesh": "ball",
+     "at": [
+      0.186,
+      0.528,
+      0.102
+     ],
+     "size": [
+      0.096,
+      0.123,
+      0.108
+     ],
+     "color": "pgSack",
+     "joint": "armL"
+    },
+    {
+     "name": "sack_tie",
+     "mesh": "cyl",
+     "at": [
+      0.186,
+      0.627,
+      0.09
+     ],
+     "size": [
+      0.045,
+      0.03,
+      0.045
+     ],
+     "color": "pgBrown",
+     "joint": "armL"
+    },
+    {
+     "name": "turnip",
+     "mesh": "ball",
+     "at": [
+      0.186,
+      0.702,
+      0.084
+     ],
+     "size": [
+      0.045,
+      0.045,
+      0.045
+     ],
+     "color": "pgPurple",
+     "joint": "armL"
+    },
+    {
+     "name": "turnip_leaf",
+     "mesh": "cone",
+     "at": [
+      0.186,
+      0.735,
+      0.084
+     ],
+     "size": [
+      0.015,
+      0.078,
+      0.027
+     ],
+     "color": "pgLeaf",
+     "joint": "armL"
+    },
+    {
+     "name": "rope",
+     "mesh": "cyl",
+     "at": [
+      -0.186,
+      0.201,
+      -0.024
+     ],
+     "size": [
+      0.009,
+      0.09,
+      0.009
+     ],
+     "color": "pgBrown",
+     "joint": "armR"
+    }
+   ]
+  },
+  "bramble": {
+   "name": "Bramble",
+   "kind": "hero",
+   "about": "A hedgehog mage in Anne's guild: quills, a pointed hat, a purple robe and a red spell book.",
+   "height": 1.116,
+   "poses": [
+    "idle",
+    "cheer",
+    "slump",
+    "wave",
+    "shake"
+   ],
+   "parts": [
+    {
+     "name": "leg_l",
+     "mesh": "cyl",
+     "at": [
+      0.066,
+      0.048,
+      0
+     ],
+     "size": [
+      0.045,
+      0.132,
+      0.045
+     ],
+     "color": "pgBrown",
+     "joint": "legL"
+    },
+    {
+     "name": "foot_l",
+     "mesh": "ball",
+     "at": [
+      0.066,
+      0.033,
+      -0.024
+     ],
+     "size": [
+      0.051,
+      0.033,
+      0.069
+     ],
+     "color": "pgBrownDark",
+     "joint": "legL"
+    },
+    {
+     "name": "leg_r",
+     "mesh": "cyl",
+     "at": [
+      -0.066,
+      0.048,
+      0
+     ],
+     "size": [
+      0.045,
+      0.132,
+      0.045
+     ],
+     "color": "pgBrown",
+     "joint": "legR"
+    },
+    {
+     "name": "foot_r",
+     "mesh": "ball",
+     "at": [
+      -0.066,
+      0.033,
+      -0.024
+     ],
+     "size": [
+      0.051,
+      0.033,
+      0.069
+     ],
+     "color": "pgBrownDark",
+     "joint": "legR"
+    },
+    {
+     "name": "robe",
+     "mesh": "cone",
+     "at": [
+      0,
+      0.027,
+      0
+     ],
+     "size": [
+      0.198,
+      0.45,
+      0.198
+     ],
+     "color": "pgPurple"
+    },
+    {
+     "name": "body",
+     "mesh": "ball",
+     "at": [
+      0,
+      0.384,
+      0
+     ],
+     "size": [
+      0.132,
+      0.12,
+      0.132
+     ],
+     "color": "pgPurple"
+    },
+    {
+     "name": "belt",
+     "mesh": "cyl",
+     "at": [
+      0,
+      0.318,
+      0
+     ],
+     "size": [
+      0.135,
+      0.036,
+      0.135
+     ],
+     "color": "pgAmber"
+    },
+    {
+     "name": "quills",
+     "mesh": "ball",
+     "at": [
+      0,
+      0.642,
+      0.042
+     ],
+     "size": [
+      0.207,
+      0.189,
+      0.198
+     ],
+     "color": "pgBrownDark",
+     "joint": "head"
+    },
+    {
+     "name": "quill_0",
+     "mesh": "cone",
+     "at": [
+      0,
+      0.7274,
+      0.106
+     ],
+     "size": [
+      0.036,
+      0.132,
+      0.036
+     ],
+     "color": "pgBrownDark",
+     "rot": [
+      70,
+      0,
+      0
+     ],
+     "joint": "head"
+    },
+    {
+     "name": "quill_1",
+     "mesh": "cone",
+     "at": [
+      0,
+      0.6508,
+      0.1023
+     ],
+     "size": [
+      0.036,
+      0.132,
+      0.036
+     ],
+     "color": "pgBrownDark",
+     "rot": [
+      95,
+      0,
+      0
+     ],
+     "joint": "head"
+    },
+    {
+     "name": "quill_2",
+     "mesh": "cone",
+     "at": [
+      0,
+      0.571,
+      0.1098
+     ],
+     "size": [
+      0.036,
+      0.132,
+      0.036
+     ],
+     "color": "pgBrownDark",
+     "rot": [
+      118,
+      0,
+      0
+     ],
+     "joint": "head"
+    },
+    {
+     "name": "quill_3",
+     "mesh": "cone",
+     "at": [
+      0.2011,
+      0.687,
+      0.09
+     ],
+     "size": [
+      0.036,
+      0.132,
+      0.036
+     ],
+     "color": "pgBrownDark",
+     "rot": [
+      0,
+      0,
+      60
+     ],
+     "joint": "head"
+    },
+    {
+     "name": "quill_4",
+     "mesh": "cone",
+     "at": [
+      -0.2011,
+      0.687,
+      0.09
+     ],
+     "size": [
+      0.036,
+      0.132,
+      0.036
+     ],
+     "color": "pgBrownDark",
+     "rot": [
+      0,
+      0,
+      -60
+     ],
+     "joint": "head"
+    },
+    {
+     "name": "quill_5",
+     "mesh": "cone",
+     "at": [
+      0.233,
+      0.5884,
+      0.09
+     ],
+     "size": [
+      0.036,
+      0.132,
+      0.036
+     ],
+     "color": "pgBrownDark",
+     "rot": [
+      0,
+      0,
+      80
+     ],
+     "joint": "head"
+    },
+    {
+     "name": "quill_6",
+     "mesh": "cone",
+     "at": [
+      -0.233,
+      0.5884,
+      0.09
+     ],
+     "size": [
+      0.036,
+      0.132,
+      0.036
+     ],
+     "color": "pgBrownDark",
+     "rot": [
+      0,
+      0,
+      -80
+     ],
+     "joint": "head"
+    },
+    {
+     "name": "head",
+     "mesh": "ball",
+     "at": [
+      0,
+      0.63,
+      -0.048
+     ],
+     "size": [
+      0.168,
+      0.156,
+      0.165
+     ],
+     "color": "pgCream",
+     "joint": "head"
+    },
+    {
+     "name": "nose",
+     "mesh": "ball",
+     "at": [
+      0,
+      0.606,
+      -0.216
+     ],
+     "size": [
+      0.024,
+      0.024,
+      0.03
+     ],
+     "color": "pgBrownDark",
+     "joint": "head"
+    },
+    {
+     "name": "brim",
+     "mesh": "cyl",
+     "at": [
+      0,
+      0.765,
+      0
+     ],
+     "size": [
+      0.231,
+      0.03,
+      0.231
+     ],
+     "color": "pgPurpleDark",
+     "joint": "head"
+    },
+    {
+     "name": "band",
+     "mesh": "cyl",
+     "at": [
+      0,
+      0.792,
+      0
+     ],
+     "size": [
+      0.165,
+      0.036,
+      0.165
+     ],
+     "color": "pgAmber",
+     "joint": "head"
+    },
+    {
+     "name": "hat",
+     "mesh": "cone",
+     "at": [
+      0,
+      0.792,
+      0.018
+     ],
+     "size": [
+      0.168,
+      0.324,
+      0.168
+     ],
+     "color": "pgPurpleDark",
+     "joint": "head"
+    },
+    {
+     "name": "eye_l",
+     "mesh": "ball",
+     "at": [
+      0.072,
+      0.636,
+      -0.192
+     ],
+     "size": [
+      0.024,
+      0.033,
+      0.018
+     ],
+     "color": "pgEye",
+     "joint": "head",
+     "outline": false
+    },
+    {
+     "name": "shine_l",
+     "mesh": "ball",
+     "at": [
+      0.063,
+      0.654,
+      -0.207
+     ],
+     "size": [
+      0.0075,
+      0.009,
+      0.0075
+     ],
+     "color": "pgWhite",
+     "joint": "head",
+     "outline": false
+    },
+    {
+     "name": "blush_l",
+     "mesh": "ball",
+     "at": [
+      0.114,
+      0.585,
+      -0.183
+     ],
+     "size": [
+      0.024,
+      0.0135,
+      0.009
+     ],
+     "color": "pgPink",
+     "joint": "head",
+     "outline": false
+    },
+    {
+     "name": "eye_r",
+     "mesh": "ball",
+     "at": [
+      -0.072,
+      0.636,
+      -0.192
+     ],
+     "size": [
+      0.024,
+      0.033,
+      0.018
+     ],
+     "color": "pgEye",
+     "joint": "head",
+     "outline": false
+    },
+    {
+     "name": "shine_r",
+     "mesh": "ball",
+     "at": [
+      -0.063,
+      0.654,
+      -0.207
+     ],
+     "size": [
+      0.0075,
+      0.009,
+      0.0075
+     ],
+     "color": "pgWhite",
+     "joint": "head",
+     "outline": false
+    },
+    {
+     "name": "blush_r",
+     "mesh": "ball",
+     "at": [
+      -0.114,
+      0.585,
+      -0.183
+     ],
+     "size": [
+      0.024,
+      0.0135,
+      0.009
+     ],
+     "color": "pgPink",
+     "joint": "head",
+     "outline": false
+    },
+    {
+     "name": "arm_l",
+     "mesh": "cyl",
+     "at": [
+      0.168,
+      0.306,
+      0
+     ],
+     "size": [
+      0.039,
+      0.138,
+      0.039
+     ],
+     "color": "pgPurple",
+     "joint": "armL"
+    },
+    {
+     "name": "hand_l",
+     "mesh": "ball",
+     "at": [
+      0.174,
+      0.306,
+      -0.018
+     ],
+     "size": [
+      0.048,
+      0.048,
+      0.048
+     ],
+     "color": "pgCream",
+     "joint": "armL"
+    },
+    {
+     "name": "arm_r",
+     "mesh": "cyl",
+     "at": [
+      -0.168,
+      0.306,
+      0
+     ],
+     "size": [
+      0.039,
+      0.138,
+      0.039
+     ],
+     "color": "pgPurple",
+     "joint": "armR"
+    },
+    {
+     "name": "hand_r",
+     "mesh": "ball",
+     "at": [
+      -0.174,
+      0.306,
+      -0.018
+     ],
+     "size": [
+      0.048,
+      0.048,
+      0.048
+     ],
+     "color": "pgCream",
+     "joint": "armR"
+    },
+    {
+     "name": "book",
+     "mesh": "box",
+     "at": [
+      -0.198,
+      0.336,
+      -0.078
+     ],
+     "size": [
+      0.18,
+      0.144,
+      0.03
+     ],
+     "color": "pgRed",
+     "rot": [
+      12,
+      0,
+      0
+     ],
+     "joint": "armR"
+    },
+    {
+     "name": "pages",
+     "mesh": "box",
+     "at": [
+      -0.198,
+      0.336,
+      -0.096
+     ],
+     "size": [
+      0.162,
+      0.126,
+      0.015
+     ],
+     "color": "pgCream",
+     "rot": [
+      12,
+      0,
+      0
+     ],
+     "joint": "armR"
+    },
+    {
+     "name": "spark",
+     "mesh": "ball",
+     "at": [
+      0.21,
+      0.312,
+      -0.054
+     ],
+     "size": [
+      0.03,
+      0.03,
+      0.03
+     ],
+     "color": "pgAmber",
+     "joint": "armL",
+     "outline": false
+    }
+   ]
+  },
+  "champion": {
+   "name": "Grimtusk",
+   "kind": "character",
+   "about": "Grimtusk (T1, T3), the PvP player far too strong to beat: a huge boar in dark spiked plate, a horned helm and a two-handed axe, half again Juniper's height; imposing, calm-faced, not frightening (PG-Q13).",
+   "role": "champion",
+   "height": 1.53,
+   "poses": [
+    "idle",
+    "cheer",
+    "slump",
+    "wave",
+    "strike"
+   ],
+   "parts": [
+    {
+     "name": "leg_l",
+     "mesh": "cyl",
+     "at": [
+      0.135,
+      0.0675,
+      0
+     ],
+     "size": [
+      0.0855,
+      0.225,
+      0.0855
+     ],
+     "color": "pgSpike",
+     "joint": "legL"
+    },
+    {
+     "name": "foot_l",
+     "mesh": "ball",
+     "at": [
+      0.135,
+      0.054,
+      -0.036
+     ],
+     "size": [
+      0.09,
+      0.054,
+      0.1215
+     ],
+     "color": "pgInk",
+     "joint": "legL"
+    },
+    {
+     "name": "leg_r",
+     "mesh": "cyl",
+     "at": [
+      -0.135,
+      0.0675,
+      0
+     ],
+     "size": [
+      0.0855,
+      0.225,
+      0.0855
+     ],
+     "color": "pgSpike",
+     "joint": "legR"
+    },
+    {
+     "name": "foot_r",
+     "mesh": "ball",
+     "at": [
+      -0.135,
+      0.054,
+      -0.036
+     ],
+     "size": [
+      0.09,
+      0.054,
+      0.1215
+     ],
+     "color": "pgInk",
+     "joint": "legR"
+    },
+    {
+     "name": "body",
+     "mesh": "ball",
+     "at": [
+      0,
+      0.531,
+      0
+     ],
+     "size": [
+      0.27,
+      0.261,
+      0.27
+     ],
+     "color": "pgBoar"
+    },
+    {
+     "name": "plate",
+     "mesh": "ball",
+     "at": [
+      0,
+      0.549,
+      -0.054
+     ],
+     "size": [
+      0.252,
+      0.2295,
+      0.234
+     ],
+     "color": "pgSpike"
+    },
+    {
+     "name": "belt",
+     "mesh": "cyl",
+     "at": [
+      0,
+      0.3375,
+      0
+     ],
+     "size": [
+      0.2655,
+      0.063,
+      0.2655
+     ],
+     "color": "pgBrownDark"
+    },
+    {
+     "name": "buckle",
+     "mesh": "box",
+     "at": [
+      0,
+      0.369,
+      -0.261
+     ],
+     "size": [
+      0.09,
+      0.072,
+      0.027
+     ],
+     "color": "pgSteel"
+    },
+    {
+     "name": "pad_l",
+     "mesh": "ball",
+     "at": [
+      0.306,
+      0.765,
+      0
+     ],
+     "size": [
+      0.1215,
+      0.0945,
+      0.135
+     ],
+     "color": "pgSpike"
+    },
+    {
+     "name": "pad_r",
+     "mesh": "ball",
+     "at": [
+      -0.306,
+      0.765,
+      0
+     ],
+     "size": [
+      0.1215,
+      0.0945,
+      0.135
+     ],
+     "color": "pgSpike"
+    },
+    {
+     "name": "spike_l",
+     "mesh": "cone",
+     "at": [
+      0.324,
+      0.8325,
+      0
+     ],
+     "size": [
+      0.036,
+      0.135,
+      0.036
+     ],
+     "color": "pgSteel"
+    },
+    {
+     "name": "spike_r",
+     "mesh": "cone",
+     "at": [
+      -0.324,
+      0.8325,
+      0
+     ],
+     "size": [
+      0.036,
+      0.135,
+      0.036
+     ],
+     "color": "pgSteel"
+    },
+    {
+     "name": "head",
+     "mesh": "ball",
+     "at": [
+      0,
+      1.017,
+      0
+     ],
+     "size": [
+      0.279,
+      0.261,
+      0.288
+     ],
+     "color": "pgBoar",
+     "joint": "head"
+    },
+    {
+     "name": "snout",
+     "mesh": "cyl",
+     "at": [
+      0,
+      0.927,
+      -0.3465
+     ],
+     "size": [
+      0.1125,
+      0.135,
+      0.1125
+     ],
+     "color": "pgPink",
+     "rot": [
+      90,
+      0,
+      0
+     ],
+     "joint": "head"
+    },
+    {
+     "name": "nostril_l",
+     "mesh": "ball",
+     "at": [
+      0.045,
+      0.936,
+      -0.351
+     ],
+     "size": [
+      0.018,
+      0.018,
+      0.009
+     ],
+     "color": "pgBoarDark",
+     "joint": "head",
+     "outline": false
+    },
+    {
+     "name": "nostril_r",
+     "mesh": "ball",
+     "at": [
+      -0.045,
+      0.936,
+      -0.351
+     ],
+     "size": [
+      0.018,
+      0.018,
+      0.009
+     ],
+     "color": "pgBoarDark",
+     "joint": "head",
+     "outline": false
+    },
+    {
+     "name": "tusk_l",
+     "mesh": "cone",
+     "at": [
+      0.117,
+      0.8145,
+      -0.279
+     ],
+     "size": [
+      0.0225,
+      0.135,
+      0.0225
+     ],
+     "color": "pgCream",
+     "joint": "head"
+    },
+    {
+     "name": "tusk_r",
+     "mesh": "cone",
+     "at": [
+      -0.117,
+      0.8145,
+      -0.279
+     ],
+     "size": [
+      0.0225,
+      0.135,
+      0.0225
+     ],
+     "color": "pgCream",
+     "joint": "head"
+    },
+    {
+     "name": "helm",
+     "mesh": "ball",
+     "at": [
+      0,
+      1.143,
+      0.027
+     ],
+     "size": [
+      0.297,
+      0.1935,
+      0.306
+     ],
+     "color": "pgSpike",
+     "joint": "head"
+    },
+    {
+     "name": "helm_rim",
+     "mesh": "cyl",
+     "at": [
+      0,
+      1.062,
+      0.027
+     ],
+     "size": [
+      0.306,
+      0.054,
+      0.315
+     ],
+     "color": "pgSteelDark",
+     "joint": "head"
+    },
+    {
+     "name": "horn_l",
+     "mesh": "cone",
+     "at": [
+      0.3476,
+      1.2468,
+      0.027
+     ],
+     "size": [
+      0.0495,
+      0.27,
+      0.0495
+     ],
+     "color": "pgCream",
+     "rot": [
+      0,
+      0,
+      40
+     ],
+     "joint": "head"
+    },
+    {
+     "name": "horn_r",
+     "mesh": "cone",
+     "at": [
+      -0.3476,
+      1.2468,
+      0.027
+     ],
+     "size": [
+      0.0495,
+      0.27,
+      0.0495
+     ],
+     "color": "pgCream",
+     "rot": [
+      0,
+      0,
+      -40
+     ],
+     "joint": "head"
+    },
+    {
+     "name": "eye_l",
+     "mesh": "ball",
+     "at": [
+      0.126,
+      1.008,
+      -0.252
+     ],
+     "size": [
+      0.036,
+      0.0405,
+      0.027
+     ],
+     "color": "pgEye",
+     "joint": "head",
+     "outline": false
+    },
+    {
+     "name": "shine_l",
+     "mesh": "ball",
+     "at": [
+      0.111,
+      1.035,
+      -0.273
+     ],
+     "size": [
+      0.0105,
+      0.0135,
+      0.0105
+     ],
+     "color": "pgWhite",
+     "joint": "head",
+     "outline": false
+    },
+    {
+     "name": "eye_r",
+     "mesh": "ball",
+     "at": [
+      -0.126,
+      1.008,
+      -0.252
+     ],
+     "size": [
+      0.036,
+      0.0405,
+      0.027
+     ],
+     "color": "pgEye",
+     "joint": "head",
+     "outline": false
+    },
+    {
+     "name": "shine_r",
+     "mesh": "ball",
+     "at": [
+      -0.114,
+      1.035,
+      -0.273
+     ],
+     "size": [
+      0.0105,
+      0.0135,
+      0.0105
+     ],
+     "color": "pgWhite",
+     "joint": "head",
+     "outline": false
+    },
+    {
+     "name": "arm_l",
+     "mesh": "cyl",
+     "at": [
+      0.297,
+      0.4395,
+      0
+     ],
+     "size": [
+      0.0585,
+      0.225,
+      0.0585
+     ],
+     "color": "pgSpike",
+     "joint": "armL"
+    },
+    {
+     "name": "hand_l",
+     "mesh": "ball",
+     "at": [
+      0.306,
+      0.441,
+      -0.027
+     ],
+     "size": [
+      0.072,
+      0.072,
+      0.072
+     ],
+     "color": "pgBoarDark",
+     "joint": "armL"
+    },
+    {
+     "name": "arm_r",
+     "mesh": "cyl",
+     "at": [
+      -0.297,
+      0.4395,
+      0
+     ],
+     "size": [
+      0.0585,
+      0.225,
+      0.0585
+     ],
+     "color": "pgSpike",
+     "joint": "armR"
+    },
+    {
+     "name": "hand_r",
+     "mesh": "ball",
+     "at": [
+      -0.306,
+      0.441,
+      -0.027
+     ],
+     "size": [
+      0.072,
+      0.072,
+      0.072
+     ],
+     "color": "pgBoarDark",
+     "joint": "armR"
+    },
+    {
+     "name": "axe_haft",
+     "mesh": "cyl",
+     "at": [
+      -0.324,
+      0.27,
+      -0.099
+     ],
+     "size": [
+      0.027,
+      0.9,
+      0.027
+     ],
+     "color": "pgBrownDark",
+     "joint": "armR"
+    },
+    {
+     "name": "axe_blade_a",
+     "mesh": "box",
+     "at": [
+      -0.441,
+      1.062,
+      -0.099
+     ],
+     "size": [
+      0.198,
+      0.288,
+      0.036
+     ],
+     "color": "pgSteelDark",
+     "joint": "armR"
+    },
+    {
+     "name": "axe_blade_b",
+     "mesh": "box",
+     "at": [
+      -0.207,
+      1.062,
+      -0.099
+     ],
+     "size": [
+      0.198,
+      0.288,
+      0.036
+     ],
+     "color": "pgSteelDark",
+     "joint": "armR"
+    },
+    {
+     "name": "axe_cap",
+     "mesh": "cone",
+     "at": [
+      -0.324,
+      1.152,
+      -0.099
+     ],
+     "size": [
+      0.0315,
+      0.09,
+      0.0315
+     ],
+     "color": "pgSteel",
+     "joint": "armR"
+    }
+   ]
+  },
+  "juniper": {
+   "name": "Juniper",
+   "kind": "hero",
+   "about": "Anne's newt knight: a steel helm with an orange crest, plate, a sword and a leaf shield.",
+   "height": 1.014,
+   "poses": [
+    "idle",
+    "cheer",
+    "slump",
+    "wave",
+    "ready",
+    "dance",
+    "strike",
+    "guard",
+    "shell_crack"
+   ],
+   "parts": [
+    {
+     "name": "leg_l",
+     "mesh": "cyl",
+     "at": [
+      0.078,
+      0.048,
+      0
+     ],
+     "size": [
+      0.045,
+      0.132,
+      0.045
+     ],
+     "color": "pgSteelDark",
+     "joint": "legL"
+    },
+    {
+     "name": "foot_l",
+     "mesh": "ball",
+     "at": [
+      0.078,
+      0.033,
+      -0.024
+     ],
+     "size": [
+      0.051,
+      0.033,
+      0.069
+     ],
+     "color": "pgNewtDark",
+     "joint": "legL"
+    },
+    {
+     "name": "leg_r",
+     "mesh": "cyl",
+     "at": [
+      -0.078,
+      0.048,
+      0
+     ],
+     "size": [
+      0.045,
+      0.132,
+      0.045
+     ],
+     "color": "pgSteelDark",
+     "joint": "legR"
+    },
+    {
+     "name": "foot_r",
+     "mesh": "ball",
+     "at": [
+      -0.078,
+      0.033,
+      -0.024
+     ],
+     "size": [
+      0.051,
+      0.033,
+      0.069
+     ],
+     "color": "pgNewtDark",
+     "joint": "legR"
+    },
+    {
+     "name": "tail",
+     "mesh": "cone",
+     "at": [
+      0,
+      0.1853,
+      0.0513
+     ],
+     "size": [
+      0.045,
+      0.252,
+      0.045
+     ],
+     "color": "pgNewt",
+     "rot": [
+      112,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "body",
+     "mesh": "ball",
+     "at": [
+      0,
+      0.33,
+      0
+     ],
+     "size": [
+      0.15,
+      0.15,
+      0.144
+     ],
+     "color": "pgNewt"
+    },
+    {
+     "name": "plate",
+     "mesh": "ball",
+     "at": [
+      0,
+      0.342,
+      -0.036
+     ],
+     "size": [
+      0.141,
+      0.135,
+      0.123
+     ],
+     "color": "pgSteel"
+    },
+    {
+     "name": "belt",
+     "mesh": "cyl",
+     "at": [
+      0,
+      0.213,
+      0
+     ],
+     "size": [
+      0.15,
+      0.042,
+      0.15
+     ],
+     "color": "pgBrown"
+    },
+    {
+     "name": "collar",
+     "mesh": "cyl",
+     "at": [
+      0,
+      0.45,
+      0
+     ],
+     "size": [
+      0.114,
+      0.048,
+      0.114
+     ],
+     "color": "pgAmber"
+    },
+    {
+     "name": "head",
+     "mesh": "ball",
+     "at": [
+      0,
+      0.672,
+      0
+     ],
+     "size": [
+      0.189,
+      0.18,
+      0.195
+     ],
+     "color": "pgNewt",
+     "joint": "head"
+    },
+    {
+     "name": "helm",
+     "mesh": "ball",
+     "at": [
+      0,
+      0.738,
+      0.012
+     ],
+     "size": [
+      0.201,
+      0.144,
+      0.207
+     ],
+     "color": "pgSteel",
+     "joint": "head"
+    },
+    {
+     "name": "helm_rim",
+     "mesh": "cyl",
+     "at": [
+      0,
+      0.684,
+      0.012
+     ],
+     "size": [
+      0.204,
+      0.036,
+      0.21
+     ],
+     "color": "pgSteelDark",
+     "joint": "head"
+    },
+    {
+     "name": "crest",
+     "mesh": "cone",
+     "at": [
+      0,
+      0.858,
+      0.024
+     ],
+     "size": [
+      0.027,
+      0.156,
+      0.039
+     ],
+     "color": "pgOrange",
+     "joint": "head"
+    },
+    {
+     "name": "eye_l",
+     "mesh": "ball",
+     "at": [
+      0.081,
+      0.642,
+      -0.18
+     ],
+     "size": [
+      0.024,
+      0.033,
+      0.018
+     ],
+     "color": "pgEye",
+     "joint": "head",
+     "outline": false
+    },
+    {
+     "name": "shine_l",
+     "mesh": "ball",
+     "at": [
+      0.072,
+      0.66,
+      -0.195
+     ],
+     "size": [
+      0.0075,
+      0.009,
+      0.0075
+     ],
+     "color": "pgWhite",
+     "joint": "head",
+     "outline": false
+    },
+    {
+     "name": "blush_l",
+     "mesh": "ball",
+     "at": [
+      0.123,
+      0.591,
+      -0.171
+     ],
+     "size": [
+      0.024,
+      0.0135,
+      0.009
+     ],
+     "color": "pgPink",
+     "joint": "head",
+     "outline": false
+    },
+    {
+     "name": "eye_r",
+     "mesh": "ball",
+     "at": [
+      -0.081,
+      0.642,
+      -0.18
+     ],
+     "size": [
+      0.024,
+      0.033,
+      0.018
+     ],
+     "color": "pgEye",
+     "joint": "head",
+     "outline": false
+    },
+    {
+     "name": "shine_r",
+     "mesh": "ball",
+     "at": [
+      -0.072,
+      0.66,
+      -0.195
+     ],
+     "size": [
+      0.0075,
+      0.009,
+      0.0075
+     ],
+     "color": "pgWhite",
+     "joint": "head",
+     "outline": false
+    },
+    {
+     "name": "blush_r",
+     "mesh": "ball",
+     "at": [
+      -0.123,
+      0.591,
+      -0.171
+     ],
+     "size": [
+      0.024,
+      0.0135,
+      0.009
+     ],
+     "color": "pgPink",
+     "joint": "head",
+     "outline": false
+    },
+    {
+     "name": "arm_l",
+     "mesh": "cyl",
+     "at": [
+      0.174,
+      0.294,
+      0
+     ],
+     "size": [
+      0.039,
+      0.15,
+      0.039
+     ],
+     "color": "pgSteelDark",
+     "joint": "armL"
+    },
+    {
+     "name": "hand_l",
+     "mesh": "ball",
+     "at": [
+      0.18,
+      0.294,
+      -0.018
+     ],
+     "size": [
+      0.048,
+      0.048,
+      0.048
+     ],
+     "color": "pgNewt",
+     "joint": "armL"
+    },
+    {
+     "name": "arm_r",
+     "mesh": "cyl",
+     "at": [
+      -0.174,
+      0.294,
+      0
+     ],
+     "size": [
+      0.039,
+      0.15,
+      0.039
+     ],
+     "color": "pgSteelDark",
+     "joint": "armR"
+    },
+    {
+     "name": "hand_r",
+     "mesh": "ball",
+     "at": [
+      -0.18,
+      0.294,
+      -0.018
+     ],
+     "size": [
+      0.048,
+      0.048,
+      0.048
+     ],
+     "color": "pgNewt",
+     "joint": "armR"
+    },
+    {
+     "name": "blade",
+     "mesh": "box",
+     "at": [
+      -0.192,
+      0.504,
+      -0.066
+     ],
+     "size": [
+      0.054,
+      0.348,
+      0.024
+     ],
+     "color": "pgSteel",
+     "joint": "armR"
+    },
+    {
+     "name": "guard",
+     "mesh": "box",
+     "at": [
+      -0.192,
+      0.324,
+      -0.042
+     ],
+     "size": [
+      0.138,
+      0.024,
+      0.036
+     ],
+     "color": "pgAmber",
+     "joint": "armR"
+    },
+    {
+     "name": "grip",
+     "mesh": "cyl",
+     "at": [
+      -0.192,
+      0.246,
+      -0.03
+     ],
+     "size": [
+      0.015,
+      0.072,
+      0.015
+     ],
+     "color": "pgBrown",
+     "joint": "armR"
+    },
+    {
+     "name": "pommel",
+     "mesh": "ball",
+     "at": [
+      -0.192,
+      0.24,
+      -0.024
+     ],
+     "size": [
+      0.021,
+      0.021,
+      0.021
+     ],
+     "color": "pgAmber",
+     "joint": "armR"
+    },
+    {
+     "name": "shield",
+     "mesh": "ball",
+     "at": [
+      0.228,
+      0.354,
+      -0.102
+     ],
+     "size": [
+      0.108,
+      0.156,
+      0.03
+     ],
+     "color": "pgLeaf",
+     "joint": "armL"
+    },
+    {
+     "name": "vein",
+     "mesh": "cyl",
+     "at": [
+      0.228,
+      0.216,
+      -0.126
+     ],
+     "size": [
+      0.009,
+      0.276,
+      0.009
+     ],
+     "color": "pgMoss",
+     "joint": "armL"
+    },
+    {
+     "name": "boss",
+     "mesh": "ball",
+     "at": [
+      0.228,
+      0.36,
+      -0.132
+     ],
+     "size": [
+      0.027,
+      0.027,
+      0.027
+     ],
+     "color": "pgAmber",
+     "joint": "armL"
+    }
+   ]
+  },
+  "juniper_book": {
+   "name": "Juniper",
+   "kind": "loadout",
+   "about": "Juniper with the spell book of mending instead of the sword (the Anne game's gear B).",
+   "base": "juniper",
+   "drop": [
+    "blade",
+    "guard",
+    "grip",
+    "pommel"
+   ],
+   "poses": [
+    "idle",
+    "cheer",
+    "slump",
+    "wave",
+    "ready",
+    "mend"
+   ],
+   "parts": [
+    {
+     "name": "book",
+     "mesh": "box",
+     "at": [
+      -0.204,
+      0.324,
+      -0.078
+     ],
+     "size": [
+      0.174,
+      0.138,
+      0.024
+     ],
+     "color": "pgPurple",
+     "rot": [
+      10,
+      0,
+      0
+     ],
+     "joint": "armR"
+    },
+    {
+     "name": "pages",
+     "mesh": "box",
+     "at": [
+      -0.204,
+      0.324,
+      -0.093
+     ],
+     "size": [
+      0.156,
+      0.12,
+      0.015
+     ],
+     "color": "pgCream",
+     "rot": [
+      10,
+      0,
+      0
+     ],
+     "joint": "armR"
+    },
+    {
+     "name": "book_glow",
+     "mesh": "ball",
+     "at": [
+      -0.204,
+      0.438,
+      -0.108
+     ],
+     "size": [
+      0.027,
+      0.027,
+      0.027
+     ],
+     "color": "pgAmber",
+     "joint": "armR",
+     "outline": false
+    }
+   ]
+  },
+  "juniper_rune": {
+   "name": "Juniper",
+   "kind": "loadout",
+   "about": "Juniper's gear with the Rune of Safety set into it: a stone with a glowing teal mark on the shield's boss and the sword's pommel (PG-Q12 A).",
+   "base": "juniper",
+   "drop": [],
+   "poses": [
+    "idle",
+    "cheer",
+    "slump",
+    "wave"
+   ],
+   "parts": [
+    {
+     "name": "rune_shield",
+     "mesh": "ball",
+     "at": [
+      0.228,
+      0.36,
+      -0.156
+     ],
+     "size": [
+      0.039,
+      0.039,
+      0.018
+     ],
+     "color": "pgStone",
+     "joint": "armL"
+    },
+    {
+     "name": "rune_shield_mark",
+     "mesh": "box",
+     "at": [
+      0.228,
+      0.36,
+      -0.177
+     ],
+     "size": [
+      0.012,
+      0.048,
+      0.006
+     ],
+     "color": "pgRune",
+     "joint": "armL",
+     "outline": false
+    },
+    {
+     "name": "rune_shield_bar",
+     "mesh": "box",
+     "at": [
+      0.228,
+      0.372,
+      -0.177
+     ],
+     "size": [
+      0.042,
+      0.012,
+      0.006
+     ],
+     "color": "pgRune",
+     "joint": "armL",
+     "outline": false
+    },
+    {
+     "name": "rune_sword",
+     "mesh": "ball",
+     "at": [
+      -0.192,
+      0.216,
+      -0.024
+     ],
+     "size": [
+      0.033,
+      0.033,
+      0.033
+     ],
+     "color": "pgStone",
+     "joint": "armR"
+    },
+    {
+     "name": "rune_sword_mark",
+     "mesh": "box",
+     "at": [
+      -0.192,
+      0.216,
+      -0.057
+     ],
+     "size": [
+      0.012,
+      0.036,
+      0.006
+     ],
+     "color": "pgRune",
+     "joint": "armR",
+     "outline": false
+    }
+   ]
+  },
+  "lurer": {
+   "name": "Mossbrook",
+   "kind": "character",
+   "about": "Mossbrook (T1, T3), who asks Anne and Wren to help with a boss and leads them into the Thornwilds: a friendly-looking badger ranger in a mossy hooded cloak, holding up a lantern.",
+   "role": "lurer",
+   "height": 0.9,
+   "poses": [
+    "idle",
+    "cheer",
+    "slump",
+    "wave",
+    "beckon"
+   ],
+   "parts": [
+    {
+     "name": "leg_l",
+     "mesh": "cyl",
+     "at": [
+      0.072,
+      0.048,
+      0
+     ],
+     "size": [
+      0.045,
+      0.132,
+      0.045
+     ],
+     "color": "pgBrownDark",
+     "joint": "legL"
+    },
+    {
+     "name": "foot_l",
+     "mesh": "ball",
+     "at": [
+      0.072,
+      0.033,
+      -0.024
+     ],
+     "size": [
+      0.051,
+      0.033,
+      0.069
+     ],
+     "color": "pgBrownDark",
+     "joint": "legL"
+    },
+    {
+     "name": "leg_r",
+     "mesh": "cyl",
+     "at": [
+      -0.072,
+      0.048,
+      0
+     ],
+     "size": [
+      0.045,
+      0.132,
+      0.045
+     ],
+     "color": "pgBrownDark",
+     "joint": "legR"
+    },
+    {
+     "name": "foot_r",
+     "mesh": "ball",
+     "at": [
+      -0.072,
+      0.033,
+      -0.024
+     ],
+     "size": [
+      0.051,
+      0.033,
+      0.069
+     ],
+     "color": "pgBrownDark",
+     "joint": "legR"
+    },
+    {
+     "name": "body",
+     "mesh": "ball",
+     "at": [
+      0,
+      0.354,
+      0
+     ],
+     "size": [
+      0.138,
+      0.147,
+      0.138
+     ],
+     "color": "pgBadger"
+    },
+    {
+     "name": "cloak",
+     "mesh": "cone",
+     "at": [
+      0,
+      0.12,
+      0.024
+     ],
+     "size": [
+      0.186,
+      0.396,
+      0.186
+     ],
+     "color": "pgMoss"
+    },
+    {
+     "name": "cloak_hem",
+     "mesh": "cyl",
+     "at": [
+      0,
+      0.12,
+      0.024
+     ],
+     "size": [
+      0.183,
+      0.024,
+      0.183
+     ],
+     "color": "pgPine"
+    },
+    {
+     "name": "head",
+     "mesh": "ball",
+     "at": [
+      0,
+      0.642,
+      0
+     ],
+     "size": [
+      0.174,
+      0.162,
+      0.18
+     ],
+     "color": "pgBadger",
+     "joint": "head"
+    },
+    {
+     "name": "stripe",
+     "mesh": "ball",
+     "at": [
+      0,
+      0.702,
+      -0.042
+     ],
+     "size": [
+      0.039,
+      0.126,
+      0.168
+     ],
+     "color": "pgWhite",
+     "joint": "head"
+    },
+    {
+     "name": "cheek_l",
+     "mesh": "ball",
+     "at": [
+      0.09,
+      0.606,
+      -0.12
+     ],
+     "size": [
+      0.039,
+      0.051,
+      0.06
+     ],
+     "color": "pgWhite",
+     "joint": "head"
+    },
+    {
+     "name": "cheek_r",
+     "mesh": "ball",
+     "at": [
+      -0.09,
+      0.606,
+      -0.12
+     ],
+     "size": [
+      0.039,
+      0.051,
+      0.06
+     ],
+     "color": "pgWhite",
+     "joint": "head"
+    },
+    {
+     "name": "nose",
+     "mesh": "ball",
+     "at": [
+      0,
+      0.612,
+      -0.18
+     ],
+     "size": [
+      0.024,
+      0.018,
+      0.024
+     ],
+     "color": "pgEye",
+     "joint": "head"
+    },
+    {
+     "name": "hood",
+     "mesh": "ball",
+     "at": [
+      0,
+      0.696,
+      0.042
+     ],
+     "size": [
+      0.198,
+      0.177,
+      0.192
+     ],
+     "color": "pgMoss",
+     "joint": "head"
+    },
+    {
+     "name": "hood_peak",
+     "mesh": "cone",
+     "at": [
+      0,
+      0.7897,
+      0.072
+     ],
+     "size": [
+      0.06,
+      0.144,
+      0.06
+     ],
+     "color": "pgMoss",
+     "rot": [
+      30,
+      0,
+      0
+     ],
+     "joint": "head"
+    },
+    {
+     "name": "eye_l",
+     "mesh": "ball",
+     "at": [
+      0.084,
+      0.648,
+      -0.168
+     ],
+     "size": [
+      0.024,
+      0.033,
+      0.018
+     ],
+     "color": "pgEye",
+     "joint": "head",
+     "outline": false
+    },
+    {
+     "name": "shine_l",
+     "mesh": "ball",
+     "at": [
+      0.075,
+      0.666,
+      -0.183
+     ],
+     "size": [
+      0.0075,
+      0.009,
+      0.0075
+     ],
+     "color": "pgWhite",
+     "joint": "head",
+     "outline": false
+    },
+    {
+     "name": "blush_l",
+     "mesh": "ball",
+     "at": [
+      0.126,
+      0.597,
+      -0.159
+     ],
+     "size": [
+      0.024,
+      0.0135,
+      0.009
+     ],
+     "color": "pgPink",
+     "joint": "head",
+     "outline": false
+    },
+    {
+     "name": "eye_r",
+     "mesh": "ball",
+     "at": [
+      -0.084,
+      0.648,
+      -0.168
+     ],
+     "size": [
+      0.024,
+      0.033,
+      0.018
+     ],
+     "color": "pgEye",
+     "joint": "head",
+     "outline": false
+    },
+    {
+     "name": "shine_r",
+     "mesh": "ball",
+     "at": [
+      -0.075,
+      0.666,
+      -0.183
+     ],
+     "size": [
+      0.0075,
+      0.009,
+      0.0075
+     ],
+     "color": "pgWhite",
+     "joint": "head",
+     "outline": false
+    },
+    {
+     "name": "blush_r",
+     "mesh": "ball",
+     "at": [
+      -0.126,
+      0.597,
+      -0.159
+     ],
+     "size": [
+      0.024,
+      0.0135,
+      0.009
+     ],
+     "color": "pgPink",
+     "joint": "head",
+     "outline": false
+    },
+    {
+     "name": "arm_l",
+     "mesh": "cyl",
+     "at": [
+      0.174,
+      0.294,
+      0
+     ],
+     "size": [
+      0.039,
+      0.15,
+      0.039
+     ],
+     "color": "pgMoss",
+     "joint": "armL"
+    },
+    {
+     "name": "hand_l",
+     "mesh": "ball",
+     "at": [
+      0.18,
+      0.294,
+      -0.018
+     ],
+     "size": [
+      0.048,
+      0.048,
+      0.048
+     ],
+     "color": "pgBadger",
+     "joint": "armL"
+    },
+    {
+     "name": "arm_r",
+     "mesh": "cyl",
+     "at": [
+      -0.174,
+      0.294,
+      0
+     ],
+     "size": [
+      0.039,
+      0.15,
+      0.039
+     ],
+     "color": "pgMoss",
+     "joint": "armR"
+    },
+    {
+     "name": "hand_r",
+     "mesh": "ball",
+     "at": [
+      -0.18,
+      0.294,
+      -0.018
+     ],
+     "size": [
+      0.048,
+      0.048,
+      0.048
+     ],
+     "color": "pgBadger",
+     "joint": "armR"
+    },
+    {
+     "name": "lantern_top",
+     "mesh": "cone",
+     "at": [
+      0.198,
+      0.681,
+      -0.072
+     ],
+     "size": [
+      0.045,
+      0.054,
+      0.045
+     ],
+     "color": "pgBrownDark",
+     "joint": "armL"
+    },
+    {
+     "name": "lantern",
+     "mesh": "box",
+     "at": [
+      0.198,
+      0.636,
+      -0.072
+     ],
+     "size": [
+      0.078,
+      0.096,
+      0.078
+     ],
+     "color": "pgLamp",
+     "joint": "armL",
+     "outline": false
+    },
+    {
+     "name": "lantern_ring",
+     "mesh": "cyl",
+     "at": [
+      0.183,
+      0.75,
+      -0.072
+     ],
+     "size": [
+      0.018,
+      0.03,
+      0.018
+     ],
+     "color": "pgBrownDark",
+     "rot": [
+      0,
+      0,
+      -90
+     ],
+     "joint": "armL"
+    },
+    {
+     "name": "bow",
+     "mesh": "cyl",
+     "at": [
+      -0.2025,
+      0.2554,
+      0.12
+     ],
+     "size": [
+      0.012,
+      0.45,
+      0.012
+     ],
+     "color": "pgBrown",
+     "rot": [
+      0,
+      0,
+      -30
+     ]
+    }
+   ]
+  },
+  "pvp_area": {
+   "name": "the Thornwilds",
+   "kind": "prop",
+   "about": "The Thornwilds (T1, T3), where players can attack you: past old standing stones and a warning sign, grey-brown ground, dead trees and dark red thorn bushes; the scene's sky is dim. Facing +x is into the Thornwilds.",
+   "role": "pvp_area",
+   "height": 0.63,
+   "poses": [
+    "idle"
+   ],
+   "parts": [
+    {
+     "name": "ground",
+     "mesh": "cyl",
+     "at": [
+      0,
+      0,
+      -0.66
+     ],
+     "size": [
+      0.84,
+      0.012,
+      0.63
+     ],
+     "color": "pgThornGround"
+    },
+    {
+     "name": "stone_0",
+     "mesh": "box",
+     "at": [
+      0.36,
+      0.225,
+      0
+     ],
+     "size": [
+      0.15,
+      0.45,
+      0.12
+     ],
+     "color": "pgStoneDark"
+    },
+    {
+     "name": "stone_1",
+     "mesh": "box",
+     "at": [
+      -0.36,
+      0.255,
+      0
+     ],
+     "size": [
+      0.15,
+      0.51,
+      0.12
+     ],
+     "color": "pgStoneDark"
+    },
+    {
+     "name": "stone_2",
+     "mesh": "box",
+     "at": [
+      0.63,
+      0.165,
+      0.03
+     ],
+     "size": [
+      0.15,
+      0.33,
+      0.12
+     ],
+     "color": "pgStoneDark",
+     "rot": [
+      0,
+      0,
+      -8
+     ]
+    },
+    {
+     "name": "stone_3",
+     "mesh": "box",
+     "at": [
+      -0.66,
+      0.18,
+      0.018
+     ],
+     "size": [
+      0.15,
+      0.36,
+      0.12
+     ],
+     "color": "pgStoneDark",
+     "rot": [
+      0,
+      0,
+      6
+     ]
+    },
+    {
+     "name": "lintel",
+     "mesh": "box",
+     "at": [
+      0,
+      0.54,
+      0
+     ],
+     "size": [
+      0.9,
+      0.078,
+      0.132
+     ],
+     "color": "pgStoneDark"
+    },
+    {
+     "name": "sign_post",
+     "mesh": "cyl",
+     "at": [
+      0.45,
+      0,
+      -0.18
+     ],
+     "size": [
+      0.018,
+      0.36,
+      0.018
+     ],
+     "color": "pgDeadWood"
+    },
+    {
+     "name": "sign",
+     "mesh": "box",
+     "at": [
+      0.45,
+      0.354,
+      -0.18
+     ],
+     "size": [
+      0.27,
+      0.168,
+      0.018
+     ],
+     "color": "pgCream",
+     "rot": [
+      4,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "sign_mark",
+     "mesh": "box",
+     "at": [
+      0.45,
+      0.36,
+      -0.192
+     ],
+     "size": [
+      0.024,
+      0.09,
+      0.006
+     ],
+     "color": "pgRed",
+     "outline": false
+    },
+    {
+     "name": "sign_dot",
+     "mesh": "box",
+     "at": [
+      0.45,
+      0.294,
+      -0.192
+     ],
+     "size": [
+      0.024,
+      0.024,
+      0.006
+     ],
+     "color": "pgRed",
+     "outline": false
+    },
+    {
+     "name": "tree_0",
+     "mesh": "cyl",
+     "at": [
+      0.51,
+      0,
+      -0.72
+     ],
+     "size": [
+      0.036,
+      0.6,
+      0.036
+     ],
+     "color": "pgDeadWood"
+    },
+    {
+     "name": "branch_0a",
+     "mesh": "cyl",
+     "at": [
+      0.6803,
+      0.3826,
+      -0.72
+     ],
+     "size": [
+      0.015,
+      0.21,
+      0.015
+     ],
+     "color": "pgDeadWood",
+     "rot": [
+      0,
+      0,
+      50
+     ]
+    },
+    {
+     "name": "branch_0b",
+     "mesh": "cyl",
+     "at": [
+      0.3727,
+      0.3397,
+      -0.72
+     ],
+     "size": [
+      0.015,
+      0.168,
+      0.015
+     ],
+     "color": "pgDeadWood",
+     "rot": [
+      0,
+      0,
+      -45
+     ]
+    },
+    {
+     "name": "tree_1",
+     "mesh": "cyl",
+     "at": [
+      -0.45,
+      0,
+      -0.99
+     ],
+     "size": [
+      0.036,
+      0.51,
+      0.036
+     ],
+     "color": "pgDeadWood"
+    },
+    {
+     "name": "branch_1a",
+     "mesh": "cyl",
+     "at": [
+      -0.2797,
+      0.3136,
+      -0.99
+     ],
+     "size": [
+      0.015,
+      0.21,
+      0.015
+     ],
+     "color": "pgDeadWood",
+     "rot": [
+      0,
+      0,
+      50
+     ]
+    },
+    {
+     "name": "branch_1b",
+     "mesh": "cyl",
+     "at": [
+      -0.5873,
+      0.2797,
+      -0.99
+     ],
+     "size": [
+      0.015,
+      0.168,
+      0.015
+     ],
+     "color": "pgDeadWood",
+     "rot": [
+      0,
+      0,
+      -45
+     ]
+    },
+    {
+     "name": "tree_2",
+     "mesh": "cyl",
+     "at": [
+      -0.78,
+      0,
+      -0.51
+     ],
+     "size": [
+      0.036,
+      0.42,
+      0.036
+     ],
+     "color": "pgDeadWood"
+    },
+    {
+     "name": "branch_2a",
+     "mesh": "cyl",
+     "at": [
+      -0.6097,
+      0.2476,
+      -0.51
+     ],
+     "size": [
+      0.015,
+      0.21,
+      0.015
+     ],
+     "color": "pgDeadWood",
+     "rot": [
+      0,
+      0,
+      50
+     ]
+    },
+    {
+     "name": "branch_2b",
+     "mesh": "cyl",
+     "at": [
+      -0.9173,
+      0.2197,
+      -0.51
+     ],
+     "size": [
+      0.015,
+      0.168,
+      0.015
+     ],
+     "color": "pgDeadWood",
+     "rot": [
+      0,
+      0,
+      -45
+     ]
+    },
+    {
+     "name": "thorns_0",
+     "mesh": "ball",
+     "at": [
+      0.69,
+      0.09,
+      -0.36
+     ],
+     "size": [
+      0.09,
+      0.0675,
+      0.09
+     ],
+     "color": "pgThorn"
+    },
+    {
+     "name": "thorn_0",
+     "mesh": "cone",
+     "at": [
+      0.69,
+      0.135,
+      -0.36
+     ],
+     "size": [
+      0.018,
+      0.09,
+      0.018
+     ],
+     "color": "pgBoarDark"
+    },
+    {
+     "name": "thorns_1",
+     "mesh": "ball",
+     "at": [
+      -0.54,
+      0.105,
+      -0.45
+     ],
+     "size": [
+      0.105,
+      0.078,
+      0.105
+     ],
+     "color": "pgThorn"
+    },
+    {
+     "name": "thorn_1",
+     "mesh": "cone",
+     "at": [
+      -0.54,
+      0.165,
+      -0.45
+     ],
+     "size": [
+      0.018,
+      0.09,
+      0.018
+     ],
+     "color": "pgBoarDark"
+    },
+    {
+     "name": "thorns_2",
+     "mesh": "ball",
+     "at": [
+      0.12,
+      0.081,
+      -0.84
+     ],
+     "size": [
+      0.081,
+      0.06,
+      0.081
+     ],
+     "color": "pgThorn"
+    },
+    {
+     "name": "thorn_2",
+     "mesh": "cone",
+     "at": [
+      0.12,
+      0.117,
+      -0.84
+     ],
+     "size": [
+      0.018,
+      0.09,
+      0.018
+     ],
+     "color": "pgBoarDark"
+    },
+    {
+     "name": "thorns_3",
+     "mesh": "ball",
+     "at": [
+      0.66,
+      0.099,
+      -1.14
+     ],
+     "size": [
+      0.099,
+      0.0735,
+      0.099
+     ],
+     "color": "pgThorn"
+    },
+    {
+     "name": "thorn_3",
+     "mesh": "cone",
+     "at": [
+      0.66,
+      0.153,
+      -1.14
+     ],
+     "size": [
+      0.018,
+      0.09,
+      0.018
+     ],
+     "color": "pgBoarDark"
+    },
+    {
+     "name": "thorns_4",
+     "mesh": "ball",
+     "at": [
+      -0.9,
+      0.075,
+      -0.27
+     ],
+     "size": [
+      0.075,
+      0.0555,
+      0.075
+     ],
+     "color": "pgThorn"
+    },
+    {
+     "name": "thorn_4",
+     "mesh": "cone",
+     "at": [
+      -0.9,
+      0.105,
+      -0.27
+     ],
+     "size": [
+      0.018,
+      0.09,
+      0.018
+     ],
+     "color": "pgBoarDark"
+    }
+   ]
+  },
+  "rune_of_safety": {
+   "name": "the Rune of Safety",
+   "kind": "item",
+   "about": "The Rune of Safety (T1, T3): a palm-sized flat stone with a glowing teal mark; gear that carries it shows the same mark (PG-Q12).",
+   "role": "rune_of_safety",
+   "height": 0.12,
+   "poses": [
+    "idle"
+   ],
+   "parts": [
+    {
+     "name": "stone",
+     "mesh": "ball",
+     "at": [
+      0,
+      0.036,
+      0
+     ],
+     "size": [
+      0.078,
+      0.033,
+      0.09
+     ],
+     "color": "pgStone"
+    },
+    {
+     "name": "mark_a",
+     "mesh": "box",
+     "at": [
+      0,
+      0.069,
+      0
+     ],
+     "size": [
+      0.018,
+      0.009,
+      0.102
+     ],
+     "color": "pgRune",
+     "outline": false
+    },
+    {
+     "name": "mark_b",
+     "mesh": "box",
+     "at": [
+      0,
+      0.069,
+      0
+     ],
+     "size": [
+      0.09,
+      0.009,
+      0.018
+     ],
+     "color": "pgRune",
+     "outline": false
+    },
+    {
+     "name": "mark_c",
+     "mesh": "box",
+     "at": [
+      0,
+      0.069,
+      -0.03
+     ],
+     "size": [
+      0.054,
+      0.009,
+      0.018
+     ],
+     "color": "pgRune",
+     "outline": false
+    }
+   ]
+  },
+  "snail": {
+   "name": "The giant snail",
+   "kind": "hero",
+   "about": "The giant snail of Snail Hollow, the raid's boss. Its pose is its tell: rear (head up: it will slam) or curl (head hidden: shell up).",
+   "height": 0.912,
+   "poses": [
+    "idle",
+    "cheer",
+    "slump",
+    "wave",
+    "rear",
+    "curl",
+    "slam"
+   ],
+   "parts": [
+    {
+     "name": "foot",
+     "mesh": "ball",
+     "at": [
+      0,
+      0.102,
+      -0.06
+     ],
+     "size": [
+      0.174,
+      0.102,
+      0.405
+     ],
+     "color": "pgSnail"
+    },
+    {
+     "name": "foot_edge",
+     "mesh": "ball",
+     "at": [
+      0,
+      0.06,
+      -0.06
+     ],
+     "size": [
+      0.186,
+      0.045,
+      0.42
+     ],
+     "color": "pgSnail"
+    },
+    {
+     "name": "neck",
+     "mesh": "cyl",
+     "at": [
+      0,
+      0.135,
+      -0.288
+     ],
+     "size": [
+      0.087,
+      0.39,
+      0.093
+     ],
+     "color": "pgSnail",
+     "joint": "head"
+    },
+    {
+     "name": "head",
+     "mesh": "ball",
+     "at": [
+      0,
+      0.576,
+      -0.312
+     ],
+     "size": [
+      0.129,
+      0.129,
+      0.138
+     ],
+     "color": "pgSnail",
+     "joint": "head"
+    },
+    {
+     "name": "mouth",
+     "mesh": "ball",
+     "at": [
+      0,
+      0.528,
+      -0.444
+     ],
+     "size": [
+      0.045,
+      0.012,
+      0.012
+     ],
+     "color": "pgBrownDark",
+     "joint": "head",
+     "outline": false
+    },
+    {
+     "name": "stalk_l",
+     "mesh": "cyl",
+     "at": [
+      0.0826,
+      0.6838,
+      -0.324
+     ],
+     "size": [
+      0.012,
+      0.186,
+      0.012
+     ],
+     "color": "pgSnail",
+     "rot": [
+      0,
+      0,
+      14
+     ],
+     "joint": "head"
+    },
+    {
+     "name": "stalk_r",
+     "mesh": "cyl",
+     "at": [
+      -0.0826,
+      0.6838,
+      -0.324
+     ],
+     "size": [
+      0.012,
+      0.186,
+      0.012
+     ],
+     "color": "pgSnail",
+     "rot": [
+      0,
+      0,
+      -14
+     ],
+     "joint": "head"
+    },
+    {
+     "name": "eye_l",
+     "mesh": "ball",
+     "at": [
+      0.084,
+      0.876,
+      -0.33
+     ],
+     "size": [
+      0.036,
+      0.036,
+      0.036
+     ],
+     "color": "pgWhite",
+     "joint": "head"
+    },
+    {
+     "name": "eye_r",
+     "mesh": "ball",
+     "at": [
+      -0.084,
+      0.876,
+      -0.33
+     ],
+     "size": [
+      0.036,
+      0.036,
+      0.036
+     ],
+     "color": "pgWhite",
+     "joint": "head"
+    },
+    {
+     "name": "pupil_l",
+     "mesh": "ball",
+     "at": [
+      0.084,
+      0.876,
+      -0.36
+     ],
+     "size": [
+      0.018,
+      0.018,
+      0.015
+     ],
+     "color": "pgEye",
+     "joint": "head",
+     "outline": false
+    },
+    {
+     "name": "pupil_r",
+     "mesh": "ball",
+     "at": [
+      -0.084,
+      0.876,
+      -0.36
+     ],
+     "size": [
+      0.018,
+      0.018,
+      0.015
+     ],
+     "color": "pgEye",
+     "joint": "head",
+     "outline": false
+    },
+    {
+     "name": "blush_l",
+     "mesh": "ball",
+     "at": [
+      0.102,
+      0.552,
+      -0.42
+     ],
+     "size": [
+      0.024,
+      0.015,
+      0.009
+     ],
+     "color": "pgPink",
+     "joint": "head",
+     "outline": false
+    },
+    {
+     "name": "blush_r",
+     "mesh": "ball",
+     "at": [
+      -0.102,
+      0.552,
+      -0.42
+     ],
+     "size": [
+      0.024,
+      0.015,
+      0.009
+     ],
+     "color": "pgPink",
+     "joint": "head",
+     "outline": false
+    },
+    {
+     "name": "shell",
+     "mesh": "ball",
+     "at": [
+      0,
+      0.468,
+      0.156
+     ],
+     "size": [
+      0.186,
+      0.309,
+      0.294
+     ],
+     "color": "pgSnailShell"
+    },
+    {
+     "name": "whorl_0_l",
+     "mesh": "cyl",
+     "at": [
+      0.177,
+      0.474,
+      0.15
+     ],
+     "size": [
+      0.24,
+      0.018,
+      0.24
+     ],
+     "color": "pgSnailShellDark",
+     "rot": [
+      0,
+      0,
+      -90
+     ]
+    },
+    {
+     "name": "whorl_0_r",
+     "mesh": "cyl",
+     "at": [
+      -0.195,
+      0.474,
+      0.15
+     ],
+     "size": [
+      0.24,
+      0.018,
+      0.24
+     ],
+     "color": "pgSnailShellDark",
+     "rot": [
+      0,
+      0,
+      -90
+     ]
+    },
+    {
+     "name": "whorl_1_l",
+     "mesh": "cyl",
+     "at": [
+      0.186,
+      0.489,
+      0.138
+     ],
+     "size": [
+      0.165,
+      0.018,
+      0.165
+     ],
+     "color": "pgSnailShell",
+     "rot": [
+      0,
+      0,
+      -90
+     ]
+    },
+    {
+     "name": "whorl_1_r",
+     "mesh": "cyl",
+     "at": [
+      -0.204,
+      0.489,
+      0.138
+     ],
+     "size": [
+      0.165,
+      0.018,
+      0.165
+     ],
+     "color": "pgSnailShell",
+     "rot": [
+      0,
+      0,
+      -90
+     ]
+    },
+    {
+     "name": "whorl_2_l",
+     "mesh": "cyl",
+     "at": [
+      0.195,
+      0.504,
+      0.126
+     ],
+     "size": [
+      0.09,
+      0.018,
+      0.09
+     ],
+     "color": "pgSnailShellDark",
+     "rot": [
+      0,
+      0,
+      -90
+     ]
+    },
+    {
+     "name": "whorl_2_r",
+     "mesh": "cyl",
+     "at": [
+      -0.213,
+      0.504,
+      0.126
+     ],
+     "size": [
+      0.09,
+      0.018,
+      0.09
+     ],
+     "color": "pgSnailShellDark",
+     "rot": [
+      0,
+      0,
+      -90
+     ]
+    }
+   ]
+  },
+  "trimmer": {
+   "name": "Shinybeak",
+   "kind": "character",
+   "about": "Shinybeak (T1, T3), a player who offers to trim your armour cheap and keeps it: a magpie merchant in a flashy purple cape and a feathered cap, with a little silver hammer.",
+   "role": "trimmer",
+   "height": 0.918,
+   "poses": [
+    "idle",
+    "cheer",
+    "slump",
+    "wave"
+   ],
+   "parts": [
+    {
+     "name": "leg_l",
+     "mesh": "cyl",
+     "at": [
+      0.06,
+      0.048,
+      0
+     ],
+     "size": [
+      0.045,
+      0.132,
+      0.045
+     ],
+     "color": "pgInk",
+     "joint": "legL"
+    },
+    {
+     "name": "foot_l",
+     "mesh": "ball",
+     "at": [
+      0.06,
+      0.033,
+      -0.024
+     ],
+     "size": [
+      0.051,
+      0.033,
+      0.06
+     ],
+     "color": "pgGreyDark",
+     "joint": "legL"
+    },
+    {
+     "name": "leg_r",
+     "mesh": "cyl",
+     "at": [
+      -0.06,
+      0.048,
+      0
+     ],
+     "size": [
+      0.045,
+      0.132,
+      0.045
+     ],
+     "color": "pgInk",
+     "joint": "legR"
+    },
+    {
+     "name": "foot_r",
+     "mesh": "ball",
+     "at": [
+      -0.06,
+      0.033,
+      -0.024
+     ],
+     "size": [
+      0.051,
+      0.033,
+      0.06
+     ],
+     "color": "pgGreyDark",
+     "joint": "legR"
+    },
+    {
+     "name": "tail",
+     "mesh": "box",
+     "at": [
+      0,
+      0.276,
+      0.21
+     ],
+     "size": [
+      0.102,
+      0.036,
+      0.21
+     ],
+     "color": "pgInk",
+     "rot": [
+      -28,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "tail_sheen",
+     "mesh": "box",
+     "at": [
+      0,
+      0.288,
+      0.216
+     ],
+     "size": [
+      0.09,
+      0.018,
+      0.168
+     ],
+     "color": "pgSnailShellDark",
+     "rot": [
+      -28,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "body",
+     "mesh": "ball",
+     "at": [
+      0,
+      0.336,
+      0
+     ],
+     "size": [
+      0.132,
+      0.15,
+      0.135
+     ],
+     "color": "pgInk"
+    },
+    {
+     "name": "belly",
+     "mesh": "ball",
+     "at": [
+      0,
+      0.33,
+      -0.048
+     ],
+     "size": [
+      0.111,
+      0.117,
+      0.105
+     ],
+     "color": "pgWhite"
+    },
+    {
+     "name": "cape",
+     "mesh": "cone",
+     "at": [
+      0,
+      0.114,
+      0.036
+     ],
+     "size": [
+      0.174,
+      0.372,
+      0.177
+     ],
+     "color": "pgPurple"
+    },
+    {
+     "name": "cape_trim",
+     "mesh": "cyl",
+     "at": [
+      0,
+      0.465,
+      0.03
+     ],
+     "size": [
+      0.144,
+      0.03,
+      0.144
+     ],
+     "color": "pgAmber"
+    },
+    {
+     "name": "clasp",
+     "mesh": "ball",
+     "at": [
+      0,
+      0.48,
+      -0.108
+     ],
+     "size": [
+      0.024,
+      0.024,
+      0.024
+     ],
+     "color": "pgAmber"
+    },
+    {
+     "name": "head",
+     "mesh": "ball",
+     "at": [
+      0,
+      0.642,
+      0
+     ],
+     "size": [
+      0.162,
+      0.159,
+      0.168
+     ],
+     "color": "pgInk",
+     "joint": "head"
+    },
+    {
+     "name": "cheek_l",
+     "mesh": "ball",
+     "at": [
+      0.102,
+      0.618,
+      -0.09
+     ],
+     "size": [
+      0.045,
+      0.06,
+      0.075
+     ],
+     "color": "pgWhite",
+     "joint": "head"
+    },
+    {
+     "name": "cheek_r",
+     "mesh": "ball",
+     "at": [
+      -0.102,
+      0.618,
+      -0.09
+     ],
+     "size": [
+      0.045,
+      0.06,
+      0.075
+     ],
+     "color": "pgWhite",
+     "joint": "head"
+    },
+    {
+     "name": "beak",
+     "mesh": "cone",
+     "at": [
+      0,
+      0.618,
+      -0.147
+     ],
+     "size": [
+      0.033,
+      0.126,
+      0.033
+     ],
+     "color": "pgGreyDark",
+     "rot": [
+      -90,
+      0,
+      0
+     ],
+     "joint": "head"
+    },
+    {
+     "name": "cap",
+     "mesh": "ball",
+     "at": [
+      0,
+      0.78,
+      0.012
+     ],
+     "size": [
+      0.156,
+      0.06,
+      0.156
+     ],
+     "color": "pgPurpleDark",
+     "joint": "head"
+    },
+    {
+     "name": "cap_brim",
+     "mesh": "cyl",
+     "at": [
+      0,
+      0.738,
+      0.012
+     ],
+     "size": [
+      0.177,
+      0.024,
+      0.177
+     ],
+     "color": "pgPurpleDark",
+     "joint": "head"
+    },
+    {
+     "name": "cap_feather",
+     "mesh": "cone",
+     "at": [
+      0.09,
+      0.811,
+      0.038
+     ],
+     "size": [
+      0.015,
+      0.186,
+      0.021
+     ],
+     "color": "pgAmber",
+     "rot": [
+      34,
+      0,
+      0
+     ],
+     "joint": "head"
+    },
+    {
+     "name": "eye_l",
+     "mesh": "ball",
+     "at": [
+      0.078,
+      0.666,
+      -0.15
+     ],
+     "size": [
+      0.024,
+      0.027,
+      0.018
+     ],
+     "color": "pgEye",
+     "joint": "head",
+     "outline": false
+    },
+    {
+     "name": "shine_l",
+     "mesh": "ball",
+     "at": [
+      0.069,
+      0.684,
+      -0.165
+     ],
+     "size": [
+      0.0075,
+      0.009,
+      0.0075
+     ],
+     "color": "pgWhite",
+     "joint": "head",
+     "outline": false
+    },
+    {
+     "name": "eye_r",
+     "mesh": "ball",
+     "at": [
+      -0.078,
+      0.666,
+      -0.15
+     ],
+     "size": [
+      0.024,
+      0.027,
+      0.018
+     ],
+     "color": "pgEye",
+     "joint": "head",
+     "outline": false
+    },
+    {
+     "name": "shine_r",
+     "mesh": "ball",
+     "at": [
+      -0.069,
+      0.684,
+      -0.165
+     ],
+     "size": [
+      0.0075,
+      0.009,
+      0.0075
+     ],
+     "color": "pgWhite",
+     "joint": "head",
+     "outline": false
+    },
+    {
+     "name": "arm_l",
+     "mesh": "cyl",
+     "at": [
+      0.168,
+      0.294,
+      0
+     ],
+     "size": [
+      0.039,
+      0.15,
+      0.039
+     ],
+     "color": "pgInk",
+     "joint": "armL"
+    },
+    {
+     "name": "hand_l",
+     "mesh": "ball",
+     "at": [
+      0.174,
+      0.294,
+      -0.018
+     ],
+     "size": [
+      0.048,
+      0.048,
+      0.048
+     ],
+     "color": "pgInk",
+     "joint": "armL"
+    },
+    {
+     "name": "arm_r",
+     "mesh": "cyl",
+     "at": [
+      -0.168,
+      0.294,
+      0
+     ],
+     "size": [
+      0.039,
+      0.15,
+      0.039
+     ],
+     "color": "pgInk",
+     "joint": "armR"
+    },
+    {
+     "name": "hand_r",
+     "mesh": "ball",
+     "at": [
+      -0.174,
+      0.294,
+      -0.018
+     ],
+     "size": [
+      0.048,
+      0.048,
+      0.048
+     ],
+     "color": "pgInk",
+     "joint": "armR"
+    },
+    {
+     "name": "hammer_haft",
+     "mesh": "cyl",
+     "at": [
+      -0.186,
+      0.2206,
+      -0.0296
+     ],
+     "size": [
+      0.012,
+      0.21,
+      0.012
+     ],
+     "color": "pgBrown",
+     "rot": [
+      -10,
+      0,
+      0
+     ],
+     "joint": "armR"
+    },
+    {
+     "name": "hammer_head",
+     "mesh": "box",
+     "at": [
+      -0.186,
+      0.432,
+      -0.06
+     ],
+     "size": [
+      0.12,
+      0.054,
+      0.054
+     ],
+     "color": "pgSteel",
+     "joint": "armR"
+    },
+    {
+     "name": "coin",
+     "mesh": "cyl",
+     "at": [
+      0.186,
+      0.282,
+      -0.081
+     ],
+     "size": [
+      0.036,
+      0.018,
+      0.036
+     ],
+     "color": "pgAmber",
+     "rot": [
+      90,
+      0,
+      0
+     ],
+     "joint": "armL"
+    }
+   ]
+  },
+  "tuck": {
+   "name": "Tuck",
+   "kind": "hero",
+   "about": "Tuck, a tortoise who keeps the Trading Post: a domed shell, a red cap and a market stall on his back.",
+   "height": 0.84,
+   "poses": [
+    "idle",
+    "cheer",
+    "slump",
+    "wave"
+   ],
+   "parts": [
+    {
+     "name": "leg_l",
+     "mesh": "cyl",
+     "at": [
+      0.15,
+      0.006,
+      0.138
+     ],
+     "size": [
+      0.057,
+      0.168,
+      0.057
+     ],
+     "color": "pgTurtle",
+     "joint": "legL"
+    },
+    {
+     "name": "arm_l",
+     "mesh": "cyl",
+     "at": [
+      0.162,
+      0.03,
+      -0.132
+     ],
+     "size": [
+      0.057,
+      0.18,
+      0.057
+     ],
+     "color": "pgTurtle",
+     "joint": "armL"
+    },
+    {
+     "name": "hand_l",
+     "mesh": "ball",
+     "at": [
+      0.162,
+      0.042,
+      -0.156
+     ],
+     "size": [
+      0.06,
+      0.033,
+      0.066
+     ],
+     "color": "pgTurtle",
+     "joint": "armL"
+    },
+    {
+     "name": "leg_r",
+     "mesh": "cyl",
+     "at": [
+      -0.15,
+      0.006,
+      0.138
+     ],
+     "size": [
+      0.057,
+      0.168,
+      0.057
+     ],
+     "color": "pgTurtle",
+     "joint": "legR"
+    },
+    {
+     "name": "arm_r",
+     "mesh": "cyl",
+     "at": [
+      -0.162,
+      0.03,
+      -0.132
+     ],
+     "size": [
+      0.057,
+      0.18,
+      0.057
+     ],
+     "color": "pgTurtle",
+     "joint": "armR"
+    },
+    {
+     "name": "hand_r",
+     "mesh": "ball",
+     "at": [
+      -0.162,
+      0.042,
+      -0.156
+     ],
+     "size": [
+      0.06,
+      0.033,
+      0.066
+     ],
+     "color": "pgTurtle",
+     "joint": "armR"
+    },
+    {
+     "name": "shell",
+     "mesh": "ball",
+     "at": [
+      0,
+      0.336,
+      0.024
+     ],
+     "size": [
+      0.246,
+      0.204,
+      0.264
+     ],
+     "color": "pgShell"
+    },
+    {
+     "name": "shell_rim",
+     "mesh": "cyl",
+     "at": [
+      0,
+      0.195,
+      0.024
+     ],
+     "size": [
+      0.255,
+      0.054,
+      0.273
+     ],
+     "color": "pgShellDark"
+    },
+    {
+     "name": "plate_a",
+     "mesh": "ball",
+     "at": [
+      0,
+      0.516,
+      0.024
+     ],
+     "size": [
+      0.099,
+      0.036,
+      0.105
+     ],
+     "color": "pgShellDark"
+    },
+    {
+     "name": "plate_b",
+     "mesh": "ball",
+     "at": [
+      0.15,
+      0.45,
+      -0.108
+     ],
+     "size": [
+      0.069,
+      0.03,
+      0.075
+     ],
+     "color": "pgShellDark",
+     "rot": [
+      0,
+      0,
+      30
+     ]
+    },
+    {
+     "name": "plate_c",
+     "mesh": "ball",
+     "at": [
+      -0.15,
+      0.45,
+      -0.108
+     ],
+     "size": [
+      0.069,
+      0.03,
+      0.075
+     ],
+     "color": "pgShellDark",
+     "rot": [
+      0,
+      0,
+      -30
+     ]
+    },
+    {
+     "name": "belly",
+     "mesh": "ball",
+     "at": [
+      0,
+      0.288,
+      -0.09
+     ],
+     "size": [
+      0.195,
+      0.15,
+      0.165
+     ],
+     "color": "pgCream"
+    },
+    {
+     "name": "tail",
+     "mesh": "cone",
+     "at": [
+      0,
+      0.1805,
+      0.2433
+     ],
+     "size": [
+      0.033,
+      0.108,
+      0.033
+     ],
+     "color": "pgTurtle",
+     "rot": [
+      110,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "head",
+     "mesh": "ball",
+     "at": [
+      0,
+      0.45,
+      -0.264
+     ],
+     "size": [
+      0.141,
+      0.138,
+      0.15
+     ],
+     "color": "pgTurtle",
+     "joint": "head"
+    },
+    {
+     "name": "cap",
+     "mesh": "ball",
+     "at": [
+      0,
+      0.558,
+      -0.252
+     ],
+     "size": [
+      0.126,
+      0.06,
+      0.126
+     ],
+     "color": "pgRed",
+     "joint": "head"
+    },
+    {
+     "name": "cap_peak",
+     "mesh": "cyl",
+     "at": [
+      0,
+      0.519,
+      -0.354
+     ],
+     "size": [
+      0.084,
+      0.018,
+      0.06
+     ],
+     "color": "pgRed",
+     "joint": "head"
+    },
+    {
+     "name": "eye_l",
+     "mesh": "ball",
+     "at": [
+      0.066,
+      0.45,
+      -0.402
+     ],
+     "size": [
+      0.024,
+      0.03,
+      0.018
+     ],
+     "color": "pgEye",
+     "joint": "head",
+     "outline": false
+    },
+    {
+     "name": "shine_l",
+     "mesh": "ball",
+     "at": [
+      0.057,
+      0.468,
+      -0.417
+     ],
+     "size": [
+      0.0075,
+      0.009,
+      0.0075
+     ],
+     "color": "pgWhite",
+     "joint": "head",
+     "outline": false
+    },
+    {
+     "name": "blush_l",
+     "mesh": "ball",
+     "at": [
+      0.108,
+      0.399,
+      -0.393
+     ],
+     "size": [
+      0.024,
+      0.0135,
+      0.009
+     ],
+     "color": "pgPink",
+     "joint": "head",
+     "outline": false
+    },
+    {
+     "name": "eye_r",
+     "mesh": "ball",
+     "at": [
+      -0.066,
+      0.45,
+      -0.402
+     ],
+     "size": [
+      0.024,
+      0.03,
+      0.018
+     ],
+     "color": "pgEye",
+     "joint": "head",
+     "outline": false
+    },
+    {
+     "name": "shine_r",
+     "mesh": "ball",
+     "at": [
+      -0.057,
+      0.468,
+      -0.417
+     ],
+     "size": [
+      0.0075,
+      0.009,
+      0.0075
+     ],
+     "color": "pgWhite",
+     "joint": "head",
+     "outline": false
+    },
+    {
+     "name": "blush_r",
+     "mesh": "ball",
+     "at": [
+      -0.108,
+      0.399,
+      -0.393
+     ],
+     "size": [
+      0.024,
+      0.0135,
+      0.009
+     ],
+     "color": "pgPink",
+     "joint": "head",
+     "outline": false
+    },
+    {
+     "name": "post_l",
+     "mesh": "cyl",
+     "at": [
+      0.162,
+      0.51,
+      0.12
+     ],
+     "size": [
+      0.012,
+      0.288,
+      0.012
+     ],
+     "color": "pgBrown"
+    },
+    {
+     "name": "post_r",
+     "mesh": "cyl",
+     "at": [
+      -0.162,
+      0.51,
+      0.12
+     ],
+     "size": [
+      0.012,
+      0.288,
+      0.012
+     ],
+     "color": "pgBrown"
+    },
+    {
+     "name": "awning",
+     "mesh": "box",
+     "at": [
+      0,
+      0.804,
+      0.108
+     ],
+     "size": [
+      0.402,
+      0.03,
+      0.288
+     ],
+     "color": "pgRed",
+     "rot": [
+      -8,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "stripe_a",
+     "mesh": "box",
+     "at": [
+      0.072,
+      0.822,
+      0.108
+     ],
+     "size": [
+      0.054,
+      0.012,
+      0.294
+     ],
+     "color": "pgWhite",
+     "rot": [
+      -8,
+      0,
+      0
+     ],
+     "outline": false
+    },
+    {
+     "name": "stripe_b",
+     "mesh": "box",
+     "at": [
+      -0.072,
+      0.822,
+      0.108
+     ],
+     "size": [
+      0.054,
+      0.012,
+      0.294
+     ],
+     "color": "pgWhite",
+     "rot": [
+      -8,
+      0,
+      0
+     ],
+     "outline": false
+    },
+    {
+     "name": "counter",
+     "mesh": "box",
+     "at": [
+      0,
+      0.558,
+      0.12
+     ],
+     "size": [
+      0.336,
+      0.048,
+      0.21
+     ],
+     "color": "pgBrown"
+    },
+    {
+     "name": "ware_a",
+     "mesh": "ball",
+     "at": [
+      0.09,
+      0.612,
+      0.12
+     ],
+     "size": [
+      0.033,
+      0.033,
+      0.033
+     ],
+     "color": "pgAmber"
+    },
+    {
+     "name": "ware_b",
+     "mesh": "ball",
+     "at": [
+      0,
+      0.612,
+      0.12
+     ],
+     "size": [
+      0.033,
+      0.033,
+      0.033
+     ],
+     "color": "pgRed"
+    },
+    {
+     "name": "ware_c",
+     "mesh": "box",
+     "at": [
+      -0.096,
+      0.618,
+      0.12
+     ],
+     "size": [
+      0.072,
+      0.072,
+      0.072
+     ],
+     "color": "pgBrownDark"
+    }
+   ]
+  },
+  "wren": {
+   "name": "Wren",
+   "kind": "hero",
+   "about": "A bird archer in Anne's guild: a green hood, an amber beak and a bow. She calls the raid.",
+   "height": 0.9,
+   "poses": [
+    "idle",
+    "cheer",
+    "slump",
+    "wave",
+    "ready"
+   ],
+   "parts": [
+    {
+     "name": "leg_l",
+     "mesh": "cyl",
+     "at": [
+      0.06,
+      0.036,
+      0
+     ],
+     "size": [
+      0.018,
+      0.144,
+      0.018
+     ],
+     "color": "pgAmber",
+     "joint": "legL"
+    },
+    {
+     "name": "foot_l",
+     "mesh": "ball",
+     "at": [
+      0.06,
+      0.024,
+      -0.03
+     ],
+     "size": [
+      0.039,
+      0.021,
+      0.06
+     ],
+     "color": "pgAmber",
+     "joint": "legL"
+    },
+    {
+     "name": "leg_r",
+     "mesh": "cyl",
+     "at": [
+      -0.06,
+      0.036,
+      0
+     ],
+     "size": [
+      0.018,
+      0.144,
+      0.018
+     ],
+     "color": "pgAmber",
+     "joint": "legR"
+    },
+    {
+     "name": "foot_r",
+     "mesh": "ball",
+     "at": [
+      -0.06,
+      0.024,
+      -0.03
+     ],
+     "size": [
+      0.039,
+      0.021,
+      0.06
+     ],
+     "color": "pgAmber",
+     "joint": "legR"
+    },
+    {
+     "name": "tail",
+     "mesh": "cone",
+     "at": [
+      0,
+      0.297,
+      0.0962
+     ],
+     "size": [
+      0.075,
+      0.18,
+      0.051
+     ],
+     "color": "pgBrown",
+     "rot": [
+      120,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "body",
+     "mesh": "ball",
+     "at": [
+      0,
+      0.324,
+      0
+     ],
+     "size": [
+      0.156,
+      0.168,
+      0.156
+     ],
+     "color": "pgWren"
+    },
+    {
+     "name": "belly",
+     "mesh": "ball",
+     "at": [
+      0,
+      0.306,
+      -0.054
+     ],
+     "size": [
+      0.12,
+      0.129,
+      0.114
+     ],
+     "color": "pgCream"
+    },
+    {
+     "name": "quiver",
+     "mesh": "cyl",
+     "at": [
+      -0.042,
+      0.316,
+      0.1964
+     ],
+     "size": [
+      0.042,
+      0.228,
+      0.042
+     ],
+     "color": "pgBrownDark",
+     "rot": [
+      -24,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "fletch",
+     "mesh": "cone",
+     "at": [
+      -0.042,
+      0.5224,
+      0.1239
+     ],
+     "size": [
+      0.033,
+      0.078,
+      0.033
+     ],
+     "color": "pgRed",
+     "rot": [
+      -24,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "head",
+     "mesh": "ball",
+     "at": [
+      0,
+      0.618,
+      0
+     ],
+     "size": [
+      0.174,
+      0.168,
+      0.18
+     ],
+     "color": "pgWren",
+     "joint": "head"
+    },
+    {
+     "name": "hood",
+     "mesh": "ball",
+     "at": [
+      0,
+      0.66,
+      0.024
+     ],
+     "size": [
+      0.192,
+      0.174,
+      0.195
+     ],
+     "color": "pgPine",
+     "joint": "head"
+    },
+    {
+     "name": "hood_tip",
+     "mesh": "cone",
+     "at": [
+      0,
+      0.7351,
+      0.0807
+     ],
+     "size": [
+      0.06,
+      0.192,
+      0.06
+     ],
+     "color": "pgPine",
+     "rot": [
+      58,
+      0,
+      0
+     ],
+     "joint": "head"
+    },
+    {
+     "name": "cheeks",
+     "mesh": "ball",
+     "at": [
+      0,
+      0.6,
+      -0.09
+     ],
+     "size": [
+      0.138,
+      0.123,
+      0.126
+     ],
+     "color": "pgCream",
+     "joint": "head"
+    },
+    {
+     "name": "beak",
+     "mesh": "cone",
+     "at": [
+      0,
+      0.594,
+      -0.18
+     ],
+     "size": [
+      0.033,
+      0.108,
+      0.033
+     ],
+     "color": "pgAmber",
+     "rot": [
+      -90,
+      0,
+      0
+     ],
+     "joint": "head"
+    },
+    {
+     "name": "eye_l",
+     "mesh": "ball",
+     "at": [
+      0.078,
+      0.636,
+      -0.186
+     ],
+     "size": [
+      0.024,
+      0.033,
+      0.018
+     ],
+     "color": "pgEye",
+     "joint": "head",
+     "outline": false
+    },
+    {
+     "name": "shine_l",
+     "mesh": "ball",
+     "at": [
+      0.069,
+      0.654,
+      -0.201
+     ],
+     "size": [
+      0.0075,
+      0.009,
+      0.0075
+     ],
+     "color": "pgWhite",
+     "joint": "head",
+     "outline": false
+    },
+    {
+     "name": "eye_r",
+     "mesh": "ball",
+     "at": [
+      -0.078,
+      0.636,
+      -0.186
+     ],
+     "size": [
+      0.024,
+      0.033,
+      0.018
+     ],
+     "color": "pgEye",
+     "joint": "head",
+     "outline": false
+    },
+    {
+     "name": "shine_r",
+     "mesh": "ball",
+     "at": [
+      -0.069,
+      0.654,
+      -0.201
+     ],
+     "size": [
+      0.0075,
+      0.009,
+      0.0075
+     ],
+     "color": "pgWhite",
+     "joint": "head",
+     "outline": false
+    },
+    {
+     "name": "wing_l",
+     "mesh": "ball",
+     "at": [
+      0.168,
+      0.348,
+      0.006
+     ],
+     "size": [
+      0.036,
+      0.114,
+      0.066
+     ],
+     "color": "pgBrown",
+     "joint": "armL"
+    },
+    {
+     "name": "wing_r",
+     "mesh": "ball",
+     "at": [
+      -0.168,
+      0.348,
+      0.006
+     ],
+     "size": [
+      0.036,
+      0.114,
+      0.066
+     ],
+     "color": "pgBrown",
+     "joint": "armR"
+    },
+    {
+     "name": "bow_top",
+     "mesh": "cyl",
+     "at": [
+      0.222,
+      0.363,
+      -0.13
+     ],
+     "size": [
+      0.012,
+      0.198,
+      0.012
+     ],
+     "color": "pgBrown",
+     "rot": [
+      20,
+      0,
+      0
+     ],
+     "joint": "armL"
+    },
+    {
+     "name": "bow_bottom",
+     "mesh": "cyl",
+     "at": [
+      0.222,
+      0.183,
+      -0.062
+     ],
+     "size": [
+      0.012,
+      0.198,
+      0.012
+     ],
+     "color": "pgBrown",
+     "rot": [
+      -20,
+      0,
+      0
+     ],
+     "joint": "armL"
+    },
+    {
+     "name": "bow_grip",
+     "mesh": "cyl",
+     "at": [
+      0.222,
+      0.342,
+      -0.126
+     ],
+     "size": [
+      0.018,
+      0.048,
+      0.018
+     ],
+     "color": "pgBrownDark",
+     "joint": "armL"
+    },
+    {
+     "name": "string",
+     "mesh": "cyl",
+     "at": [
+      0.222,
+      0.189,
+      -0.066
+     ],
+     "size": [
+      0.003,
+      0.354,
+      0.003
+     ],
+     "color": "pgCream",
+     "joint": "armL",
+     "outline": false
+    }
+   ]
+  }
+ },
+ "poses": {
+  "beckon1": {
+   "armR": [
+    0,
+    0.192,
+    -0.054
+   ]
+  },
+  "beckon2": {
+   "armR": [
+    0,
+    0.228,
+    0.024
+   ]
+  },
+  "cheer": {
+   "armL": [
+    0,
+    0.228,
+    0
+   ],
+   "armR": [
+    0,
+    0.228,
+    0
+   ]
+  },
+  "curl": {
+   "hide": [
+    "neck",
+    "head",
+    "mouth",
+    "stalk_l",
+    "stalk_r",
+    "eye_l",
+    "eye_r",
+    "pupil_l",
+    "pupil_r",
+    "blush_l",
+    "blush_r"
+   ]
+  },
+  "dance1": {
+   "armL": [
+    0,
+    0.24,
+    0
+   ],
+   "armR": [
+    0,
+    -0.03,
+    0
+   ],
+   "head": [
+    0.036,
+    0,
+    0
+   ],
+   "legL": [
+    0,
+    0.072,
+    0
+   ]
+  },
+  "dance2": {
+   "armL": [
+    0,
+    -0.03,
+    0
+   ],
+   "armR": [
+    0,
+    0.24,
+    0
+   ],
+   "head": [
+    -0.036,
+    0,
+    0
+   ],
+   "legR": [
+    0,
+    0.072,
+    0
+   ]
+  },
+  "guard": {
+   "armL": [
+    -0.132,
+    0.066,
+    -0.156
+   ]
+  },
+  "idle": {},
+  "mend": {
+   "armR": [
+    0.03,
+    0.18,
+    -0.102
+   ]
+  },
+  "ready": {
+   "armL": [
+    -0.018,
+    0.03,
+    -0.072
+   ],
+   "armR": [
+    0.018,
+    0.06,
+    -0.072
+   ]
+  },
+  "rear": {
+   "head": [
+    0,
+    0.33,
+    0.048
+   ]
+  },
+  "shake1": {
+   "head": [
+    0.054,
+    0,
+    0
+   ]
+  },
+  "shake2": {
+   "head": [
+    -0.054,
+    0,
+    0
+   ]
+  },
+  "shell_crack1": {
+   "armR": [
+    0,
+    0.3,
+    0
+   ]
+  },
+  "shell_crack2": {
+   "armR": [
+    0.048,
+    -0.102,
+    -0.21
+   ]
+  },
+  "slam": {
+   "head": [
+    0,
+    -0.054,
+    -0.198
+   ]
+  },
+  "slump": {
+   "armL": [
+    0,
+    -0.048,
+    0
+   ],
+   "armR": [
+    0,
+    -0.048,
+    0
+   ],
+   "head": [
+    0,
+    -0.09,
+    -0.048
+   ]
+  },
+  "strike1": {
+   "armR": [
+    0,
+    0.21,
+    0.042
+   ]
+  },
+  "strike2": {
+   "armR": [
+    0.03,
+    -0.018,
+    -0.186
+   ]
+  },
+  "wave1": {
+   "armR": [
+    -0.042,
+    0.258,
+    -0.018
+   ]
+  },
+  "wave2": {
+   "armR": [
+    -0.12,
+    0.222,
+    -0.042
+   ]
+  }
+ },
+ "places": {
+  "_about": "Places, by role id, for the asset agent and pg3d.py. Each is drawn as a scene function in tools/art/pg3d.py.",
+  "square": {
+   "display": "the village green",
+   "about": "Puddleglen's home: grass, a stone castle, pines, a pond with lily pads, Tuck's stall.",
+   "drawn_by": "pg3d.square"
+  },
+  "snail_hollow": {
+   "display": "Snail Hollow",
+   "about": "The raid's hollow: moss, giant red mushrooms, rocks, pines.",
+   "drawn_by": "pg3d.hollow"
+  },
+  "pvp_area": {
+   "display": "the Thornwilds",
+   "about": "Past a ring of old standing stones with a warning sign: grey-brown ground, dead trees, dark red thorn bushes, a dim sky. Players can attack other players here (T4).",
+   "drawn_by": "pg3d.thornwilds"
+  }
+ },
+ "animations": {
+  "beckon": {
+   "frames": [
+    "beckon1",
+    "beckon2"
+   ],
+   "still": "beckon1",
+   "ms": 300
+  },
+  "dance": {
+   "frames": [
+    "dance1",
+    "dance2"
+   ],
+   "still": "dance1",
+   "ms": 320
+  },
+  "shake": {
+   "frames": [
+    "shake1",
+    "shake2"
+   ],
+   "still": "idle",
+   "ms": 200
+  },
+  "shell_crack": {
+   "frames": [
+    "shell_crack1",
+    "shell_crack2"
+   ],
+   "still": "shell_crack2",
+   "ms": 260
+  },
+  "strike": {
+   "frames": [
+    "strike1",
+    "strike2"
+   ],
+   "still": "strike2",
+   "ms": 220
+  },
+  "wave": {
+   "frames": [
+    "wave1",
+    "wave2"
+   ],
+   "still": "wave1",
+   "ms": 280
+  }
+ }
+}

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Reference default, tightened by the privacy kit (AG-Q9): the page
+       loads its own files once, then sends nothing and keeps nothing. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'">
+  <!-- The privacy kit (AG-Q9): the game keeps nothing and sends nothing. -->
+  <meta name="referrer" content="no-referrer">
+  <title>Anne's Story</title>
+  <link rel="stylesheet" href="style.css?v=79b5e3d88215">
+</head>
+<body data-ready="false">
+  <main id="stage" data-screen="" data-settled="false" data-path="">
+    <canvas id="gl" class="layer" aria-hidden="true"></canvas>
+    <canvas id="room" class="layer" aria-hidden="true"></canvas>
+    <canvas id="world" class="layer" aria-hidden="true"></canvas>
+    <canvas id="front" class="layer" aria-hidden="true"></canvas>
+    <div id="cast" aria-hidden="true"></div>
+    <div id="leaving" aria-hidden="true"></div>
+    <div id="widgets" aria-live="polite"></div>
+    <header id="bar">
+      <span id="bar-title"></span>
+      <span id="bar-scene"></span>
+      <span id="bar-money"></span>
+      <span id="bar-card"></span>
+      <span id="settings"></span>
+    </header>
+    <p id="hint"></p>
+    <p id="message" role="status"></p>
+  </main>
+  <noscript><p>This page needs JavaScript and WebAssembly.</p></noscript>
+  <script type="module" src="app.js?v=79b5e3d88215"></script>
+</body>
+</html>

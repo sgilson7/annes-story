@@ -1,0 +1,1752 @@
+{
+ "_about": "Anne's room, in whole millimetres, drawn by crates/core/src/view.rs through the room's cameras (data/views.json). Written by tools/world/make_world.py from the mockups' desk; never edit by hand.",
+ "export": {
+  "tenth_mm_per_hundredth": 10,
+  "palette": "styles/sam-comm/palette.json"
+ },
+ "poses": {
+  "_about": "A tap: the hand on that side dips to the keys.",
+  "idle": {},
+  "tap_l": {
+   "offsets": {
+    "arm_l": [
+     0,
+     -10,
+     0
+    ]
+   }
+  },
+  "tap_r": {
+   "offsets": {
+    "arm_r": [
+     0,
+     -10,
+     0
+    ]
+   }
+  }
+ },
+ "animations": {},
+ "models": {
+  "wall": {
+   "name": "wall",
+   "kind": "prop",
+   "about": "Anne's room: wall (made by tools/world/make_world.py).",
+   "height": 0,
+   "pivots": {},
+   "parts": [
+    {
+     "name": "wall0",
+     "mesh": "cube",
+     "at": [
+      3000,
+      1500,
+      1210
+     ],
+     "size": [
+      3000,
+      3000,
+      20
+     ],
+     "color": "wallF"
+    },
+    {
+     "name": "wall1",
+     "mesh": "cube",
+     "at": [
+      0,
+      1500,
+      1210
+     ],
+     "size": [
+      3000,
+      3000,
+      20
+     ],
+     "color": "wallF"
+    },
+    {
+     "name": "wall2",
+     "mesh": "cube",
+     "at": [
+      -3000,
+      1500,
+      1210
+     ],
+     "size": [
+      3000,
+      3000,
+      20
+     ],
+     "color": "wallF"
+    }
+   ],
+   "poses": [
+    "idle"
+   ]
+  },
+  "decor": {
+   "name": "decor",
+   "kind": "prop",
+   "about": "Anne's room: decor (made by tools/world/make_world.py).",
+   "height": 0,
+   "pivots": {},
+   "parts": [
+    {
+     "name": "win_frame",
+     "mesh": "cube",
+     "at": [
+      835,
+      1450,
+      1185
+     ],
+     "size": [
+      920,
+      950,
+      20
+     ],
+     "color": "wood"
+    },
+    {
+     "name": "win_glass",
+     "mesh": "cube",
+     "at": [
+      835,
+      1450,
+      1170
+     ],
+     "size": [
+      830,
+      860,
+      10
+     ],
+     "color": "sky"
+    },
+    {
+     "name": "win_bar",
+     "mesh": "cube",
+     "at": [
+      835,
+      1450,
+      1160
+     ],
+     "size": [
+      830,
+      20,
+      10
+     ],
+     "color": "wood"
+    },
+    {
+     "name": "poster",
+     "mesh": "cube",
+     "at": [
+      -700,
+      1410,
+      1180
+     ],
+     "size": [
+      440,
+      580,
+      10
+     ],
+     "color": "gold"
+    },
+    {
+     "name": "shelf",
+     "mesh": "cube",
+     "at": [
+      -950,
+      1860,
+      1110
+     ],
+     "size": [
+      1000,
+      30,
+      160
+     ],
+     "color": "wood"
+    },
+    {
+     "name": "board",
+     "mesh": "cube",
+     "at": [
+      -1275,
+      1250,
+      1180
+     ],
+     "size": [
+      550,
+      400,
+      10
+     ],
+     "color": "khaki"
+    },
+    {
+     "name": "rail_l",
+     "mesh": "cube",
+     "at": [
+      1250,
+      950,
+      1170
+     ],
+     "size": [
+      2500,
+      36,
+      20
+     ],
+     "color": "metal"
+    },
+    {
+     "name": "rail_r",
+     "mesh": "cube",
+     "at": [
+      -1250,
+      950,
+      1170
+     ],
+     "size": [
+      2500,
+      36,
+      20
+     ],
+     "color": "metal"
+    },
+    {
+     "name": "book0",
+     "mesh": "cube",
+     "at": [
+      -550,
+      1955,
+      1100
+     ],
+     "size": [
+      50,
+      160,
+      120
+     ],
+     "color": "wallC"
+    },
+    {
+     "name": "book1",
+     "mesh": "cube",
+     "at": [
+      -620,
+      1975,
+      1100
+     ],
+     "size": [
+      50,
+      200,
+      120
+     ],
+     "color": "teal"
+    },
+    {
+     "name": "book2",
+     "mesh": "cube",
+     "at": [
+      -680,
+      1945,
+      1100
+     ],
+     "size": [
+      50,
+      140,
+      120
+     ],
+     "color": "gold"
+    },
+    {
+     "name": "book3",
+     "mesh": "cube",
+     "at": [
+      -740,
+      1965,
+      1100
+     ],
+     "size": [
+      50,
+      180,
+      120
+     ],
+     "color": "magenta"
+    },
+    {
+     "name": "note0",
+     "mesh": "cube",
+     "at": [
+      -1100,
+      1170,
+      1170
+     ],
+     "size": [
+      120,
+      110,
+      8
+     ],
+     "color": "cream"
+    },
+    {
+     "name": "note1",
+     "mesh": "cube",
+     "at": [
+      -1260,
+      1170,
+      1170
+     ],
+     "size": [
+      120,
+      110,
+      8
+     ],
+     "color": "gold"
+    },
+    {
+     "name": "note2",
+     "mesh": "cube",
+     "at": [
+      -1420,
+      1170,
+      1170
+     ],
+     "size": [
+      120,
+      110,
+      8
+     ],
+     "color": "greenA"
+    },
+    {
+     "name": "note3",
+     "mesh": "cube",
+     "at": [
+      -1100,
+      1330,
+      1170
+     ],
+     "size": [
+      120,
+      110,
+      8
+     ],
+     "color": "window"
+    },
+    {
+     "name": "note4",
+     "mesh": "cube",
+     "at": [
+      -1260,
+      1330,
+      1170
+     ],
+     "size": [
+      120,
+      110,
+      8
+     ],
+     "color": "blush"
+    }
+   ],
+   "poses": [
+    "idle"
+   ]
+  },
+  "desk": {
+   "name": "desk",
+   "kind": "prop",
+   "about": "Anne's room: desk (made by tools/world/make_world.py).",
+   "height": 0,
+   "pivots": {},
+   "parts": [
+    {
+     "name": "top",
+     "mesh": "cube",
+     "at": [
+      0,
+      720,
+      550
+     ],
+     "size": [
+      2600,
+      40,
+      1100
+     ],
+     "color": "wood"
+    }
+   ],
+   "poses": [
+    "idle"
+   ]
+  },
+  "monitor": {
+   "name": "monitor",
+   "kind": "prop",
+   "about": "Anne's room: monitor (made by tools/world/make_world.py).",
+   "height": 0,
+   "pivots": {},
+   "parts": [
+    {
+     "name": "foot",
+     "mesh": "cube",
+     "at": [
+      0,
+      748,
+      800
+     ],
+     "size": [
+      260,
+      16,
+      180
+     ],
+     "color": "metaldark"
+    },
+    {
+     "name": "neck",
+     "mesh": "cube",
+     "at": [
+      0,
+      790,
+      810
+     ],
+     "size": [
+      70,
+      100,
+      30
+     ],
+     "color": "metaldark"
+    },
+    {
+     "name": "bezel",
+     "mesh": "cube",
+     "at": [
+      0,
+      1050,
+      760
+     ],
+     "size": [
+      920,
+      550,
+      30
+     ],
+     "color": "screen"
+    },
+    {
+     "name": "glass",
+     "mesh": "cube",
+     "at": [
+      0,
+      1055,
+      744
+     ],
+     "size": [
+      880,
+      500,
+      4
+     ],
+     "color": "ink"
+    }
+   ],
+   "poses": [
+    "idle"
+   ]
+  },
+  "back": {
+   "name": "back",
+   "kind": "prop",
+   "about": "Anne's room: back (made by tools/world/make_world.py).",
+   "height": 0,
+   "pivots": {},
+   "parts": [
+    {
+     "name": "plant_pot",
+     "mesh": "sphere",
+     "at": [
+      440,
+      790,
+      620
+     ],
+     "size": [
+      110,
+      110,
+      110
+     ],
+     "color": "greenA"
+    },
+    {
+     "name": "plant_head",
+     "mesh": "sphere",
+     "at": [
+      440,
+      870,
+      610
+     ],
+     "size": [
+      100,
+      100,
+      100
+     ],
+     "color": "greenA"
+    },
+    {
+     "name": "plant_eye_l",
+     "mesh": "sphere",
+     "at": [
+      458,
+      860,
+      555
+     ],
+     "size": [
+      16,
+      16,
+      16
+     ],
+     "color": "ink"
+    },
+    {
+     "name": "plant_eye_r",
+     "mesh": "sphere",
+     "at": [
+      422,
+      860,
+      555
+     ],
+     "size": [
+      16,
+      16,
+      16
+     ],
+     "color": "ink"
+    },
+    {
+     "name": "stack0",
+     "mesh": "cube",
+     "at": [
+      -560,
+      760,
+      700
+     ],
+     "size": [
+      220,
+      35,
+      160
+     ],
+     "color": "teal"
+    },
+    {
+     "name": "stack1",
+     "mesh": "cube",
+     "at": [
+      -560,
+      798,
+      700
+     ],
+     "size": [
+      200,
+      30,
+      160
+     ],
+     "color": "wallC"
+    },
+    {
+     "name": "stack2",
+     "mesh": "cube",
+     "at": [
+      -560,
+      836,
+      700
+     ],
+     "size": [
+      180,
+      40,
+      160
+     ],
+     "color": "gold"
+    },
+    {
+     "name": "lamp_foot",
+     "mesh": "cone",
+     "at": [
+      780,
+      740,
+      780
+     ],
+     "size": [
+      160,
+      25,
+      160
+     ],
+     "color": "metaldark"
+    },
+    {
+     "name": "lamp_arm",
+     "mesh": "cyl",
+     "at": [
+      740,
+      960,
+      820
+     ],
+     "size": [
+      24,
+      416,
+      24
+     ],
+     "color": "metaldark",
+     "rot": [
+      11,
+      0,
+      11
+     ]
+    },
+    {
+     "name": "lamp_arm2",
+     "mesh": "cyl",
+     "at": [
+      610,
+      1180,
+      830
+     ],
+     "size": [
+      24,
+      194,
+      24
+     ],
+     "color": "metaldark",
+     "rot": [
+      -56,
+      0,
+      68
+     ]
+    },
+    {
+     "name": "lamp_head",
+     "mesh": "sphere",
+     "at": [
+      510,
+      1160,
+      790
+     ],
+     "size": [
+      130,
+      100,
+      130
+     ],
+     "color": "teal"
+    }
+   ],
+   "poses": [
+    "idle"
+   ]
+  },
+  "front": {
+   "name": "front",
+   "kind": "prop",
+   "about": "Anne's room: front (made by tools/world/make_world.py).",
+   "height": 0,
+   "pivots": {},
+   "parts": [
+    {
+     "name": "pad",
+     "mesh": "cube",
+     "at": [
+      300,
+      746,
+      170
+     ],
+     "size": [
+      170,
+      12,
+      220
+     ],
+     "color": "cream"
+    },
+    {
+     "name": "phone",
+     "mesh": "cube",
+     "at": [
+      -360,
+      746,
+      440
+     ],
+     "size": [
+      100,
+      12,
+      190
+     ],
+     "color": "screen"
+    },
+    {
+     "name": "mug",
+     "mesh": "cyl",
+     "at": [
+      -620,
+      785,
+      300
+     ],
+     "size": [
+      90,
+      90,
+      90
+     ],
+     "color": "orange"
+    },
+    {
+     "name": "pen_cup",
+     "mesh": "cyl",
+     "at": [
+      500,
+      790,
+      340
+     ],
+     "size": [
+      70,
+      100,
+      70
+     ],
+     "color": "wallC"
+    },
+    {
+     "name": "mouse",
+     "mesh": "sphere",
+     "at": [
+      -400,
+      758,
+      310
+     ],
+     "size": [
+      56,
+      36,
+      90
+     ],
+     "color": "metal"
+    }
+   ],
+   "poses": [
+    "idle"
+   ]
+  },
+  "keyboard": {
+   "name": "keyboard",
+   "kind": "prop",
+   "about": "Anne's room: keyboard (made by tools/world/make_world.py).",
+   "height": 0,
+   "pivots": {},
+   "parts": [
+    {
+     "name": "base",
+     "mesh": "cube",
+     "at": [
+      0,
+      752,
+      320
+     ],
+     "size": [
+      400,
+      22,
+      150
+     ],
+     "color": "metaldark"
+    },
+    {
+     "name": "key_Q",
+     "mesh": "cube",
+     "at": [
+      140,
+      762,
+      365
+     ],
+     "size": [
+      26,
+      10,
+      25
+     ],
+     "color": "cream"
+    },
+    {
+     "name": "key_W",
+     "mesh": "cube",
+     "at": [
+      108,
+      762,
+      365
+     ],
+     "size": [
+      26,
+      10,
+      25
+     ],
+     "color": "cream"
+    },
+    {
+     "name": "key_E",
+     "mesh": "cube",
+     "at": [
+      78,
+      762,
+      365
+     ],
+     "size": [
+      26,
+      10,
+      25
+     ],
+     "color": "cream"
+    },
+    {
+     "name": "key_R",
+     "mesh": "cube",
+     "at": [
+      46,
+      762,
+      365
+     ],
+     "size": [
+      26,
+      10,
+      25
+     ],
+     "color": "cream"
+    },
+    {
+     "name": "key_T",
+     "mesh": "cube",
+     "at": [
+      16,
+      762,
+      365
+     ],
+     "size": [
+      26,
+      10,
+      25
+     ],
+     "color": "cream"
+    },
+    {
+     "name": "key_Y",
+     "mesh": "cube",
+     "at": [
+      -16,
+      762,
+      365
+     ],
+     "size": [
+      26,
+      10,
+      25
+     ],
+     "color": "cream"
+    },
+    {
+     "name": "key_U",
+     "mesh": "cube",
+     "at": [
+      -46,
+      762,
+      365
+     ],
+     "size": [
+      26,
+      10,
+      25
+     ],
+     "color": "cream"
+    },
+    {
+     "name": "key_I",
+     "mesh": "cube",
+     "at": [
+      -78,
+      762,
+      365
+     ],
+     "size": [
+      26,
+      10,
+      25
+     ],
+     "color": "cream"
+    },
+    {
+     "name": "key_O",
+     "mesh": "cube",
+     "at": [
+      -108,
+      762,
+      365
+     ],
+     "size": [
+      26,
+      10,
+      25
+     ],
+     "color": "cream"
+    },
+    {
+     "name": "key_P",
+     "mesh": "cube",
+     "at": [
+      -140,
+      762,
+      365
+     ],
+     "size": [
+      26,
+      10,
+      25
+     ],
+     "color": "cream"
+    },
+    {
+     "name": "key_A",
+     "mesh": "cube",
+     "at": [
+      132,
+      762,
+      334
+     ],
+     "size": [
+      26,
+      10,
+      25
+     ],
+     "color": "cream"
+    },
+    {
+     "name": "key_S",
+     "mesh": "cube",
+     "at": [
+      100,
+      762,
+      334
+     ],
+     "size": [
+      26,
+      10,
+      25
+     ],
+     "color": "cream"
+    },
+    {
+     "name": "key_D",
+     "mesh": "cube",
+     "at": [
+      70,
+      762,
+      334
+     ],
+     "size": [
+      26,
+      10,
+      25
+     ],
+     "color": "cream"
+    },
+    {
+     "name": "key_F",
+     "mesh": "cube",
+     "at": [
+      38,
+      762,
+      334
+     ],
+     "size": [
+      26,
+      10,
+      25
+     ],
+     "color": "cream"
+    },
+    {
+     "name": "key_G",
+     "mesh": "cube",
+     "at": [
+      8,
+      762,
+      334
+     ],
+     "size": [
+      26,
+      10,
+      25
+     ],
+     "color": "cream"
+    },
+    {
+     "name": "key_H",
+     "mesh": "cube",
+     "at": [
+      -24,
+      762,
+      334
+     ],
+     "size": [
+      26,
+      10,
+      25
+     ],
+     "color": "cream"
+    },
+    {
+     "name": "key_J",
+     "mesh": "cube",
+     "at": [
+      -54,
+      762,
+      334
+     ],
+     "size": [
+      26,
+      10,
+      25
+     ],
+     "color": "cream"
+    },
+    {
+     "name": "key_K",
+     "mesh": "cube",
+     "at": [
+      -85,
+      762,
+      334
+     ],
+     "size": [
+      26,
+      10,
+      25
+     ],
+     "color": "cream"
+    },
+    {
+     "name": "key_L",
+     "mesh": "cube",
+     "at": [
+      -116,
+      762,
+      334
+     ],
+     "size": [
+      26,
+      10,
+      25
+     ],
+     "color": "cream"
+    },
+    {
+     "name": "key_semi",
+     "mesh": "cube",
+     "at": [
+      -148,
+      762,
+      334
+     ],
+     "size": [
+      26,
+      10,
+      25
+     ],
+     "color": "cream"
+    },
+    {
+     "name": "key_Z",
+     "mesh": "cube",
+     "at": [
+      124,
+      762,
+      303
+     ],
+     "size": [
+      26,
+      10,
+      25
+     ],
+     "color": "cream"
+    },
+    {
+     "name": "key_X",
+     "mesh": "cube",
+     "at": [
+      92,
+      762,
+      303
+     ],
+     "size": [
+      26,
+      10,
+      25
+     ],
+     "color": "cream"
+    },
+    {
+     "name": "key_C",
+     "mesh": "cube",
+     "at": [
+      62,
+      762,
+      303
+     ],
+     "size": [
+      26,
+      10,
+      25
+     ],
+     "color": "cream"
+    },
+    {
+     "name": "key_V",
+     "mesh": "cube",
+     "at": [
+      30,
+      762,
+      303
+     ],
+     "size": [
+      26,
+      10,
+      25
+     ],
+     "color": "cream"
+    },
+    {
+     "name": "key_B",
+     "mesh": "cube",
+     "at": [
+      -1,
+      762,
+      303
+     ],
+     "size": [
+      26,
+      10,
+      25
+     ],
+     "color": "cream"
+    },
+    {
+     "name": "key_N",
+     "mesh": "cube",
+     "at": [
+      -32,
+      762,
+      303
+     ],
+     "size": [
+      26,
+      10,
+      25
+     ],
+     "color": "cream"
+    },
+    {
+     "name": "key_M",
+     "mesh": "cube",
+     "at": [
+      -62,
+      762,
+      303
+     ],
+     "size": [
+      26,
+      10,
+      25
+     ],
+     "color": "cream"
+    },
+    {
+     "name": "key_comma",
+     "mesh": "cube",
+     "at": [
+      -94,
+      762,
+      303
+     ],
+     "size": [
+      26,
+      10,
+      25
+     ],
+     "color": "cream"
+    },
+    {
+     "name": "key_dot",
+     "mesh": "cube",
+     "at": [
+      -124,
+      762,
+      303
+     ],
+     "size": [
+      26,
+      10,
+      25
+     ],
+     "color": "cream"
+    },
+    {
+     "name": "key_slash",
+     "mesh": "cube",
+     "at": [
+      -156,
+      762,
+      303
+     ],
+     "size": [
+      26,
+      10,
+      25
+     ],
+     "color": "cream"
+    },
+    {
+     "name": "key_space",
+     "mesh": "cube",
+     "at": [
+      10,
+      760,
+      270
+     ],
+     "size": [
+      160,
+      10,
+      25
+     ],
+     "color": "cream"
+    }
+   ],
+   "poses": [
+    "idle"
+   ]
+  },
+  "hands": {
+   "name": "hands",
+   "kind": "prop",
+   "about": "Anne's room: hands (made by tools/world/make_world.py).",
+   "height": 0,
+   "pivots": {
+    "arm_l": [
+     115,
+     785,
+     205
+    ],
+    "arm_r": [
+     -115,
+     785,
+     205
+    ]
+   },
+   "parts": [
+    {
+     "name": "sleeve_L",
+     "mesh": "cyl",
+     "at": [
+      243,
+      740,
+      -19
+     ],
+     "size": [
+      132,
+      235,
+      132
+     ],
+     "color": "mint",
+     "rot": [
+      79,
+      0,
+      29
+     ],
+     "joint": "arm_l"
+    },
+    {
+     "name": "arm_L",
+     "mesh": "cyl",
+     "at": [
+      150,
+      773,
+      143
+     ],
+     "size": [
+      92,
+      144,
+      92
+     ],
+     "color": "skin",
+     "rot": [
+      79,
+      0,
+      29
+     ],
+     "joint": "arm_l"
+    },
+    {
+     "name": "palm_L",
+     "mesh": "cyl",
+     "at": [
+      102,
+      792,
+      245
+     ],
+     "size": [
+      80,
+      85,
+      80
+     ],
+     "color": "skin",
+     "rot": [
+      81,
+      0,
+      18
+     ],
+     "joint": "arm_l"
+    },
+    {
+     "name": "finger_L0",
+     "mesh": "cyl",
+     "at": [
+      131,
+      788,
+      312
+     ],
+     "size": [
+      20,
+      49,
+      20
+     ],
+     "color": "skin",
+     "rot": [
+      114,
+      0,
+      -2
+     ],
+     "joint": "arm_l"
+    },
+    {
+     "name": "tip_L0",
+     "mesh": "sphere",
+     "at": [
+      132,
+      778,
+      334
+     ],
+     "size": [
+      20,
+      20,
+      20
+     ],
+     "color": "skinshade",
+     "joint": "arm_l"
+    },
+    {
+     "name": "finger_L1",
+     "mesh": "cyl",
+     "at": [
+      101,
+      788,
+      312
+     ],
+     "size": [
+      20,
+      49,
+      20
+     ],
+     "color": "skin",
+     "rot": [
+      114,
+      0,
+      2
+     ],
+     "joint": "arm_l"
+    },
+    {
+     "name": "tip_L1",
+     "mesh": "sphere",
+     "at": [
+      100,
+      778,
+      334
+     ],
+     "size": [
+      20,
+      20,
+      20
+     ],
+     "color": "skinshade",
+     "joint": "arm_l"
+    },
+    {
+     "name": "finger_L2",
+     "mesh": "cyl",
+     "at": [
+      72,
+      788,
+      312
+     ],
+     "size": [
+      20,
+      49,
+      20
+     ],
+     "color": "skin",
+     "rot": [
+      114,
+      0,
+      5
+     ],
+     "joint": "arm_l"
+    },
+    {
+     "name": "tip_L2",
+     "mesh": "sphere",
+     "at": [
+      70,
+      778,
+      334
+     ],
+     "size": [
+      20,
+      20,
+      20
+     ],
+     "color": "skinshade",
+     "joint": "arm_l"
+    },
+    {
+     "name": "finger_L3",
+     "mesh": "cyl",
+     "at": [
+      42,
+      788,
+      312
+     ],
+     "size": [
+      20,
+      50,
+      20
+     ],
+     "color": "skin",
+     "rot": [
+      114,
+      0,
+      9
+     ],
+     "joint": "arm_l"
+    },
+    {
+     "name": "tip_L3",
+     "mesh": "sphere",
+     "at": [
+      38,
+      778,
+      334
+     ],
+     "size": [
+      20,
+      20,
+      20
+     ],
+     "color": "skinshade",
+     "joint": "arm_l"
+    },
+    {
+     "name": "thumb_L",
+     "mesh": "cyl",
+     "at": [
+      78,
+      784,
+      258
+     ],
+     "size": [
+      22,
+      52,
+      22
+     ],
+     "color": "skin",
+     "rot": [
+      113,
+      0,
+      43
+     ],
+     "joint": "arm_l"
+    },
+    {
+     "name": "sleeve_R",
+     "mesh": "cyl",
+     "at": [
+      -243,
+      740,
+      -19
+     ],
+     "size": [
+      132,
+      235,
+      132
+     ],
+     "color": "mint",
+     "rot": [
+      79,
+      0,
+      -29
+     ],
+     "joint": "arm_r"
+    },
+    {
+     "name": "arm_R",
+     "mesh": "cyl",
+     "at": [
+      -150,
+      773,
+      143
+     ],
+     "size": [
+      92,
+      144,
+      92
+     ],
+     "color": "skin",
+     "rot": [
+      79,
+      0,
+      -29
+     ],
+     "joint": "arm_r"
+    },
+    {
+     "name": "palm_R",
+     "mesh": "cyl",
+     "at": [
+      -102,
+      792,
+      245
+     ],
+     "size": [
+      80,
+      85,
+      80
+     ],
+     "color": "skin",
+     "rot": [
+      81,
+      0,
+      -18
+     ],
+     "joint": "arm_r"
+    },
+    {
+     "name": "finger_R0",
+     "mesh": "cyl",
+     "at": [
+      -50,
+      788,
+      312
+     ],
+     "size": [
+      20,
+      50,
+      20
+     ],
+     "color": "skin",
+     "rot": [
+      114,
+      0,
+      10
+     ],
+     "joint": "arm_r"
+    },
+    {
+     "name": "tip_R0",
+     "mesh": "sphere",
+     "at": [
+      -54,
+      778,
+      334
+     ],
+     "size": [
+      20,
+      20,
+      20
+     ],
+     "color": "skinshade",
+     "joint": "arm_r"
+    },
+    {
+     "name": "finger_R1",
+     "mesh": "cyl",
+     "at": [
+      -80,
+      788,
+      312
+     ],
+     "size": [
+      20,
+      51,
+      20
+     ],
+     "color": "skin",
+     "rot": [
+      114,
+      0,
+      13
+     ],
+     "joint": "arm_r"
+    },
+    {
+     "name": "tip_R1",
+     "mesh": "sphere",
+     "at": [
+      -85,
+      778,
+      334
+     ],
+     "size": [
+      20,
+      20,
+      20
+     ],
+     "color": "skinshade",
+     "joint": "arm_r"
+    },
+    {
+     "name": "finger_R2",
+     "mesh": "cyl",
+     "at": [
+      -109,
+      788,
+      312
+     ],
+     "size": [
+      20,
+      51,
+      20
+     ],
+     "color": "skin",
+     "rot": [
+      114,
+      0,
+      16
+     ],
+     "joint": "arm_r"
+    },
+    {
+     "name": "tip_R2",
+     "mesh": "sphere",
+     "at": [
+      -116,
+      778,
+      334
+     ],
+     "size": [
+      20,
+      20,
+      20
+     ],
+     "color": "skinshade",
+     "joint": "arm_r"
+    },
+    {
+     "name": "finger_R3",
+     "mesh": "cyl",
+     "at": [
+      -139,
+      788,
+      312
+     ],
+     "size": [
+      20,
+      52,
+      20
+     ],
+     "color": "skin",
+     "rot": [
+      114,
+      0,
+      20
+     ],
+     "joint": "arm_r"
+    },
+    {
+     "name": "tip_R3",
+     "mesh": "sphere",
+     "at": [
+      -148,
+      778,
+      334
+     ],
+     "size": [
+      20,
+      20,
+      20
+     ],
+     "color": "skinshade",
+     "joint": "arm_r"
+    },
+    {
+     "name": "thumb_R",
+     "mesh": "cyl",
+     "at": [
+      -68,
+      784,
+      258
+     ],
+     "size": [
+      22,
+      67,
+      22
+     ],
+     "color": "skin",
+     "rot": [
+      113,
+      0,
+      -55
+     ],
+     "joint": "arm_r"
+    }
+   ],
+   "poses": [
+    "idle",
+    "tap_l",
+    "tap_r"
+   ]
+  }
+ },
+ "keys": {
+  "Q": "key_Q",
+  "W": "key_W",
+  "E": "key_E",
+  "R": "key_R",
+  "T": "key_T",
+  "Y": "key_Y",
+  "U": "key_U",
+  "I": "key_I",
+  "O": "key_O",
+  "P": "key_P",
+  "A": "key_A",
+  "S": "key_S",
+  "D": "key_D",
+  "F": "key_F",
+  "G": "key_G",
+  "H": "key_H",
+  "J": "key_J",
+  "K": "key_K",
+  "L": "key_L",
+  ";": "key_semi",
+  "Z": "key_Z",
+  "X": "key_X",
+  "C": "key_C",
+  "V": "key_V",
+  "B": "key_B",
+  "N": "key_N",
+  "M": "key_M",
+  ",": "key_comma",
+  ".": "key_dot",
+  "/": "key_slash",
+  " ": "key_space"
+ },
+ "screen": {
+  "centre": [
+   0,
+   1055,
+   740
+  ],
+  "w": 880,
+  "h": 500
+ }
+}

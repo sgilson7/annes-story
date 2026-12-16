@@ -1,0 +1,1344 @@
+{
+ "_about": "Anne's story as data: the one source for the game, the journal's flow diagram, its endings tree and every count. Scenes in order. A scene's kind is security (the default: exactly one mistake), gameplay (no mistake; what it picks may never change the ending or the money) or battle (its choices are the battle's outcomes, won or lost, and change nothing either). A gameplay choice's play list is for the battle only; no ending reads it. A choice may set flags, change glints and send the story to a scene other than the scene's next. A scene with only_if is played only when its condition holds, otherwise the story goes to its next. When the story reaches the end, the first ending whose condition holds is the path's ending. tools/story/check_story.py walks every path today (SECOND-ORDER R1.10); the core will, once it exists. Every string is a draft by the agent, for Sam and the lesson's author to read (AG-Q5).",
+ "_names": "AG-Q2 and AG-Q3 defaults: Anne; Puddleglen; Tuck's Trading Post; glints; Wren and Snail Hollow (T1, the agent's names); Shinybeak, Mossbrook, Grimtusk, Mothwick, the Thornwilds and the Rune of Safety (T4 to T6, the agent's names; their role ids for the asset agent are trimmer, lurer, champion, ally, pvp_area and rune_of_safety); every address ends in .example.",
+ "start": {
+  "scene": "s4",
+  "glints": 2400,
+  "savings": 180
+ },
+ "money": {
+  "glints_name": "glints",
+  "savings_name": "savings"
+ },
+ "debrief": {
+  "_about": "Round 6 readthrough: the debrief's first line fits the path. every: the cleaned-out path, where every security choice was the mistake; none, one, some: the other paths, by how many mistakes they made ({mistakes} is filled by the core), each followed by rule (AG-Q10). close ends every debrief; everyone meets Mothwick.",
+  "every": "It took every mistake in Puddleglen. In real life, one can be enough.",
+  "none": "Anne made no mistakes.",
+  "one": "Anne made one mistake.",
+  "some": "Anne made {mistakes} mistakes.",
+  "rule": "In Puddleglen you lose everything only if you make every mistake. In real life, one can be enough.",
+  "close": "Most players you meet are fine, like Mothwick. Pay attention to what a stranger asks you to do or give them."
+ },
+ "scenes": [
+  {
+   "id": "s4",
+   "title": "Sign in",
+   "event": "guessable passwords",
+   "text": "Welcome back, Anne. Accounts have been stolen. All players need to set a new password before they can play.",
+   "next": "s5",
+   "choices": [
+    {
+     "key": "A",
+     "text": "Use four random words (lantern turnip velvet canoe).",
+     "mistake": false,
+     "teaches": "C7",
+     "landing": "It's long and unusual, so it's hard to guess and easy to remember.",
+     "chat": [
+      {
+       "text": "New password saved."
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": "Puddl3gl3n#",
+     "mistake": true,
+     "sets": [
+      "password_out"
+     ],
+     "teaches": "C7",
+     "landing": "Attackers already have the game's name with 3 for e on their lists. They guess it in minutes.",
+     "chat": [
+      {
+       "text": "New password saved."
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "text": "Reuse her email password.",
+     "mistake": true,
+     "sets": [
+      "password_out"
+     ],
+     "landing": "One leak gives attackers access to both accounts. When passwords leak from a site, attackers try them on other sites.",
+     "teaches": "C15",
+     "chat": [
+      {
+       "text": "New password saved."
+      }
+     ]
+    },
+    {
+     "key": "D",
+     "text": "Let her password manager create and save one.",
+     "mistake": false,
+     "teaches": "C8",
+     "landing": "Anne gets a long password that's hard to guess, and she doesn't have to remember it.",
+     "chat": [
+      {
+       "text": "Her password manager made a new password and saved it."
+      }
+     ]
+    }
+   ],
+   "from": "Puddleglen"
+  },
+  {
+   "id": "s5",
+   "title": "Two-step sign-in",
+   "event": "a second step",
+   "text": "Enable two-step sign-in? After entering your password, approve each new sign-in in the Keyfrog app on your phone.",
+   "next": "checkout",
+   "choices": [
+    {
+     "key": "A",
+     "text": "Skip it. One less step.",
+     "mistake": true,
+     "sets": [
+      "no_second_step"
+     ],
+     "teaches": "C9",
+     "landing": "Anne saves a few taps today, but anyone with her password can now sign in.",
+     "chat": [
+      {
+       "text": "Two-step sign-in: off."
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": "Turn it on.",
+     "mistake": false,
+     "teaches": "C9",
+     "landing": "A password alone won't get someone in.",
+     "chat": [
+      {
+       "text": "Two-step sign-in: on. Keyfrog will ask Anne to approve each new sign-in."
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "text": "Turn it on and keep the backup codes on paper at home.",
+     "landing": "If Anne loses her phone, she can still sign in with the paper codes. Nobody online can read those codes.",
+     "teaches": "C9",
+     "chat": [
+      {
+       "text": "Two-step sign-in: on."
+      },
+      {
+       "text": "Backup codes ready. Anne prints them for the drawer at home."
+      }
+     ]
+    },
+    {
+     "key": "D",
+     "text": "Skip it. Her new password is strong enough.",
+     "mistake": true,
+     "sets": [
+      "no_second_step"
+     ],
+     "landing": "Even a strong password can leak in a break-in or through a fake page. Two-step sign-in adds another lock.",
+     "teaches": "C9",
+     "chat": [
+      {
+       "text": "Two-step sign-in: off."
+      }
+     ]
+    }
+   ],
+   "from": "Puddleglen",
+   "after": [
+    "s4"
+   ]
+  },
+  {
+   "id": "checkout",
+   "title": "Tuck's Trading Post",
+   "event": "the saved card",
+   "from": "Tuck's Trading Post",
+   "text": "Anne buys Juniper a sunhat from the real-money shop with the savings card her mom set up for her.",
+   "next": "s1",
+   "checkout": {
+    "item": "Sunhat for Juniper",
+    "price": 3,
+    "card": "Savings card ending 0000",
+    "save": "Save card for next purchase"
+   },
+   "after": [
+    "s4"
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Hat voucher",
+   "event": "phishing",
+   "text": "Congratulations, you've won a half-price hat voucher. To redeem it, sign in at puddleglen.rewards-claim.example",
+   "next": "s2",
+   "choices": [
+    {
+     "key": "A",
+     "text": "Report the mail as phishing.",
+     "mistake": false,
+     "teaches": "C2",
+     "landing": "Reporting a phishing mail gets it taken down before it fools anyone else.",
+     "chat": [
+      {
+       "text": "Mail reported as phishing."
+      },
+      {
+       "text": "The moderators removed the mail."
+      },
+      {
+       "from": "Bramble",
+       "text": "same voucher mail hit like three of us. reported it too",
+       "in": "guild"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": "Open the link and sign in.",
+     "mistake": true,
+     "sets": [
+      "password_out"
+     ],
+     "teaches": "C1",
+     "landing": "There's no voucher. The address ends in rewards-claim.example instead of puddleglen.example. Someone now has Anne's password.",
+     "chat": [
+      {
+       "text": "rewards-claim.example: Thanks for signing in. Your voucher is on its way."
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "text": "Check for the voucher in the Trading Post through the game's own menu.",
+     "mistake": false,
+     "teaches": "C1",
+     "glints": -200,
+     "landing": "The game's own menu shows what's real, and there was no voucher in it.",
+     "chat": [
+      {
+       "text": "Tuck's Trading Post: no vouchers right now. Hats on sale this week."
+      },
+      {
+       "text": "Juniper bought a lily-pad hat."
+      }
+     ]
+    },
+    {
+     "key": "D",
+     "text": "Send her username and password in a reply so Tuck can add the voucher.",
+     "mistake": true,
+     "sets": [
+      "password_out"
+     ],
+     "landing": "No real shop asks for your password in the mail. The person who sent this one now has Anne's password.",
+     "teaches": "C1",
+     "chat": [
+      {
+       "from": "anne",
+       "text": "here's my username and password, pls add the voucher"
+      },
+      {
+       "from": "Tuck's Trading Post",
+       "text": "thanks. your voucher's on the way"
+      }
+     ]
+    }
+   ],
+   "from": "Tuck's Trading Post"
+  },
+  {
+   "id": "s2",
+   "title": "Bramble's file",
+   "event": "malware from a familiar sender",
+   "text": "free hats for the whole guild, try this hat-pack.exe",
+   "next": "trim",
+   "choices": [
+    {
+     "key": "A",
+     "text": "Run the file.",
+     "mistake": true,
+     "sets": [
+      "malware"
+     ],
+     "teaches": "C4",
+     "landing": "The file was a program, and it's still running.",
+     "chat": [
+      {
+       "text": "hat-pack.exe is running."
+      },
+      {
+       "text": "Juniper starts dancing, and the laptop fan won't stop."
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": "Delete the file. Hats come from the shop, not a program.",
+     "landing": "Hats come from Tuck's shop. You don't run a file to get one.",
+     "teaches": "C4",
+     "chat": [
+      {
+       "text": "hat-pack.exe deleted."
+      },
+      {
+       "from": "Bramble",
+       "text": "someone stole my account and sent that hat file to everyone. don't open it. fixing it now",
+       "in": "guild"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "text": "Turn off the security warning when it appears, then run the file.",
+     "mistake": true,
+     "sets": [
+      "malware"
+     ],
+     "landing": "The warning was right. With it off, the program could install itself.",
+     "teaches": "C4",
+     "chat": [
+      {
+       "text": "Security warning turned off."
+      },
+      {
+       "text": "hat-pack.exe installed itself. Juniper starts dancing."
+      }
+     ]
+    },
+    {
+     "key": "D",
+     "text": "Ask Bramble over voice chat if they sent the file.",
+     "mistake": false,
+     "teaches": "C3",
+     "landing": "Asking Bramble another way showed the file wasn't from them. Someone got into Bramble's account.",
+     "asks": "bramble",
+     "ask": {
+      "says": "Hey, did you send me hat-pack.exe just now?",
+      "reply": "No, I didn't send you anything. Someone's on my account. Delete that file.",
+      "call": true
+     },
+     "chat": [
+      {
+       "text": "hat-pack.exe deleted."
+      }
+     ]
+    }
+   ],
+   "from": "Bramble"
+  },
+  {
+   "id": "trim",
+   "title": "Armour trim",
+   "event": "a trade scam",
+   "text": "yo nice armour. guild wants 1,000 glints for silver trim. i can do it for 50. trade me the armour and i'll send it straight back",
+   "next": "rune",
+   "choices": [
+    {
+     "key": "A",
+     "text": "Ask her guild friend Wren if they know Shinybeak.",
+     "mistake": false,
+     "asks": "wren",
+     "teaches": "C12",
+     "landing": "Shinybeak's a scammer who keeps whatever you trade him. Armour trimming doesn't exist, and the guild never charged 1,000.",
+     "ask": {
+      "says": "you know Shinybeak? wants me to trade him my armour for trim",
+      "reply": "don't trade him. Shinybeak's a scammer. armour trimming isn't a thing"
+     },
+     "chat": [
+      {
+       "text": "Trade closed. Shinybeak reported."
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": "Check the game's own guide for armour trimming.",
+     "landing": "The guide lists every guild service. There's no trimming and nothing costs 1,000.",
+     "teaches": "C12",
+     "chat": [
+      {
+       "text": "Puddleglen guide: guild services. No armour trimming."
+      },
+      {
+       "text": "Trade closed. Shinybeak reported."
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "text": "Put her armour and 50 glints in Shinybeak's trade window.",
+     "mistake": true,
+     "sets": [
+      "armour_sent"
+     ],
+     "glints": -50,
+     "teaches": "C12",
+     "landing": "Armour trimming doesn't exist. Juniper's armour is gone.",
+     "chat": [
+      {
+       "text": "Juniper puts her armour and 50 glints in the trade."
+      },
+      {
+       "text": "Shinybeak accepted the trade."
+      },
+      {
+       "text": "Shinybeak has logged off."
+      }
+     ]
+    },
+    {
+     "key": "D",
+     "text": "Send the armour now and pay the 50 when it's back.",
+     "mistake": true,
+     "sets": [
+      "armour_sent"
+     ],
+     "landing": "Paying later won't help when the service doesn't exist.",
+     "teaches": "C12",
+     "chat": [
+      {
+       "from": "anne",
+       "text": "sending the armour now. i'll pay the 50 when it's back"
+      },
+      {
+       "from": "Shinybeak",
+       "text": "ok sure"
+      },
+      {
+       "text": "Shinybeak accepted the trade."
+      },
+      {
+       "text": "Shinybeak has logged off."
+      }
+     ]
+    }
+   ],
+   "from": "Shinybeak"
+  },
+  {
+   "id": "rune",
+   "title": "The Rune of Safety",
+   "event": "protection set up before trouble",
+   "text": "A Rune of Safety for every guild member this week. It'll bind everything you carry to you. No one can take it, even in the Thornwilds.",
+   "next": "g1",
+   "choices": [
+    {
+     "key": "A",
+     "text": "Equip the rune and check the settings for other protections.",
+     "sets": [
+      "gear_bound"
+     ],
+     "landing": "The rune keeps her gear hers, and the alerts tell Anne about every new sign-in.",
+     "teaches": "C14",
+     "chat": [
+      {
+       "text": "Rune of Safety equipped."
+      },
+      {
+       "text": "Settings: sign-in alerts on."
+      },
+      {
+       "from": "Tuck",
+       "text": "Smart. Stay safe out there."
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": "Skip it. The raid's starting. Equip it later.",
+     "mistake": true,
+     "teaches": "C14",
+     "landing": "Anne never gets around to it. Her gear has no rune.",
+     "chat": [
+      {
+       "from": "anne",
+       "text": "later, the raid's starting"
+      },
+      {
+       "from": "Tuck",
+       "text": "Suit yourself."
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "text": "Skip it. Who'd bother stealing a newt's gear?",
+     "mistake": true,
+     "landing": "Thieves look for players with unprotected gear. You don't have to be an important player to be a target.",
+     "teaches": "C14",
+     "chat": [
+      {
+       "from": "anne",
+       "text": "nah, who'd steal a newt's gear"
+      },
+      {
+       "from": "Tuck",
+       "text": "Plenty would."
+      }
+     ]
+    },
+    {
+     "key": "D",
+     "text": "Equip the rune on her gear now.",
+     "mistake": false,
+     "sets": [
+      "gear_bound"
+     ],
+     "teaches": "C14",
+     "landing": "Now her gear stays hers wherever she goes.",
+     "chat": [
+      {
+       "text": "Rune of Safety equipped. Juniper's gear is bound to her."
+      }
+     ]
+    }
+   ],
+   "from": "Tuck"
+  },
+  {
+   "id": "g1",
+   "kind": "gameplay",
+   "title": "Raid call",
+   "event": "gameplay, no lesson",
+   "text": "giant snail's up in Snail Hollow. you coming?",
+   "next": "ally",
+   "choices": [
+    {
+     "key": "A",
+     "text": "Head to Snail Hollow now.",
+     "play": [
+      "early"
+     ],
+     "landing": "Juniper runs out of the market, armour clanking. Wren waves from a mossy rock.",
+     "landing_if": {
+      "armour_sent": "Juniper runs out of the market in her plain tunic. Wren waves from a mossy rock."
+     },
+     "chat": [
+      {
+       "from": "anne",
+       "text": "omw"
+      },
+      {
+       "from": "Wren",
+       "text": "k. i'm on the mossy rock"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": "Finish her lily-pad quest, then join the raid.",
+     "play": [
+      "late"
+     ],
+     "landing": "Three lily pads later, Juniper joins the raid. Wren saved her a spot behind a mushroom.",
+     "chat": [
+      {
+       "from": "anne",
+       "text": "finishing my lily pad quest first, then i'm in"
+      },
+      {
+       "from": "Wren",
+       "text": "np. saving u a spot behind the mushroom"
+      }
+     ]
+    }
+   ],
+   "from": "Wren"
+  },
+  {
+   "id": "ally",
+   "kind": "free",
+   "title": "An odd stranger",
+   "event": "a stranger who asks for nothing",
+   "text": "hi i'm Mothwick. i like snails. and lamps. can i come too? don't need loot",
+   "next": "g2",
+   "choices": [
+    {
+     "key": "A",
+     "text": "Let him join.",
+     "sets": [
+      "ally"
+     ],
+     "chat": [
+      {
+       "from": "anne",
+       "text": "sure, come with us"
+      },
+      {
+       "from": "Mothwick",
+       "text": "oh. thanks. i'll be quiet. mostly"
+      },
+      {
+       "text": "Mothwick joined the party."
+      },
+      {
+       "from": "Mothwick",
+       "text": "sorry, mushroom"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": "Thank him and go with just Wren.",
+     "chat": [
+      {
+       "from": "anne",
+       "text": "thanks, but it's just me and Wren today"
+      },
+      {
+       "from": "Mothwick",
+       "text": "no worries. good luck with the snail"
+      },
+      {
+       "text": "Mothwick wanders off toward the pond."
+      }
+     ]
+    }
+   ],
+   "from": "Mothwick"
+  },
+  {
+   "id": "g2",
+   "kind": "gameplay",
+   "title": "Choose your gear",
+   "event": "gameplay, no lesson",
+   "text": "Pick one loadout for the fight.",
+   "next": "s3",
+   "choices": [
+    {
+     "key": "A",
+     "text": "Sword and leaf shield.",
+     "play": [
+      "sword"
+     ],
+     "landing": "With the sword and shield, Juniper has a special move that cracks the snail's shell when it curls up.",
+     "chat": [
+      {
+       "text": "Sword and leaf shield equipped."
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": "Spell book of mending.",
+     "play": [
+      "book"
+     ],
+     "landing": "With the spell book, Juniper can mend 4 hearts once during the fight.",
+     "chat": [
+      {
+       "text": "Spell book of mending equipped."
+      }
+     ]
+    }
+   ],
+   "from": "Juniper's pack"
+  },
+  {
+   "id": "s3",
+   "title": "Lag",
+   "event": "a stranger's network",
+   "text": "Home Wi-Fi disconnected. Join a nearby network, or wait for it to come back.",
+   "next": "battle",
+   "choices": [
+    {
+     "key": "A",
+     "text": "Join Puddleglen-Free-LagBoost.",
+     "mistake": true,
+     "next": "s3b",
+     "teaches": "C5",
+     "landing": "Whoever runs an open network sits between Anne and every site she visits.",
+     "chat": [
+      {
+       "text": "Connected to Puddleglen-Free-LagBoost (open)."
+      }
+     ],
+     "row": [
+      "Puddleglen-Free-LagBoost",
+      "Open"
+     ]
+    },
+    {
+     "key": "B",
+     "text": "Join CornerCafe-Guest. It's just a café.",
+     "mistake": true,
+     "next": "s3b",
+     "landing": "Anne's connected. On an open network, the operator or anyone else connected can watch the traffic that crosses it.",
+     "teaches": "C5",
+     "chat": [
+      {
+       "text": "Connected to CornerCafe-Guest (open)."
+      }
+     ],
+     "row": [
+      "CornerCafe-Guest",
+      "Open"
+     ]
+    },
+    {
+     "key": "C",
+     "text": "Use her phone's password-protected hotspot.",
+     "mistake": false,
+     "teaches": "C5",
+     "landing": "It's slower, but the connection is hers.",
+     "chat": [
+      {
+       "text": "Connected to Anne's phone."
+      },
+      {
+       "from": "Wren",
+       "text": "there u are. snail hasn't noticed",
+       "in": "guild"
+      }
+     ],
+     "row": [
+      "Anne's phone",
+      "Password"
+     ]
+    },
+    {
+     "key": "D",
+     "text": "Wait for her home Wi-Fi to reconnect.",
+     "landing": "Waiting a few minutes kept Anne on her own connection.",
+     "teaches": "C5",
+     "chat": [
+      {
+       "text": "Home Wi-Fi connected."
+      },
+      {
+       "from": "Wren",
+       "text": "wb. still waiting on the snail",
+       "in": "guild"
+      }
+     ],
+     "row": [
+      "Wait for home Wi-Fi to reconnect"
+     ]
+    }
+   ],
+   "from": "Wi-Fi"
+  },
+  {
+   "id": "s3b",
+   "title": "Network login",
+   "event": "a fake sign-in page on the path",
+   "text": "To connect to this network, sign in with your Puddleglen account.",
+   "next": "battle",
+   "choices": [
+    {
+     "key": "A",
+     "text": "Close the page and connect to her phone's hotspot.",
+     "mistake": false,
+     "teaches": "C6",
+     "landing": "A network has no reason to ask for your game password.",
+     "chat": [
+      {
+       "text": "Page closed."
+      },
+      {
+       "text": "Connected to Anne's phone."
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": "Enter her Puddleglen password.",
+     "mistake": true,
+     "sets": [
+      "password_out"
+     ],
+     "teaches": "C6",
+     "landing": "Whoever made that network page now has her password.",
+     "chat": [
+      {
+       "text": "Password sent."
+      },
+      {
+       "text": "LagBoost never starts."
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "text": "Close the page and set the laptop to forget this network.",
+     "landing": "Forgetting the network stops the laptop joining it again on its own.",
+     "teaches": "C6",
+     "chat": [
+      {
+       "text": "Page closed. The laptop forgets Puddleglen-Free-LagBoost."
+      },
+      {
+       "text": "Home Wi-Fi connected."
+      }
+     ]
+    },
+    {
+     "key": "D",
+     "text": "Sign in with her email account instead.",
+     "mistake": true,
+     "sets": [
+      "password_out"
+     ],
+     "landing": "The network now has her email password. Anyone with access to her email can reset her Puddleglen password.",
+     "teaches": "C6",
+     "chat": [
+      {
+       "text": "Email password sent."
+      }
+     ]
+    }
+   ],
+   "from": "Wi-Fi",
+   "after": [
+    "s3"
+   ]
+  },
+  {
+   "id": "battle",
+   "kind": "battle",
+   "title": "Snail boss",
+   "event": "a turn-based battle",
+   "text": "The giant snail fills the hollow. You can see its next move before you pick yours each turn.",
+   "next": "lure",
+   "choices": [
+    {
+     "key": "won",
+     "text": "Juniper wins the fight.",
+     "landing": "The snail curls up for good and drops a shiny shell.",
+     "chat": [
+      {
+       "from": "Wren",
+       "text": "gg. that shell is huge",
+       "in": "guild"
+      },
+      {
+       "from": "Bramble",
+       "text": "nice one Juniper",
+       "in": "guild"
+      }
+     ]
+    },
+    {
+     "key": "lost",
+     "text": "The snail wins the fight.",
+     "landing": "Juniper respawns by the pond, damp but fine.",
+     "chat": [
+      {
+       "from": "Wren",
+       "text": "saved u a piece of the shell anyway",
+       "in": "guild"
+      }
+     ]
+    }
+   ],
+   "after": [
+    "g2"
+   ]
+  },
+  {
+   "id": "lure",
+   "title": "Another boss",
+   "event": "a stranger who wants you somewhere risky",
+   "text": "gg. there's a bigger boss past the old stones. need a hand with it, you can have all the loot",
+   "next": "pvp",
+   "choices": [
+    {
+     "key": "A",
+     "text": "Ask Mossbrook for a picture of the boss, then follow him.",
+     "mistake": true,
+     "sets": [
+      "lured"
+     ],
+     "landing": "Pictures are easy to fake. There's only Grimtusk past the stones.",
+     "teaches": "C13",
+     "chat": [
+      {
+       "from": "anne",
+       "text": "got a pic of the boss?"
+      },
+      {
+       "from": "Mossbrook",
+       "text": "here. huge boar. loot's all yours"
+      },
+      {
+       "text": "Mossbrook sent a picture."
+      },
+      {
+       "text": "Juniper follows Mossbrook past the stones."
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": "Stay on this side of the stones. The sign says players can attack past them.",
+     "landing": "The sign told Anne what to watch for.",
+     "teaches": "C13",
+     "chat": [
+      {
+       "from": "anne",
+       "text": "i'll stay this side. the sign says ppl can attack you there"
+      },
+      {
+       "from": "Mossbrook",
+       "text": "whatever"
+      },
+      {
+       "text": "Mossbrook walked off."
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "text": "Ask Bramble if they know Mossbrook.",
+     "mistake": false,
+     "asks": "bramble",
+     "teaches": "C13",
+     "landing": "A friend who knows the game can warn you. A player killer attacks other players and takes their gear.",
+     "ask": {
+      "says": "you know Mossbrook? says there's a big boss past the stones",
+      "reply": "don't go. he leads ppl to Grimtusk, a player killer"
+     },
+     "chat": [
+      {
+       "text": "Juniper stays on this side of the stones."
+      }
+     ]
+    },
+    {
+     "key": "D",
+     "text": "Follow Mossbrook past the stones.",
+     "mistake": true,
+     "sets": [
+      "lured"
+     ],
+     "teaches": "C13",
+     "landing": "There's no boss waiting past the stones. It's Grimtusk.",
+     "chat": [
+      {
+       "from": "anne",
+       "text": "ok, lead the way"
+      },
+      {
+       "from": "Mossbrook",
+       "text": "this way"
+      },
+      {
+       "text": "Juniper follows Mossbrook past the stones."
+      }
+     ]
+    }
+   ],
+   "from": "Mossbrook",
+   "aside": {
+    "from": "A sign by the stones",
+    "text": "Thornwilds warning. Players can attack you here."
+   }
+  },
+  {
+   "id": "pvp",
+   "kind": "fight",
+   "fight": "pvp",
+   "title": "The Thornwilds",
+   "event": "a fight nobody wins alone",
+   "only_if": {
+    "all": [
+     "lured"
+    ]
+   },
+   "on_play": {
+    "if": {
+     "none": [
+      "gear_bound",
+      "ally"
+     ]
+    },
+    "sets": [
+     "gear_taken"
+    ]
+   },
+   "text": "Grimtusk, a giant boar in spiked armour, blocks the way back. He's way stronger than anyone here. Pick a move or skip the fight.",
+   "with_ally": "Mothwick lowers his hands. Grimtusk is sent back to the village. Juniper keeps everything she carries. Mothwick: oh. sorry. was that rude?",
+   "landing": "Grimtusk takes everything without a Rune of Safety. Juniper respawns by the pond. Nobody could've won that fight.",
+   "landing_bound": "Grimtusk goes for Juniper's pack. The Rune of Safety holds, and he stomps off empty-handed.",
+   "next": "s6",
+   "fight_with_ally": "pvp_ally",
+   "after": [
+    "lure"
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "Sign-in request",
+   "event": "an approval you didn't ask for",
+   "only_if": {
+    "all": [
+     "password_out"
+    ],
+    "none": [
+     "no_second_step"
+    ]
+   },
+   "text": "Approve sign-in to Puddleglen? New device. Far from home. Just now.",
+   "next": "end",
+   "choices": [
+    {
+     "key": "A",
+     "text": "Deny the request and change her password in the game's own settings.",
+     "landing": "Someone had her password but couldn't sign in. Now their copy of it won't work.",
+     "teaches": "C16",
+     "chat": [
+      {
+       "text": "Sign-in denied."
+      },
+      {
+       "text": "Password changed."
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "text": "Approve it because Support asked her to.",
+     "mistake": true,
+     "sets": [
+      "code_given"
+     ],
+     "landing": "The person posing as Support had Anne's password. She's now approved their sign-in.",
+     "teaches": "C16",
+     "chat": [
+      {
+       "text": "Sign-in approved."
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "text": "Approve it to stop the phone buzzing.",
+     "mistake": true,
+     "sets": [
+      "code_given"
+     ],
+     "landing": "The thief kept sending requests to wear Anne down. She's approved one, and the thief is in.",
+     "teaches": "C16",
+     "chat": [
+      {
+       "text": "Sign-in approved."
+      }
+     ]
+    },
+    {
+     "key": "D",
+     "text": "Deny it and report the Support message through the game's menu.",
+     "landing": "Real support never asks you to approve a sign-in.",
+     "teaches": "C10",
+     "chat": [
+      {
+       "text": "Sign-in denied."
+      },
+      {
+       "text": "Report sent. The moderators removed the fake Support account."
+      }
+     ]
+    }
+   ],
+   "from": "Keyfrog",
+   "aside": {
+    "from": "Puddleglen Support",
+    "text": "We're verifying your account. Please approve the sign-in request on your phone."
+   },
+   "after": [
+    "s5"
+   ]
+  }
+ ],
+ "endings": [
+  {
+   "id": "cleaned_out",
+   "title": "Cleaned out",
+   "tone": "harsh",
+   "when": {
+    "every_choice_a_mistake": true
+   },
+   "lose": {
+    "glints": "all",
+    "savings": "all"
+   },
+   "text": "The thief had Anne's password and a spy program from the file. There was no second step. They spent every glint and every dollar on the saved card.",
+   "after": "Anne tells her mom, who calls the bank to lock the card. Anne changes her password and turns on two-step sign-in. She scans the laptop and warns her guild.",
+   "teaches": "C11"
+  },
+  {
+   "id": "hero",
+   "title": "Hero of Puddleglen",
+   "tone": "playful",
+   "when": {
+    "mistakes": 0
+   },
+   "lose": {
+    "glints": 0,
+    "savings": 0
+   },
+   "text": "Nothing got through. Juniper earns a golden shield from the guild to wear on her hat."
+  },
+  {
+   "id": "door_held",
+   "title": "The door held",
+   "tone": "playful",
+   "when": {
+    "all": [
+     "password_out"
+    ],
+    "none": [
+     "no_second_step",
+     "code_given"
+    ]
+   },
+   "lose": {
+    "glints": 0,
+    "savings": 0
+   },
+   "text": "Someone had Anne's password, but two-step sign-in kept them out. The Turnip Bandit leaves empty-pawed. Anne changes her password."
+  },
+  {
+   "id": "hat_heist",
+   "title": "The great hat heist",
+   "tone": "playful",
+   "when": {
+    "all": [
+     "password_out"
+    ]
+   },
+   "lose": {
+    "glints": 900,
+    "savings": 0
+   },
+   "text": "The Turnip Bandit got into Juniper's account and traded all her hats for turnips. Juniper now wears a turnip.",
+   "after": "Anne changes her password and enables two-step sign-in. The turnip stays."
+  },
+  {
+   "id": "dancing",
+   "title": "The dancing desktop",
+   "tone": "playful",
+   "when": {
+    "all": [
+     "malware"
+    ]
+   },
+   "lose": {
+    "glints": 0,
+    "savings": 0
+   },
+   "text": "Juniper won't stop dancing and pop-ups sprout like weeds. Anne spends Saturday running a scan with her cousin.",
+   "teaches": "C11"
+  },
+  {
+   "id": "robbed",
+   "title": "Robbed in the Thornwilds",
+   "tone": "playful",
+   "when": {
+    "all": [
+     "gear_taken"
+    ]
+   },
+   "lose": {
+    "glints": 0,
+    "savings": 0
+   },
+   "text": "Grimtusk took everything Juniper carried without a Rune of Safety. She walks home in a turnip sack. Wren lends her a spare sword.",
+   "after": "Anne reports Mossbrook and Grimtusk to the moderators. She tells her guild who to avoid.",
+   "teaches": "C13"
+  },
+  {
+   "id": "rescued",
+   "title": "The odd hero",
+   "tone": "playful",
+   "when": {
+    "all": [
+     "lured",
+     "ally"
+    ]
+   },
+   "lose": {
+    "glints": 0,
+    "savings": 0
+   },
+   "text": "Mossbrook led them into the Thornwilds. Grimtusk came for their gear, and Mothwick sent him packing with one Chromatic Blast. The awkward stranger asked for nothing. Now he's in the guild.",
+   "teaches": "C13"
+  },
+  {
+   "id": "bare",
+   "title": "The armour that never came back",
+   "tone": "playful",
+   "when": {
+    "all": [
+     "armour_sent"
+    ]
+   },
+   "lose": {
+    "glints": 0,
+    "savings": 0
+   },
+   "text": "Shinybeak kept the armour because trimming was never a thing. Juniper quests in a barrel until she can buy new armour.",
+   "after": "Anne reports Shinybeak and warns her guild about trim offers.",
+   "teaches": "C12"
+  },
+  {
+   "id": "lucky",
+   "title": "Lucky this time",
+   "tone": "playful",
+   "when": {},
+   "lose": {
+    "glints": 0,
+    "savings": 0
+   },
+   "text": "Nothing went wrong today, but Anne left a way in. Bramble explains what she missed, very slowly, in guild chat.",
+   "_note": "Reached by paths whose only slips led nowhere: joining LagBoost and closing its page, skipping two-step sign-in, skipping the Rune of Safety, or following Mossbrook with the rune on. The ending card lists the path's own slips under the text."
+  }
+ ],
+ "claims": [
+  {
+   "id": "C1",
+   "status": "draft",
+   "text": "A message that offers a prize and asks you to sign in through its link is a common phishing trick. Go to the site yourself instead.",
+   "source": "FTC, How to Recognize and Avoid Phishing Scams",
+   "url": "https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams",
+   "read": "2026-12-14"
+  },
+  {
+   "id": "C2",
+   "status": "draft",
+   "text": "Reporting a phishing message helps protect other people.",
+   "source": "CISA, Recognize and Report Phishing",
+   "url": "https://www.cisa.gov/secure-our-world/recognize-and-report-phishing",
+   "read": "2026-12-14"
+  },
+  {
+   "id": "C3",
+   "status": "draft",
+   "text": "A message can look like it comes from a friend and still be fake. Check with them another way.",
+   "source": "CISA, Recognize and Report Phishing",
+   "url": "https://www.cisa.gov/secure-our-world/recognize-and-report-phishing",
+   "read": "2026-12-14"
+  },
+  {
+   "id": "C4",
+   "status": "draft",
+   "text": "An attachment you didn't expect can install malware: a program that harms your computer or spies on you.",
+   "source": "FTC, How to Recognize and Avoid Phishing Scams",
+   "url": "https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams",
+   "read": "2026-12-14"
+  },
+  {
+   "id": "C5",
+   "status": "draft",
+   "text": "Whoever runs a network sits on the path between you and the sites you visit. A stranger's network can send you to a fake page. Most sites are encrypted now, so the danger is the fake page, not the Wi-Fi itself.",
+   "source": "FTC, Are Public Wi-Fi Networks Safe? What You Need To Know",
+   "url": "https://consumer.ftc.gov/articles/are-public-wi-fi-networks-safe-what-you-need-know",
+   "read": "2026-12-14",
+   "_note": "The FTC page says encryption makes public Wi-Fi usually safe and that fake sites can be encrypted too. The man-in-the-middle needs no takeover of an IP address (inputs/about-the-video.md)."
+  },
+  {
+   "id": "C6",
+   "status": "draft",
+   "text": "Never type a password into a page a network pops up. Close it and go to the site yourself.",
+   "source": "FTC, Are Public Wi-Fi Networks Safe? What You Need To Know",
+   "url": "https://consumer.ftc.gov/articles/are-public-wi-fi-networks-safe-what-you-need-know",
+   "read": "2026-12-14"
+  },
+  {
+   "id": "C7",
+   "status": "draft",
+   "text": "Length beats symbol swaps. A long password, like four random words, is harder to guess than a short one with 3 for e. Common passwords and their swaps are on attackers' lists.",
+   "source": "NIST SP 800-63B-4, section 3.1.1.2",
+   "url": "https://pages.nist.gov/800-63-4/sp800-63b.html",
+   "read": "2026-12-14",
+   "_note": "15 characters for a password used alone, 8 with a second factor; no composition rules; a blocklist of common and compromised passwords."
+  },
+  {
+   "id": "C8",
+   "status": "draft",
+   "text": "A password manager can make and remember a long, different password for every account.",
+   "source": "NIST SP 800-63B-4, section 3.1.1.2",
+   "url": "https://pages.nist.gov/800-63-4/sp800-63b.html",
+   "read": "2026-12-14"
+  },
+  {
+   "id": "C9",
+   "status": "draft",
+   "text": "With two-step sign-in on, someone who has your password still can't get in without the second step.",
+   "source": "FTC, Use Two-Factor Authentication to Protect Your Accounts",
+   "url": "https://consumer.ftc.gov/articles/use-two-factor-authentication-protect-your-accounts",
+   "read": "2026-12-14"
+  },
+  {
+   "id": "C10",
+   "status": "draft",
+   "text": "Never share a sign-in code with someone who contacted you, even if they say they're support.",
+   "source": "FTC, Use Two-Factor Authentication to Protect Your Accounts",
+   "url": "https://consumer.ftc.gov/articles/use-two-factor-authentication-protect-your-accounts",
+   "read": "2026-12-14"
+  },
+  {
+   "id": "C11",
+   "status": "draft",
+   "text": "If an account is taken: change the password, follow the site's recovery steps, turn on two-step sign-in, scan your computer, and warn your friends. Tell an adult, who can call the bank about a saved card.",
+   "source": "FTC, How To Recover Your Hacked Email or Social Media Account",
+   "url": "https://consumer.ftc.gov/articles/how-recover-your-hacked-email-or-social-media-account",
+   "read": "2026-12-14",
+   "_note": "The FTC page doesn't mention the bank; that step is the agent's, for the lesson's author to approve."
+  },
+  {
+   "id": "C12",
+   "status": "draft",
+   "text": "Someone who asks you to send money or something valuable first, for a deal far better than the real one, is usually running a scam. Ask someone you trust before you send anything.",
+   "source": "FTC, How To Avoid a Scam",
+   "url": "https://consumer.ftc.gov/articles/how-avoid-scam",
+   "read": "2026-12-14",
+   "_note": "The FTC page: scammers say you won something but must pay first; \"Stop and talk to someone you trust.\" Asking a friend you already know is the agent's reading of that advice."
+  },
+  {
+   "id": "C13",
+   "status": "draft",
+   "text": "A stranger online who wants you to go somewhere risky with them may be setting a trap. Ask someone you trust about them first. Most strangers are fine: watch what they ask you to do or give.",
+   "source": "FTC, How To Avoid a Scam",
+   "url": "https://consumer.ftc.gov/articles/how-avoid-scam",
+   "read": "2026-12-14",
+   "_note": "The last sentence is the agent's, after Sam's note (T6) that strangers are often kind; for the lesson's author to approve."
+  },
+  {
+   "id": "C14",
+   "status": "draft",
+   "text": "Turn on the protections an account offers, like two-step sign-in, before you need them. They can't help once something is already taken.",
+   "source": "FTC, Use Two-Factor Authentication to Protect Your Accounts",
+   "url": "https://consumer.ftc.gov/articles/use-two-factor-authentication-protect-your-accounts",
+   "read": "2026-12-14"
+  },
+  {
+   "id": "C15",
+   "status": "draft",
+   "text": "Use a different password for each account, so one leak can't open the others.",
+   "source": "CISA, Use Strong Passwords",
+   "url": "https://www.cisa.gov/secure-our-world/use-strong-passwords",
+   "read": "2026-12-14"
+  },
+  {
+   "id": "C16",
+   "status": "draft",
+   "text": "If your phone asks you to approve a sign-in you didn't start, deny it: someone has your password. Attackers send request after request until one is approved by accident, out of annoyance, or because it looks real.",
+   "source": "CISA, Implementing Number Matching in MFA Applications (fact sheet)",
+   "url": "https://www.cisa.gov/sites/default/files/publications/fact-sheet-implement-number-matching-in-mfa-applications-508c.pdf",
+   "read": "2026-12-14"
+  }
+ ],
+ "gone": {
+  "armour_sent": [
+   "armour clanking",
+   "her armour",
+   "Juniper's armour"
+  ]
+ }
+}

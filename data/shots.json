@@ -1,0 +1,365 @@
+{
+ "_about": "Shot direction, one shot per scene: the camera preset (tools/art/anne3d.py CAMERAS, and the game's camera later), what moves, where the student's eye should land, and what is 3D. tools/art/mockups.py draws a thumbnail of each from these fields; the journal's Shots page prints the words. Draft by the agent (AG-Q1 default A). Motion is skippable and stills under reduced motion (AG-9). Revised for T1 and T2: Puddleglen is always a 3D scene in its own look (styles/puddleglen, tools/art/pg3d.py), and Anne's hands tap keys at random whenever a choice is made, with a click-clack, instead of typing the right keys. Round 3 (T4 to T6) adds the trim offer, the Rune of Safety, the odd stranger, the bigger-boss lure and the Thornwilds, alone and with Mothwick.",
+ "_fields": "eye_at and moves_marks are fractions of the frame (x from the left, y from the bottom), for the thumbnail's marks only.",
+ "cameras": {
+  "eyes": "In Anne's eyes, sitting: the monitor in the upper middle, the keyboard and both hands along the foot, the window to the left and the poster to the right.",
+  "monitor": "Pushed in on the monitor: the glass fills the frame with a sliver of bezel, so the MMO reads at full size.",
+  "hands": "Glancing down at her hands: the keyboard fills the lower two thirds, the monitor's foot at the top.",
+  "phone": "A glance down and to the right, at the phone on the desk.",
+  "lean": "Leaning in a little, off to the left: the monitor large, one hand on the keys."
+ },
+ "shots": [
+  {
+   "id": "opening",
+   "scene": "opening",
+   "title": "Sitting down",
+   "camera": "eyes",
+   "mmo": "square",
+   "moves": "The camera drops a hand's width into Anne's eyes as she sits, then holds. Juniper waves from the square. Both hands settle on the home row.",
+   "eye": "Juniper, in the middle of the monitor, then the saved-card line in the story card.",
+   "three_d": "The MMO is always 3D: Puddleglen is its own low-poly scene with its own camera, drawn onto the glass. The room, desk and hands are 3D by default too (AG-Q1, A), or a flat drawing round the live monitor (AG-Q1, B).",
+   "eye_at": [
+    0.5,
+    0.62
+   ],
+   "moves_marks": [
+    [
+     0.5,
+     0.95,
+     0.5,
+     0.78
+    ]
+   ]
+  },
+  {
+   "id": "s1",
+   "scene": "s1",
+   "title": "The letter lands",
+   "camera": "monitor",
+   "mmo": "square",
+   "dim": true,
+   "panel": "letter",
+   "moves": "Push in on the monitor as a letter flutters into Juniper's mailbox and opens. The square dims behind it.",
+   "eye": "The address line in the letter: puddleglen.rewards-claim.example.",
+   "three_d": "The push-in moves the room's camera; the game keeps its own 3D camera on the village green. The letter is a flat window inside the game, as a game draws its menus.",
+   "eye_at": [
+    0.5,
+    0.56
+   ]
+  },
+  {
+   "id": "s1-choice",
+   "scene": "s1",
+   "title": "The choice",
+   "camera": "eyes",
+   "mmo": "square",
+   "dim": true,
+   "panel": "letter",
+   "hands": {
+    "L": {
+     "press": "D"
+    },
+    "R": {
+     "press": "K",
+     "lift": 0.02
+    }
+   },
+   "moves": "Pull back to her eyes. When the student picks, both hands tap a few keys at random, fast, each with a click-clack, then settle. The keys don't have to match the choice.",
+   "eye": "The cards on the right, then the lit keys under her fingers.",
+   "three_d": "The hands tap keys the core picks at random from a seed, so a test can replay them; the cards are HTML over the frame. With reduced motion on, one tap and one click.",
+   "eye_at": [
+    0.42,
+    0.22
+   ],
+   "moves_marks": [
+    [
+     0.5,
+     0.55,
+     0.45,
+     0.3
+    ]
+   ]
+  },
+  {
+   "id": "s2",
+   "scene": "s2",
+   "title": "Bramble calls back",
+   "camera": "lean",
+   "mmo": "alone",
+   "panel": "voice",
+   "hands": {
+    "L": {
+     "press": "F"
+    },
+    "R": {
+     "press": "J"
+    }
+   },
+   "moves": "Lean in. The hands tap at random with a click-clack; a voice panel opens with Bramble, who shakes their head. Sparks pop over Juniper for a good call.",
+   "eye": "Bramble's speech bubble.",
+   "three_d": "The lean is the 3D camera; Bramble's head shake is a pose of their model.",
+   "eye_at": [
+    0.62,
+    0.62
+   ]
+  },
+  {
+   "id": "trim",
+   "scene": "trim",
+   "title": "The trim offer",
+   "camera": "lean",
+   "mmo": "trim",
+   "panel": "wren_msg",
+   "hands": {
+    "L": {
+     "press": "F"
+    },
+    "R": {
+     "press": "J"
+    }
+   },
+   "moves": "Lean in on the market as Shinybeak's trade window opens over the game. If the student messages Wren, her reply slides in beside it; the hands tap with a click-clack.",
+   "eye": "The trade window's price (50 against 1,000), then Wren's reply.",
+   "three_d": "Shinybeak and Juniper face each other in the 3D market; the trade window and Wren's message are flat panels over it.",
+   "eye_at": [
+    0.47,
+    0.78
+   ]
+  },
+  {
+   "id": "rune",
+   "scene": "rune",
+   "title": "The Rune of Safety",
+   "camera": "monitor",
+   "mmo": "rune",
+   "moves": "Push in on Tuck. The rune glows on the stall on his back; if the student binds it, a ring of light passes over Juniper's gear.",
+   "eye": "The glowing rune, then Juniper.",
+   "three_d": "The rune is a small 3D stone with a glowing mark; the glow on the gear is the game's own effect.",
+   "eye_at": [
+    0.53,
+    0.45
+   ]
+  },
+  {
+   "id": "g1",
+   "scene": "g1",
+   "title": "The raid call",
+   "camera": "eyes",
+   "mmo": "square",
+   "panel": "wren",
+   "hands": {
+    "L": {
+     "press": "S"
+    },
+    "R": {
+     "press": "L",
+     "lift": 0.02
+    }
+   },
+   "moves": "Wren's voice panel opens on the monitor. The student picks; the hands tap at random with a click-clack. Juniper jogs off toward Snail Hollow.",
+   "eye": "Wren's face and her question, then the two cards.",
+   "three_d": "Wren's face in the panel is her 3D model, posed by the core; the game's square behind is 3D. A gameplay choice: nothing it picks reaches the ending.",
+   "eye_on": "screen",
+   "moves_marks": [
+    [
+     0.48,
+     0.2,
+     0.48,
+     0.34
+    ]
+   ]
+  },
+  {
+   "id": "ally",
+   "scene": "ally",
+   "title": "An odd stranger",
+   "camera": "eyes",
+   "mmo": "gate:ally",
+   "hands": {
+    "L": {
+     "press": "S"
+    },
+    "R": {
+     "press": "L",
+     "lift": 0.02
+    }
+   },
+   "moves": "Hold on the desk view. Mothwick waves for a beat too long at the gate of Snail Hollow. The student picks; the hands tap.",
+   "eye": "Mothwick's wave, then the two cards.",
+   "three_d": "Mothwick's too-long wave is a pose of his 3D model. Nothing on screen warns about him: he asks for nothing.",
+   "eye_on": "screen"
+  },
+  {
+   "id": "s3",
+   "scene": "s3",
+   "title": "Lag in the raid",
+   "camera": "eyes",
+   "mmo": "hollow:rear:sword",
+   "panel": "netlist",
+   "moves": "The raid stutters, then freezes. The network list slides down from the top of the monitor, LagBoost glowing at the top of it.",
+   "eye": "The network list: the open LagBoost network and the phone's locked hotspot.",
+   "three_d": "Snail Hollow is a 3D scene: the snail and Juniper are frozen mid-swing; the network list is a flat panel over it.",
+   "eye_at": [
+    0.62,
+    0.66
+   ]
+  },
+  {
+   "id": "s3b",
+   "scene": "s3b",
+   "title": "The pop-up",
+   "camera": "monitor",
+   "mmo": "alone",
+   "panel": "fake_page",
+   "moves": "Push in as a sign-in page pops over the game, a little too fast and a little too bright.",
+   "eye": "The page's address bar, then the password box.",
+   "three_d": "The room's camera pushes in; the pop-up is a flat page over the game's 3D scene.",
+   "eye_at": [
+    0.5,
+    0.82
+   ]
+  },
+  {
+   "id": "battle",
+   "scene": "battle",
+   "title": "The snail boss",
+   "camera": "monitor",
+   "mmo": "battle:rear:sword",
+   "hands": {},
+   "moves": "Push in on the monitor and stay there. Each turn the snail rears up or curls into its shell; the student picks a move; Juniper swings or guards; the snail slams or sulks. Hands tap with each pick, out of shot.",
+   "eye": "The snail's pose first (its tell), then the three moves.",
+   "three_d": "All of the battle is 3D: the snail's two poses are its tell, drawn from the core's state. The hearts and moves are HTML over the frame.",
+   "eye_at": [
+    0.48,
+    0.62
+   ]
+  },
+  {
+   "id": "lure",
+   "scene": "lure",
+   "title": "A bigger boss",
+   "camera": "eyes",
+   "mmo": "gate:lure",
+   "hands": {
+    "L": {
+     "press": "D"
+    },
+    "R": {
+     "press": "K",
+     "lift": 0.02
+    }
+   },
+   "moves": "Hold on the desk view. Mossbrook raises his lantern toward the old stones; the Thornwilds' sign is in view behind him. The hands tap as the student picks.",
+   "eye": "Mossbrook's lantern, then the sign behind him.",
+   "three_d": "The stones, the sign and the Thornwilds beyond are 3D; the sign's words are the page's text, placed over it.",
+   "eye_on": "screen"
+  },
+  {
+   "id": "pvp",
+   "scene": "pvp",
+   "title": "The Thornwilds",
+   "camera": "monitor",
+   "mmo": "thorn:fight:sword",
+   "hands": {},
+   "moves": "Push in and stay. Grimtusk raises his axe every turn; three turns, and it's over. The student can skip at any time. Then Juniper wakes by the pond.",
+   "eye": "Grimtusk's raised axe, then Juniper's hearts.",
+   "three_d": "The same battle screen as the snail, in the Thornwilds' dim 3D; the hearts and moves are HTML.",
+   "eye_at": [
+    0.56,
+    0.66
+   ]
+  },
+  {
+   "id": "pvp-ally",
+   "scene": "pvp",
+   "title": "Mothwick steps in",
+   "camera": "monitor",
+   "mmo": "thorn:ally:sword",
+   "hands": {},
+   "moves": "Push in. One scripted swing: Mothwick's lantern hammer flashes, Grimtusk is knocked back and fades. No moves to pick; Go on.",
+   "eye": "The flash of the hammer, then Mothwick's apology.",
+   "three_d": "Mothwick's swing and Grimtusk's fall are poses from the core, played once; the card is HTML.",
+   "eye_at": [
+    0.5,
+    0.55
+   ]
+  },
+  {
+   "id": "s4",
+   "scene": "s4",
+   "title": "A new password",
+   "camera": "hands",
+   "mmo": "square",
+   "hands": {
+    "R": {
+     "press": "K"
+    }
+   },
+   "moves": "Glance down at the hands as Anne types her new password. The fingers tap at random, key after key, with a click-clack each; the password itself appears on the monitor, not on the keys.",
+   "eye": "The fingers on the keys, then the new password on the monitor.",
+   "three_d": "The 3D hands tap random keys from the core's seed (T1: they needn't be accurate), as Protection of the Spheres poses its heroes from the core.",
+   "eye_at": [
+    0.55,
+    0.35
+   ],
+   "moves_marks": [
+    [
+     0.7,
+     0.75,
+     0.6,
+     0.45
+    ]
+   ]
+  },
+  {
+   "id": "s5",
+   "scene": "s5",
+   "title": "The phone",
+   "camera": "phone",
+   "mmo": "square",
+   "moves": "Glance down and right to the phone as its screen lights with the two-step app.",
+   "eye": "The phone's screen.",
+   "three_d": "The phone is a 3D box on the desk; its screen is a flat picture. The game stays 3D on the monitor.",
+   "phone_lit": true,
+   "eye_on": "phone"
+  },
+  {
+   "id": "s6",
+   "scene": "s6",
+   "title": "Support calls",
+   "camera": "eyes",
+   "mmo": "square",
+   "panel": "support",
+   "moves": "The phone buzzes on the desk (a small hop), and a message from Support slides into the game's chat at the same time.",
+   "eye": "The message on the monitor, then the phone: the two together are the trick.",
+   "three_d": "The phone's hop is 3D; the message is flat.",
+   "eye_at": [
+    0.5,
+    0.6
+   ],
+   "moves_marks": [
+    [
+     0.8,
+     0.2,
+     0.68,
+     0.18
+    ]
+   ],
+   "phone_lit": true
+  },
+  {
+   "id": "ending",
+   "scene": "end",
+   "title": "The ending card",
+   "camera": "monitor",
+   "mmo": "hero",
+   "moves": "Push in on the monitor for the ending's scene (a cheer, a heist, a dance), then the ending card rises over it.",
+   "eye": "The ending's title, then the row of ticks and crosses for the path.",
+   "three_d": "The game's ending scene is 3D (a cheer, a heist, a dance) with its own camera; the card is HTML.",
+   "eye_at": [
+    0.5,
+    0.5
+   ]
+  }
+ ]
+}

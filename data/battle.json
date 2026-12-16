@@ -1,0 +1,267 @@
+{
+ "_about": "The battles (T1, T9, AG-Q13, AG-Q14, AG-Q17): the heroes' abilities from data/heroes.json (the asset agent's, its commit 8fd17ec), each doing in turns what its logic does in the Spheres, scaled to a turn-based fight. Read by crates/core/src/battle.rs; tools/story/battle.py reads the core's search through the anne command. Each turn the foe's pose shows its next move; the student picks one of Juniper's; Juniper acts, then her ally, then the foe if it isn't stunned. No timer. Winning or losing changes nothing in the story (check_story.py proves it).",
+ "fights": {
+  "snail": {
+   "foe": "snail",
+   "hearts": {
+    "juniper": 10,
+    "foe": 30
+   },
+   "turn_limit": 15,
+   "cycle": [
+    "rear",
+    "trail",
+    "rear",
+    "curl",
+    "rear",
+    "quake"
+   ],
+   "stun_immune": false,
+   "ally": "wren"
+  },
+  "pvp": {
+   "_about": "The Thornwilds (T4, AG-Q17): Grimtusk in the snail's place. He raises his axe every turn, can't be stunned, and the fight ends after 3 turns, so no way of playing wins and it's over fast. Wren is beside Juniper but her arrows bounce off his plate. With Mothwick there, the fight is pvp_ally instead (T11). Skip always works.",
+   "foe": "champion",
+   "hearts": {
+    "juniper": 10,
+    "foe": 60
+   },
+   "turn_limit": 3,
+   "cycle": [
+    "axe"
+   ],
+   "stun_immune": true,
+   "ally": ""
+  },
+  "pvp_ally": {
+   "_about": "The Thornwilds with Mothwick (T11): the same Grimtusk, but Mothwick opens with his level 42 Chromatic Blast before Juniper can act, and Grimtusk is beaten in one hit. Juniper keeps her gear.",
+   "foe": "champion",
+   "hearts": {
+    "juniper": 10,
+    "foe": 60
+   },
+   "turn_limit": 3,
+   "cycle": [
+    "axe"
+   ],
+   "stun_immune": true,
+   "ally": "",
+   "helper": "mothwick"
+  }
+ },
+ "foe_moves": {
+  "_about": "What each tell does at the end of the turn. rear: Rear Slam (earth_spike), damage. trail: Slime Trail (rot) is switched on; while on, Juniper and the snail each lose `tick` a turn. curl: Hard Shell (flesh_heap), the snail's resistance: this turn a strike does `strike_curled` and Shell Crack `crack_curled`. quake: Shell Quake (echo_slam), damage plus `echo` for each other enemy near Juniper (Wren). axe: Grimtusk's swing.",
+  "rear": {
+   "damage": 3
+  },
+  "trail": {
+   "damage": 0,
+   "slime": true,
+   "tick": 1
+  },
+  "curl": {
+   "damage": 0,
+   "curled": true
+  },
+  "quake": {
+   "damage": 3,
+   "echo": 1
+  },
+  "axe": {
+   "damage": 4
+  }
+ },
+ "loadouts": {
+  "_about": "The gear choice (G2) decides Juniper's abilities. The sword: Shell Crack, Brave Shout, Steady Blade (passive) and Knight's Heart, as the Spheres' hero. The spell book: the book bashes for less, and its Mend takes Steady Blade's place (the asset agent's juniper_book loadout, pose mend).",
+  "sword": {
+   "strike": 3,
+   "strike_curled": 1,
+   "keys": [
+    "A",
+    "Q",
+    "W",
+    "E",
+    "R"
+   ],
+   "e": "steady_blade"
+  },
+  "book": {
+   "strike": 2,
+   "strike_curled": 1,
+   "keys": [
+    "A",
+    "Q",
+    "W",
+    "E",
+    "R"
+   ],
+   "e": "mend"
+  }
+ },
+ "abilities": {
+  "_about": "Juniper's moves. `logic` is the Spheres' logic each ability runs on (heroes.json). Cooldowns are in turns: a cooldown of 3 means used on turn 1, ready again on turn 4. uses 1 means once a battle (an ultimate).",
+  "strike": {
+   "key": "A",
+   "logic": "attack",
+   "pose": "strike"
+  },
+  "shell_crack": {
+   "key": "Q",
+   "logic": "fissure",
+   "damage": 2,
+   "damage_curled": 4,
+   "stun": true,
+   "cooldown": 3,
+   "pose": "shell_crack"
+  },
+  "brave_shout": {
+   "key": "W",
+   "logic": "warcry",
+   "armor": 2,
+   "turns": 2,
+   "cooldown": 3,
+   "pose": "guard"
+  },
+  "steady_blade": {
+   "key": "E",
+   "logic": "cleave",
+   "passive": true,
+   "clears_slime": true,
+   "pose": "strike"
+  },
+  "mend": {
+   "key": "E",
+   "logic": "heal",
+   "heal": 4,
+   "uses": 1,
+   "pose": "mend"
+  },
+  "knights_heart": {
+   "key": "R",
+   "logic": "gods_strength",
+   "pct": 100,
+   "turns": 3,
+   "uses": 1,
+   "pose": "cheer"
+  },
+  "chromatic_blast": {
+   "_about": "Mothwick's, level 42 (T11): every colour gathered into one blast. 99 is more than any foe's hearts.",
+   "key": "",
+   "logic": "blast",
+   "pose": "release",
+   "damage": 99
+  }
+ },
+ "allies": {
+  "wren": {
+   "_about": "Wren acts after Juniper each turn, by this script (turn numbers from 0). Hawk Eye (marksmanship, passive): her arrow hits for `arrow` every turn she casts nothing. Volley (shrapnel): arrows rain for `turns` turns, `dps` each. Pin Arrow (elune_arrow): damage and a stun. Raid Call (leap): Juniper's strikes do `bonus` more for `turns` turns.",
+   "arrow": 1,
+   "script": {
+    "0": "volley",
+    "2": "raid_call",
+    "4": "pin_arrow",
+    "7": "volley",
+    "9": "raid_call",
+    "11": "pin_arrow"
+   },
+   "volley": {
+    "dps": 1,
+    "turns": 3
+   },
+   "pin_arrow": {
+    "damage": 2,
+    "stun": true
+   },
+   "raid_call": {
+    "bonus": 1,
+    "turns": 2
+   }
+  }
+ },
+ "words": {
+  "tell": {
+   "rear": "The snail rears up for a slam.",
+   "trail": "The snail's slime is spreading.",
+   "curl": "The snail curls into its shell.",
+   "quake": "The snail lifts its shell. Get ready for a quake.",
+   "axe": "Grimtusk raises his axe."
+  },
+  "moves": {
+   "strike": {
+    "name": "Strike",
+    "text": "Strike with her weapon."
+   },
+   "shell_crack": {
+    "name": "Shell Crack",
+    "text": "Crack the ground to stop the next move. Hits harder when the snail curls up."
+   },
+   "brave_shout": {
+    "name": "Brave Shout",
+    "text": "Shout so Juniper takes 2 less damage per hit this turn and next."
+   },
+   "steady_blade": {
+    "name": "Steady Blade",
+    "text": "Always active. Her strikes also clear the slime."
+   },
+   "mend": {
+    "name": "Mend",
+    "text": "Mend 4 hearts. Once per battle."
+   },
+   "knights_heart": {
+    "name": "Knight's Heart",
+    "text": "Double strike damage for 3 turns. Once per battle."
+   }
+  },
+  "ally": {
+   "volley": "Wren's Volley rains arrows on the snail.",
+   "raid_call": "Wren uses Raid Call. Juniper's strikes hit harder.",
+   "pin_arrow": "Wren's Pin Arrow stops the snail from moving this turn.",
+   "arrow": "Wren's arrow hits."
+  },
+  "log": {
+   "stunned": "The snail is stunned. It misses its turn.",
+   "immune": "Grimtusk shrugs it off.",
+   "slime": "The slime stings.",
+   "cleared": "Steady Blade clears the slime.",
+   "waiting": "That move isn't ready yet."
+  },
+  "ready_in": "ready in",
+  "passive": "always on",
+  "used": "used",
+  "hearts": "hearts",
+  "turn": "Turn",
+  "of": "of",
+  "won": "Battle won",
+  "lost": "The snail wins this time.",
+  "lost_pvp": "Grimtusk wins. Nobody could've won that fight.",
+  "again": "Try again",
+  "on": "Continue",
+  "skip": "Skip battle",
+  "skipped": "Battle skipped. Wren and the guild finish off the snail.",
+  "foe": {
+   "snail": "The Giant Snail",
+   "pvp": "Grimtusk",
+   "pvp_ally": "Grimtusk"
+  },
+  "hit": {
+   "snail": "The snail hits Juniper for",
+   "pvp": "Grimtusk hits Juniper for",
+   "pvp_ally": "Grimtusk hits Juniper for"
+  },
+  "helper": {
+   "chromatic_blast": "Mothwick's level 42 Chromatic Blast hits Grimtusk for"
+  },
+  "won_blast": "Mothwick's Chromatic Blast took Grimtusk down in one hit. Juniper keeps her gear.",
+  "level": "Level",
+  "helper_name": {
+   "mothwick": "Mothwick"
+  }
+ },
+ "helpers": {
+  "_about": "A player who fights beside Juniper once (T11). `opens_with` is the ability used before the first turn.",
+  "mothwick": {
+   "level": 42,
+   "opens_with": "chromatic_blast"
+  }
+ }
+}

@@ -1,0 +1,491 @@
+{
+ "_about": "Puddleglen's props for the places (data/views.json), in the characters' units. Written by tools/world/make_world.py; never edit by hand. The Thornwilds is the asset agent's pvp_area, in data/cast.json.",
+ "models": {
+  "pine": {
+   "name": "pine",
+   "kind": "prop",
+   "about": "A pine: a trunk and two cones.",
+   "height": 540,
+   "pivots": {},
+   "parts": [
+    {
+     "name": "trunk",
+     "mesh": "cyl",
+     "at": [
+      0,
+      60,
+      0
+     ],
+     "size": [
+      40,
+      120,
+      40
+     ],
+     "color": "pgBrown"
+    },
+    {
+     "name": "low",
+     "mesh": "cone",
+     "at": [
+      0,
+      260,
+      0
+     ],
+     "size": [
+      260,
+      300,
+      260
+     ],
+     "color": "pgPine"
+    },
+    {
+     "name": "high",
+     "mesh": "cone",
+     "at": [
+      0,
+      420,
+      0
+     ],
+     "size": [
+      180,
+      240,
+      180
+     ],
+     "color": "pgPine"
+    }
+   ],
+   "poses": [
+    "idle"
+   ]
+  },
+  "tree": {
+   "name": "tree",
+   "kind": "prop",
+   "about": "A round tree.",
+   "height": 430,
+   "pivots": {},
+   "parts": [
+    {
+     "name": "trunk",
+     "mesh": "cyl",
+     "at": [
+      0,
+      90,
+      0
+     ],
+     "size": [
+      50,
+      180,
+      50
+     ],
+     "color": "pgBrown"
+    },
+    {
+     "name": "crown",
+     "mesh": "sphere",
+     "at": [
+      0,
+      300,
+      0
+     ],
+     "size": [
+      300,
+      260,
+      300
+     ],
+     "color": "pgLeaf"
+    }
+   ],
+   "poses": [
+    "idle"
+   ]
+  },
+  "tower": {
+   "name": "tower",
+   "kind": "prop",
+   "about": "A castle tower with a pointed roof.",
+   "height": 960,
+   "pivots": {},
+   "parts": [
+    {
+     "name": "body",
+     "mesh": "cyl",
+     "at": [
+      0,
+      350,
+      0
+     ],
+     "size": [
+      300,
+      700,
+      300
+     ],
+     "color": "pgStone"
+    },
+    {
+     "name": "roof",
+     "mesh": "cone",
+     "at": [
+      0,
+      830,
+      0
+     ],
+     "size": [
+      360,
+      260,
+      360
+     ],
+     "color": "pgRoof"
+    },
+    {
+     "name": "door",
+     "mesh": "cube",
+     "at": [
+      150,
+      70,
+      0
+     ],
+     "size": [
+      10,
+      140,
+      80
+     ],
+     "color": "pgBrownDark"
+    }
+   ],
+   "poses": [
+    "idle"
+   ]
+  },
+  "wall": {
+   "name": "wall",
+   "kind": "prop",
+   "about": "A stretch of castle wall.",
+   "height": 400,
+   "pivots": {},
+   "parts": [
+    {
+     "name": "body",
+     "mesh": "cube",
+     "at": [
+      0,
+      180,
+      0
+     ],
+     "size": [
+      80,
+      360,
+      900
+     ],
+     "color": "pgStone"
+    },
+    {
+     "name": "top",
+     "mesh": "cube",
+     "at": [
+      0,
+      380,
+      0
+     ],
+     "size": [
+      100,
+      40,
+      920
+     ],
+     "color": "pgStoneDark"
+    }
+   ],
+   "poses": [
+    "idle"
+   ]
+  },
+  "stone": {
+   "name": "stone",
+   "kind": "prop",
+   "about": "A standing stone.",
+   "height": 220,
+   "pivots": {},
+   "parts": [
+    {
+     "name": "body",
+     "mesh": "cube",
+     "at": [
+      0,
+      110,
+      0
+     ],
+     "size": [
+      70,
+      220,
+      90
+     ],
+     "color": "pgStoneDark"
+    }
+   ],
+   "poses": [
+    "idle"
+   ]
+  },
+  "rock": {
+   "name": "rock",
+   "kind": "prop",
+   "about": "A low rock.",
+   "height": 70,
+   "pivots": {},
+   "parts": [
+    {
+     "name": "body",
+     "mesh": "sphere",
+     "at": [
+      0,
+      30,
+      0
+     ],
+     "size": [
+      160,
+      70,
+      130
+     ],
+     "color": "pgStone"
+    }
+   ],
+   "poses": [
+    "idle"
+   ]
+  },
+  "bush": {
+   "name": "bush",
+   "kind": "prop",
+   "about": "A round bush.",
+   "height": 110,
+   "pivots": {},
+   "parts": [
+    {
+     "name": "body",
+     "mesh": "sphere",
+     "at": [
+      0,
+      50,
+      0
+     ],
+     "size": [
+      160,
+      110,
+      160
+     ],
+     "color": "pgLeaf"
+    }
+   ],
+   "poses": [
+    "idle"
+   ]
+  },
+  "mushroom": {
+   "name": "mushroom",
+   "kind": "prop",
+   "about": "A big red mushroom.",
+   "height": 120,
+   "pivots": {},
+   "parts": [
+    {
+     "name": "stalk",
+     "mesh": "cyl",
+     "at": [
+      0,
+      40,
+      0
+     ],
+     "size": [
+      36,
+      80,
+      36
+     ],
+     "color": "pgCream"
+    },
+    {
+     "name": "cap",
+     "mesh": "sphere",
+     "at": [
+      0,
+      85,
+      0
+     ],
+     "size": [
+      110,
+      60,
+      110
+     ],
+     "color": "pgMushroom"
+    }
+   ],
+   "poses": [
+    "idle"
+   ]
+  },
+  "pond": {
+   "name": "pond",
+   "kind": "prop",
+   "about": "A flat pond.",
+   "height": 4,
+   "pivots": {},
+   "parts": [
+    {
+     "name": "water",
+     "mesh": "cyl",
+     "at": [
+      0,
+      2,
+      0
+     ],
+     "size": [
+      700,
+      4,
+      500
+     ],
+     "color": "pgWater"
+    }
+   ],
+   "poses": [
+    "idle"
+   ]
+  },
+  "lily": {
+   "name": "lily",
+   "kind": "prop",
+   "about": "A lily pad.",
+   "height": 6,
+   "pivots": {},
+   "parts": [
+    {
+     "name": "pad",
+     "mesh": "cyl",
+     "at": [
+      0,
+      5,
+      0
+     ],
+     "size": [
+      90,
+      4,
+      90
+     ],
+     "color": "pgLeaf"
+    }
+   ],
+   "poses": [
+    "idle"
+   ]
+  },
+  "path": {
+   "name": "path",
+   "kind": "prop",
+   "about": "A dirt path.",
+   "height": 2,
+   "pivots": {},
+   "parts": [
+    {
+     "name": "dirt",
+     "mesh": "cube",
+     "at": [
+      0,
+      1,
+      0
+     ],
+     "size": [
+      1600,
+      2,
+      260
+     ],
+     "color": "pgDirt"
+    }
+   ],
+   "poses": [
+    "idle"
+   ]
+  },
+  "sign": {
+   "name": "sign",
+   "kind": "prop",
+   "about": "A wooden warning sign.",
+   "height": 190,
+   "pivots": {},
+   "parts": [
+    {
+     "name": "post",
+     "mesh": "cyl",
+     "at": [
+      0,
+      70,
+      0
+     ],
+     "size": [
+      14,
+      140,
+      14
+     ],
+     "color": "pgBrownDark"
+    },
+    {
+     "name": "board",
+     "mesh": "cube",
+     "at": [
+      0,
+      150,
+      0
+     ],
+     "size": [
+      10,
+      70,
+      150
+     ],
+     "color": "pgCream"
+    }
+   ],
+   "poses": [
+    "idle"
+   ]
+  },
+  "mailbox": {
+   "name": "mailbox",
+   "kind": "prop",
+   "about": "A mailbox on a post.",
+   "height": 140,
+   "pivots": {},
+   "parts": [
+    {
+     "name": "post",
+     "mesh": "cyl",
+     "at": [
+      0,
+      50,
+      0
+     ],
+     "size": [
+      14,
+      100,
+      14
+     ],
+     "color": "pgBrownDark"
+    },
+    {
+     "name": "box",
+     "mesh": "cube",
+     "at": [
+      0,
+      115,
+      0
+     ],
+     "size": [
+      70,
+      40,
+      40
+     ],
+     "color": "pgRed"
+    }
+   ],
+   "poses": [
+    "idle"
+   ]
+  }
+ }
+}
