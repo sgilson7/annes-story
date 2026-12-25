@@ -1,0 +1,382 @@
+/* Anne's Story. The stage is 16:9 and letterboxed; three canvases fill it
+   (the room, Puddleglen in the glass, the keyboard and hands), and the
+   widgets sit where the core places them: Puddleglen's own windows in the
+   glass, the phone's screen on the phone, Anne's notes on the desk (T10).
+   Colours come from the room's palette (styles/sam-comm) and Puddleglen's
+   (styles/puddleglen). Sizes and times here are presentation only. */
+:root {
+  --ink: #261650;
+  --paper: #fff3d6;
+  --muted: #543c54;
+  --accent: #e7393a;
+  --good: #a4ca76;
+  --bad: #e1776f;
+  --gold: #f2d88c;
+  --game: #20384a;
+  --game-ink: #f4f1e4;
+  --game-edge: #7fb4a0;
+  touch-action: manipulation;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { height: 100%; margin: 0; background: #261650; color: var(--ink); }
+body { font: 1rem/1.35 system-ui, sans-serif; display: grid; place-items: center; overflow: hidden; }
+#stage {
+  position: relative;
+  width: min(100vw, calc(100vh * 16 / 9));
+  height: min(100vh, calc(100vw * 9 / 16));
+  font-size: max(18px, min(1.6vw, 2.85vh));
+  overflow: hidden;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.layer { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#world { touch-action: none; }
+/* T14: one drawing path shows at a time */
+#stage[data-path="gl"] #room, #stage[data-path="gl"] #world, #stage[data-path="gl"] #front { display: none; }
+#stage:not([data-path="gl"]) #gl { display: none; }
+#cast { position: absolute; inset: 0; pointer-events: none; }
+.castbox { position: absolute; }
+#widgets { position: absolute; inset: 0; pointer-events: none; }
+#bar {
+  position: absolute; left: 0; right: 0; top: 0;
+  display: flex; gap: 1em; align-items: center;
+  padding: 0.25em 0.8em; background: rgba(38, 22, 80, 0.86); color: var(--paper);
+  font-size: 0.8em;
+}
+#bar-title { font-weight: 700; }
+#bar-scene { flex: 1; opacity: 0.9; }
+#settings { display: flex; gap: 0.4em; }
+button {
+  font: inherit; color: var(--ink); background: var(--paper);
+  border: 0.12em solid var(--ink); border-radius: 0.5em;
+  padding: 0.3em 0.6em; min-height: 44px; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 0.5em; text-align: left;
+}
+button:hover:not(:disabled) { background: var(--gold); }
+button:focus-visible { outline: 0.2em solid #f2a33a; outline-offset: 0.12em; }
+/* T45: a window takes the focus only so Enter reaches its button; it isn't a
+   control, so it never shows a ring (one showed after a click on a setting
+   and then Enter). Its buttons keep theirs. */
+.widget:focus-visible { outline: none; }
+button:disabled { opacity: 0.55; cursor: default; }
+kbd {
+  font: 700 0.85em system-ui, sans-serif; border: 0.1em solid currentColor; border-radius: 0.3em;
+  padding: 0 0.35em; min-width: 1.6em; text-align: center; flex: none;
+}
+.setting { font-size: 0.85em; min-height: 32px; padding: 0.1em 0.5em; }
+#hint {
+  position: absolute; right: 1%; bottom: 0.4%; margin: 0; font-size: 0.65em;
+  color: var(--paper); text-shadow: 0 0 0.3em var(--ink);
+}
+#message { position: absolute; left: 1%; top: 6%; margin: 0; color: var(--accent); background: var(--paper); }
+#message:empty { display: none; }
+
+/* ---------------------------------------------------------------- widgets */
+.widget {
+  position: absolute; pointer-events: auto; overflow: hidden;
+  display: flex; flex-direction: column;
+  font-size: 0.74em; line-height: 1.3;
+  border-radius: 0.6em; box-shadow: 0 0.25em 0.6em rgba(0, 0, 0, 0.35);
+}
+/* T11: windows ease in once the picture settles, and ease out before it
+   moves (#leaving holds the old ones for the core's leave_ms). Live widgets
+   (a friend's chat, the hearts bars, the blast) play while the picture
+   moves, each step on a delay the core sends; .skip jumps to the end. */
+#widgets, #leaving { position: absolute; inset: 0; pointer-events: none; }
+#leaving > * { animation: leave var(--leave) ease-in-out both; pointer-events: none !important; }
+@keyframes leave { from { opacity: 1; transform: none; } to { opacity: 0; transform: scale(0.97); } }
+#stage[data-settled="false"][data-motion="on"] #widgets .widget:not(.live) { visibility: hidden; }
+#stage[data-settled="true"][data-motion="on"] #widgets .widget:not(.live) { animation: pop 300ms ease-in-out both; }
+#stage[data-settled="true"][data-motion="on"] #widgets .widget.note { animation: slide 360ms ease-in-out both; }
+#widgets .widget.live { animation: pop 300ms ease-in-out both; }
+#stage.skip .live, #stage.skip .live *, #stage[data-motion="off"] .live, #stage[data-motion="off"] .live * { animation-delay: 0s !important; animation-duration: 1ms !important; }
+@keyframes pop { from { opacity: 0; transform: scale(0.94); } to { opacity: 1; transform: none; } }
+@keyframes appear { from { opacity: 0; } to { opacity: 1; } }
+@keyframes vanish { from { opacity: 1; } to { opacity: 0; } }
+@keyframes slide { from { opacity: 0; transform: translateY(1.5em); } to { opacity: 1; transform: none; } }
+#stage.fade .layer, #stage.fade #widgets .widget { animation: fade 240ms ease-in-out both; }
+/* T14: on the simple path the room's camera cuts; only the picture fades,
+   and the windows ease in as they do after a move */
+#stage.cut .layer { animation: fade 240ms ease-in-out both; }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+.widget .label { font-size: 0.82em; font-weight: 700; padding: 0.25em 0.8em; letter-spacing: 0.02em; }
+.widget .body { padding: 0.4em 0.8em 0.2em; flex: none; }
+.widget .choices, .widget .actions { flex: none; }
+.widget h2 { font-size: 1.2em; margin: 0 0 0.25em; display: flex; align-items: center; gap: 0.4em; }
+.widget p { margin: 0 0 0.35em; }
+.widget .from { font-weight: 700; margin-bottom: 0.1em; }
+.widget .picked { font-style: italic; opacity: 0.85; }
+.widget .aside { border-left: 0.25em solid currentColor; padding-left: 0.5em; margin: 0.3em 0; opacity: 0.95; }
+.widget .money, .widget .how-heading { font-weight: 700; }
+.widget .foot { font-size: 0.95em; opacity: 0.85; }
+.widget ul { margin: 0 0 0.35em; padding-left: 1.1em; }
+.widget .choices { display: flex; flex-direction: column; gap: 0.3em; padding: 0.2em 0.8em 0.5em; }
+.widget .choice { width: 100%; font-size: 0.95em; padding: 0.25em 0.5em; }
+.widget .actions { display: flex; gap: 0.5em; justify-content: flex-end; padding: 0.2em 0.8em 0.55em; }
+.mark { display: inline-grid; place-items: center; width: 1.35em; height: 1.35em; border-radius: 50%; border: 0.12em solid currentColor; flex: none; }
+.mark.tick { background: var(--good); color: var(--ink); }
+.mark.tick::after { content: "\2713"; font-weight: 700; }
+.mark.cross { background: var(--bad); color: var(--ink); }
+.mark.cross::after { content: "\2715"; font-weight: 700; }
+
+/* Puddleglen's own interface: dark panels with a mossy edge */
+.widget.window, .widget.bubble, .widget.chat, .widget.hotbar {
+  background: rgba(32, 56, 74, 0.94); color: var(--game-ink); border: 0.14em solid var(--game-edge);
+}
+.widget.window .label, .widget.bubble .label { background: var(--game-edge); color: var(--game); }
+.widget.window button, .widget.bubble button, .widget.hotbar button { background: #f4f1e4; color: var(--game); border-color: var(--game-edge); }
+.widget.window button:hover, .widget.bubble button:hover { background: var(--gold); }
+.widget.bubble { font-size: 0.72em; }
+.widget.bubble .body { display: flex; gap: 0.5em; align-items: baseline; flex-wrap: wrap; }
+.widget.bubble .from::after { content: ":"; }
+.widget.bubble .actions { padding-top: 0; }
+.skin-mail .body { background: #f6ecd2; color: var(--ink); margin: 0.4em 0.6em; border-radius: 0.3em; }
+.skin-chat .text { background: #e9f3ee; color: var(--game); border-radius: 0.8em 0.8em 0.8em 0.2em; padding: 0.3em 0.6em; display: inline-block; }
+.skin-trade .text::before { content: "\201C"; } .skin-trade .text::after { content: "\201D"; }
+.skin-network, .skin-popup { background: #f3f3f1 !important; color: #222 !important; border-color: #888 !important; }
+.skin-network .label, .skin-popup .label { background: #ddd !important; color: #222 !important; }
+.skin-network button, .skin-popup button { background: #fff !important; color: #222 !important; border-color: #888 !important; }
+.skin-phone { background: #121a22 !important; border: 0.35em solid #0b0f14 !important; border-radius: 1.1em; color: #f4f1e4 !important; }
+.skin-phone .label { background: #5fbf8f !important; color: #0b0f14 !important; text-align: center; }
+.skin-phone button { background: #e9f3ee !important; color: #0b0f14 !important; }
+.skin-title, .skin-debrief, .skin-ending { background: rgba(255, 243, 214, 0.97) !important; color: var(--ink) !important; border-color: var(--ink) !important; }
+.skin-title .label, .skin-debrief .label, .skin-ending .label { background: var(--ink) !important; color: var(--paper) !important; }
+.skin-title button, .skin-debrief button, .skin-ending button { background: #fff !important; color: var(--ink) !important; border-color: var(--ink) !important; }
+/* round 7 (T37): the title is a main menu over the room, not a card: the
+   game's name as a logo in its own gold and ink outline, one line, one big
+   Play button, and the privacy line small at the foot */
+.widget.menu { height: 78%; justify-content: center; align-items: center; text-align: center; overflow: visible;
+  box-shadow: none; border-radius: 0; font-size: 1em;
+  background: radial-gradient(closest-side, rgba(38, 22, 80, 0.62), rgba(38, 22, 80, 0.38) 60%, rgba(38, 22, 80, 0)); }
+.widget.menu .body { display: contents; }
+.widget.menu h2 { display: block; font-size: 3.6em; line-height: 1.05; font-weight: 900; margin: 0 0 0.3em;
+  color: var(--gold); -webkit-text-stroke: 0.07em var(--ink); paint-order: stroke fill;
+  text-shadow: 0 0.09em 0 var(--ink), 0 0.16em 0.3em rgba(0, 0, 0, 0.4); transform: rotate(-2deg); }
+.widget.menu .text { font-size: 1.3em; font-weight: 700; color: var(--paper); margin: 0 1em 1.1em;
+  text-shadow: 0 0.06em 0 var(--ink), 0 0 0.4em var(--ink); }
+.widget.menu .actions { order: 1; justify-content: center; padding: 0; }
+.widget.menu .actions button { font-size: 1.5em; font-weight: 800; padding: 0.35em 1.6em; min-height: 2.4em;
+  background: var(--gold); color: var(--ink); border: 0.12em solid var(--ink); border-radius: 0.6em;
+  box-shadow: 0 0.18em 0 var(--ink); }
+.widget.menu .actions button:hover { background: var(--paper); }
+.widget.menu .actions button:focus-visible { outline: 0.16em solid var(--paper); outline-offset: 0.18em; }
+.widget.menu .foot { order: 2; font-size: 0.8em; color: var(--paper); margin: 1.6em 0 0; opacity: 0.9; text-shadow: 0 0 0.3em var(--ink); }
+#stage[data-settled="true"][data-motion="on"] #widgets .widget.menu h2 { animation: logo 520ms ease-out both; }
+@keyframes logo { from { opacity: 0; transform: rotate(-2deg) scale(0.8); } to { opacity: 1; transform: rotate(-2deg); } }
+/* T40: the scenario, after Play, in the menu's style: a headline and
+   short lines, then Start */
+.widget.menu.skin-scenario h2 { font-size: 3em; }
+.widget.menu .points { list-style: none; padding: 0; margin: 0 1em 1.2em; font-size: 1.3em; font-weight: 700;
+  color: var(--paper); text-shadow: 0 0.06em 0 var(--ink), 0 0 0.4em var(--ink); }
+.widget.menu .points li { margin: 0 0 0.35em; text-wrap: balance; }
+/* T43: Puddleglen's sign-in is its own launcher filling Anne's monitor: a
+   framed backdrop with the game's logo and a short news panel, the world
+   showing through on the right, and the sign-in's panels in the right-hand
+   column. Puddleglen's own palette (styles/puddleglen): pine, amber, ink. */
+.widget.launcher { pointer-events: none; font-size: 1em; container-type: size; border-radius: 0.3em; overflow: hidden;
+  box-shadow: inset 0 0 0 0.28em #26323c, inset 0 0 0 0.42em #e7b43c, inset 0 0 2.4em rgba(13, 32, 22, 0.9);
+  background:
+    linear-gradient(100deg, rgba(20, 52, 32, 0.9) 0%, rgba(20, 52, 32, 0.66) 40%, rgba(20, 52, 32, 0.12) 56%, rgba(20, 52, 32, 0.4) 100%),
+    linear-gradient(to top, rgba(20, 52, 32, 0.6), rgba(20, 52, 32, 0) 40%); }
+.widget.launcher .body { display: flex; flex-direction: column; height: 100%; width: 52%; padding: 1em 1.3em 1.1em; }
+.widget.launcher h2 { display: block; font-size: min(3.3em, 6.2cqw); line-height: 1; font-weight: 900; margin: 0.1em 0 0;
+  color: #c6e88a; -webkit-text-stroke: 0.07em #26323c; paint-order: stroke fill; letter-spacing: 0.01em;
+  text-shadow: 0 0.08em 0 #26323c, 0 0.1em 0 #e7b43c, 0 0.2em 0.35em rgba(0, 0, 0, 0.5); }
+.widget.launcher .news { margin-top: 0.9em; max-width: 20em; font-size: 0.78em; color: #f4f1e4;
+  background: rgba(22, 36, 44, 0.88); border: 0.12em solid #e7b43c; border-radius: 0.5em; padding: 0.4em 0.8em 0.2em; }
+.widget.launcher .news-heading { margin: 0 0 0.2em; font-weight: 800; color: #e7b43c; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.92em; }
+.widget.launcher .news-lines { margin: 0 0 0.3em; padding-left: 1em; }
+/* T46: before the sign-in, behind the menu, the launcher shows only its
+   frame and its picture */
+.widget.launcher.skin-bare { box-shadow: inset 0 0 0 0.28em #26323c, inset 0 0 0 0.42em #e7b43c, inset 0 0 2.4em rgba(13, 32, 22, 0.9);
+  background: linear-gradient(to top, rgba(20, 52, 32, 0.55), rgba(20, 52, 32, 0.1) 60%); }
+/* T46: the Wi-Fi tray at the top right of Anne's screen; the symbol is three
+   arcs in a wedge, red with an X while the Wi-Fi is down */
+.widget.tray { flex-direction: row; justify-content: flex-end; align-items: flex-start; overflow: visible;
+  background: none; box-shadow: none; font-size: 0.74em; pointer-events: auto; padding: 0; }
+.widget.tray > .wifi { margin: 0; padding: 0; height: 100%; width: auto; aspect-ratio: 4 / 3; box-sizing: border-box;
+  background-color: rgba(38, 22, 80, 0.72); border-radius: 18%; }
+.widget.tray > .wifi::before { inset: 16% 14%; }
+.widget.tray > .wifi.lost::after { right: 4%; bottom: 4%; width: 42%; height: auto; aspect-ratio: 1; }
+.wifi { display: inline-block; position: relative; width: 1.5em; height: 1.1em; color: #fff3d6; flex: none; }
+.wifi::before { content: ""; position: absolute; inset: 0;
+  background: radial-gradient(circle at 50% 100%, currentColor 0 14%, transparent 14% 32%, currentColor 32% 48%, transparent 48% 66%, currentColor 66% 82%, transparent 82%);
+  clip-path: polygon(50% 100%, 0 12%, 0 0, 100% 0, 100% 12%); }
+.wifi.lost { color: #ff5a4e; }
+.wifi.lost::after { content: ""; position: absolute; right: -0.25em; bottom: -0.15em; width: 0.75em; height: 0.75em; border-radius: 50%;
+  background: linear-gradient(45deg, transparent 40%, #fff 40% 60%, transparent 60%), linear-gradient(-45deg, transparent 40%, #fff 40% 60%, transparent 60%), #d2261b; }
+/* after a reply, the symbol turns back when the connection's line comes in */
+.wifi.lost.mend { animation: mend 0s linear var(--mend) both; }
+.wifi.lost.mend::after { animation: vanish 0s linear var(--mend) both; }
+@keyframes mend { from { color: #ff5a4e; } to { color: #fff3d6; } }
+/* T48: as the drop begins, the symbol is plain for a beat, then goes red;
+   the beat starts when the picture has settled and the windows show */
+#stage[data-settled="true"] .wifi.lost.lose { animation: lose 0s linear var(--lose) both; }
+#stage[data-settled="true"] .wifi.lost.lose::after { animation: appear 0s linear var(--lose) both; }
+@keyframes lose { from { color: #fff3d6; } to { color: #ff5a4e; } }
+#stage.skip .wifi.lose, #stage.skip .wifi.lose::after, #stage[data-motion="off"] .wifi.lose, #stage[data-motion="off"] .wifi.lose::after { animation-delay: 0s !important; }
+#stage.skip .wifi.mend, #stage.skip .wifi.mend::after, #stage[data-motion="off"] .wifi.mend, #stage[data-motion="off"] .wifi.mend::after { animation-delay: 0s !important; }
+.widget.tray .wifi-button { display: flex; align-items: center; gap: 0.45em; font-weight: 700; padding: 0.3em 0.7em;
+  background: rgba(38, 22, 80, 0.9); color: #fff3d6; border-color: #ff5a4e; box-shadow: 0 0.15em 0.4em rgba(0, 0, 0, 0.4); }
+.widget.tray .wifi-button kbd { color: var(--ink); background: var(--paper); }
+.widget.tray .wifi-button:hover { background: #3d2a73; }
+/* the Wi-Fi menu: the computer's own, dropping down from the tray */
+.widget.skin-netmenu .choice { display: flex; align-items: center; gap: 0.5em; text-align: left; }
+.widget.skin-network .choice .tag { margin-left: auto; opacity: 0.7; font-style: italic; }
+.widget.skin-signin { font-size: 0.84em; background: rgba(22, 36, 44, 0.96); border: 0.16em solid #e7b43c; border-radius: 0.6em; }
+.widget.skin-signin .label { background: #e7b43c; color: #26323c; }
+.widget.bubble.skin-signin .body { display: block; }
+.widget .fields { margin: 0.4em 0 0.3em; display: grid; gap: 0.4em; }
+.widget .field dt { font-size: 0.8em; font-weight: 700; opacity: 0.85; }
+.widget .field dd { margin: 0.12em 0 0; padding: 0.3em 0.6em; border-radius: 0.3em; font-weight: 700;
+  background: #f4f1e4; color: #26323c; border: 0.1em solid #7d8b98; }
+.widget.bubble.skin-signin .actions { padding: 0.3em 0.8em 0.8em; }
+.widget.bubble.skin-signin .actions button { flex: 1; justify-content: center; text-align: center; gap: 0.4em; font-size: 1.05em; font-weight: 800;
+  background: #e7b43c; color: #26323c; border: 0.12em solid #26323c; box-shadow: 0 0.16em 0 #26323c; }
+.widget.bubble.skin-signin .actions button:hover { background: #f4f1e4; }
+.widget.bubble.skin-signin .actions button:focus-visible { outline: 0.18em solid #f4f1e4; outline-offset: 0.16em; }
+/* T45: Puddleglen's character select, in the launcher's frame: Anne's
+   characters down the left (she has one), her model standing in the world
+   behind, her name plate and one big button under it */
+.widget.charselect { font-size: 1em; border-radius: 0.3em; display: grid; padding: 1em 1.3em 1.1em; column-gap: 1em;
+  grid-template-columns: minmax(0, 34%) 1fr; grid-template-rows: auto auto 1fr auto auto;
+  box-shadow: inset 0 0 0 0.28em #26323c, inset 0 0 0 0.42em #e7b43c, inset 0 0 2.4em rgba(13, 32, 22, 0.9);
+  background: linear-gradient(100deg, rgba(20, 52, 32, 0.9) 0%, rgba(20, 52, 32, 0.6) 30%, rgba(20, 52, 32, 0.05) 46%, rgba(20, 52, 32, 0.05) 80%, rgba(20, 52, 32, 0.4) 100%),
+    linear-gradient(to top, rgba(20, 52, 32, 0.75), rgba(20, 52, 32, 0) 35%); }
+.widget.charselect .body { display: contents; }
+.widget.charselect h2 { grid-column: 1; grid-row: 1; display: block; font-size: 1.5em; font-weight: 900; color: #c6e88a; margin: 0.2em 0 0.4em;
+  -webkit-text-stroke: 0.05em #26323c; paint-order: stroke fill; text-shadow: 0 0.08em 0 #26323c; }
+.widget.charselect .slots { grid-column: 1; grid-row: 2; list-style: none; padding: 0; margin: 0; }
+.widget.charselect .slot { display: flex; flex-direction: column; padding: 0.45em 0.7em; border-radius: 0.5em; color: #f4f1e4;
+  background: rgba(22, 36, 44, 0.9); border: 0.12em solid #7d8b98; }
+.widget.charselect .slot.chosen { border: 0.16em solid #e7b43c; box-shadow: 0 0 0.6em rgba(231, 180, 60, 0.55); }
+.widget.charselect .slot-name { font-size: 1.1em; }
+.widget.charselect .slot-line { font-size: 0.8em; opacity: 0.9; }
+.widget.charselect .plate { grid-column: 2; grid-row: 4; justify-self: center; text-align: center; margin-bottom: 0.4em; }
+.widget.charselect .plate-name { margin: 0; font-size: 2em; font-weight: 900; line-height: 1.05; color: #f4f1e4;
+  -webkit-text-stroke: 0.05em #26323c; paint-order: stroke fill; text-shadow: 0 0.08em 0 #26323c, 0 0 0.4em rgba(0, 0, 0, 0.5); }
+.widget.charselect .plate-line { margin: 0; font-weight: 700; color: #e7b43c; text-shadow: 0 0.06em 0 #26323c, 0 0 0.4em #26323c; }
+.widget.charselect .actions { grid-column: 2; grid-row: 5; justify-content: center; padding: 0; }
+.widget.charselect .actions button { font-size: 1.15em; font-weight: 800; padding: 0.3em 1.4em;
+  background: #e7b43c; color: #26323c; border: 0.12em solid #26323c; box-shadow: 0 0.16em 0 #26323c; }
+.widget.charselect .actions button:hover { background: #f4f1e4; }
+.widget.charselect .actions button:focus-visible { outline: 0.18em solid #f4f1e4; outline-offset: 0.16em; }
+.skin-harsh { background: #f6d4cd !important; }
+.decisions { list-style: none; padding: 0 !important; display: grid; grid-template-columns: 1fr 1fr; gap: 0.15em 0.8em; font-size: 0.92em; }
+.decisions li { display: flex; gap: 0.35em; align-items: baseline; }
+.decisions b { flex: none; }
+
+/* Anne's note on the desk */
+.widget.note { background: #fff7c7; color: var(--ink); border: 0.12em solid #d9c46a; transform: rotate(-0.6deg); }
+.widget.note .label { color: var(--muted); }
+.widget.note.skin-good { background: #eaf5dc; }
+.widget.note.skin-mistake { background: #fbe1dc; }
+
+/* the battle (T11): small hearts bars over each fighter, in the world; the
+   moves along the bottom of the glass */
+.widget.hp { font-size: max(12px, 0.66em); padding: 0; border-radius: 0.4em; background: rgba(20, 30, 40, 0.78); color: #f4f1e4; border: 0.1em solid rgba(244, 241, 228, 0.5); box-shadow: none; }
+.widget.hp .body { padding: 0.1em 0.4em 0.15em; }
+.widget.hp p { margin: 0; line-height: 1.15; }
+.widget.hp .who { display: flex; justify-content: space-between; gap: 0.4em; }
+.widget.hp .level { color: #ffe28a; font-weight: 700; }
+.widget.hp .bar { display: block; height: 0.55em; margin: 0.1em 0; background: #543c54; border-radius: 0.3em; overflow: hidden; }
+.widget.hp .fill { display: block; height: 100%; width: var(--to); background: var(--good); animation: drop 500ms ease-in-out var(--at) both; }
+.widget.hp.skin-foe .fill { background: var(--bad); }
+@keyframes drop { from { width: var(--from); } to { width: var(--to); } }
+.widget.hp .count { font-size: max(12px, 0.95em); opacity: 0.9; display: grid; }
+.widget.hp .count > span { grid-area: 1 / 1; }
+.widget.hp .count .before { animation: vanish 1ms linear var(--at) forwards; }
+.widget.hp .count .after { animation: appear 1ms linear var(--at) both; }
+.widget.hp .tell { color: #ffe28a; font-weight: 700; margin-top: 0.1em; }
+.widget.hotbar { font-size: max(12px, 0.64em); top: auto; }
+.widget.hotbar .body { padding: 0.25em 0.5em; }
+.widget.hotbar .top { display: flex; gap: 0.8em; align-items: baseline; }
+.widget.hotbar .top p { margin: 0 0 0.2em; }
+.widget.hotbar .tell { flex: 1; color: #ffe28a; font-weight: 700; }
+.widget.hotbar .moves { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.25em; }
+.widget.hotbar .move { gap: 0.3em; padding: 0.1em 0.35em; min-height: 44px; }
+.widget.hotbar .move small { font-size: 1em; opacity: 0.8; }
+.widget.hotbar .end { display: flex; gap: 0.5em; align-items: center; margin-top: 0.25em; min-height: 1.4em; }
+.widget.hotbar .help, .widget.hotbar .result { flex: 1; margin: 0; }
+.widget.hotbar .result { font-weight: 700; }
+
+/* Mothwick's Chromatic Blast: colour gathers, a beam, a flash */
+svg.fx { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+svg.fx .orb { rx: 0; ry: 0; fill: #ffffff; filter: drop-shadow(0 0 6px #ff6bd6) drop-shadow(0 0 14px #6be1ff);
+  animation: charge calc(var(--release) - var(--charge)) ease-in var(--charge) both, vanish 300ms ease-in-out var(--release) forwards; }
+@keyframes charge { 0% { rx: 2px; ry: 4px; fill: #ff6b6b; } 25% { fill: #ffd36b; } 50% { fill: #6bff9e; } 75% { fill: #6bb8ff; } 100% { rx: 26px; ry: 46px; fill: #e06bff; } }
+svg.fx .beam { stroke: #fff; stroke-width: 10px; stroke-linecap: round; filter: drop-shadow(0 0 8px #ff6bd6) drop-shadow(0 0 16px #6be1ff); opacity: 0;
+  animation: appear 120ms ease-out var(--release) forwards, vanish 400ms ease-in-out var(--end) forwards; }
+svg.fx .flash { rx: 0; ry: 0; fill: #fff7c2; opacity: 0;
+  animation: flash 600ms ease-out var(--hit) both; }
+@keyframes flash { 0% { rx: 0; ry: 0; opacity: 0; } 1% { rx: 10px; ry: 18px; opacity: 1; } 100% { rx: 90px; ry: 160px; opacity: 0; } }
+
+/* a reply played out (T11, round 7): the friends list when Anne asks a
+   friend, then the chat, line by line */
+.widget.chat .body:has(> .list) { display: grid; grid-template-columns: 38% 1fr; gap: 0.6em; }
+.widget.chat .list { list-style: none; padding: 0; margin: 0; animation: appear 300ms ease-in-out var(--at) both; }
+.widget.chat .friend { display: flex; flex-wrap: wrap; gap: 0 0.4em; align-items: center; padding: 0.2em 0.35em; border-radius: 0.35em; }
+.widget.chat .friend small { opacity: 0.7; margin-left: auto; }
+.widget.chat .dot { width: 0.6em; height: 0.6em; border-radius: 50%; background: var(--good); }
+.widget.chat .picked { animation: pick 300ms ease-in-out var(--at) both; }
+@keyframes pick { from { background: transparent; } to { background: rgba(127, 180, 160, 0.45); } }
+.widget.chat .chat { display: flex; flex-direction: column; gap: 0.35em; animation: appear 300ms ease-in-out var(--at) both; }
+.widget.chat .to { font-weight: 700; margin: 0; }
+.widget.chat .msg { margin: 0; padding: 0.35em 0.6em; border-radius: 0.8em; max-width: 92%; animation: appear 300ms ease-out var(--at) both; }
+.widget.chat .msg .who { margin-right: 0.4em; }
+.widget.chat .msg .in { font-size: 0.85em; font-weight: 700; margin-right: 0.4em; opacity: 0.85; }
+.widget.chat .msg .in::before { content: "["; }
+.widget.chat .msg .in::after { content: "]"; }
+.widget.chat .mine { align-self: flex-end; background: #e9f3ee; color: var(--game); border-bottom-right-radius: 0.2em; }
+.widget.chat .word { animation: appear 120ms ease-out var(--at) both; }
+.widget.chat .sent { margin-left: 0.4em; animation: appear 200ms ease-out var(--at) both; }
+.widget.chat .typing { margin: 0; font-style: italic; opacity: 0.8; max-height: 2em; overflow: hidden; animation: appear 200ms ease-out var(--at) both, fold 150ms ease-in var(--until) forwards; }
+@keyframes fold { to { opacity: 0; max-height: 0; } }
+.widget.chat .theirs { align-self: flex-start; background: #f6ecd2; color: var(--ink); border-bottom-left-radius: 0.2em; }
+.widget.chat .game { align-self: stretch; max-width: none; font-style: italic; color: var(--game-edge); border-left: 0.2em solid var(--game-edge); border-radius: 0.2em; padding: 0.15em 0.5em; }
+
+/* round 7: Stop and think, in the verdict's palette (the Cyber Academy's
+   amber #f5b942 on its card #13203a); the mark and the words carry it,
+   not the colour alone */
+.widget .warn { background: #13203a; color: #e8f0ff; border: 0.15em solid #f5b942; border-radius: 0.45em; padding: 0.3em 0.6em; margin: 0.1em 0 0.45em; }
+.widget .warn p { margin: 0; }
+.widget .warn-head { display: flex; align-items: center; gap: 0.4em; color: #f5b942; font-size: 1.1em; }
+.widget .warn-mark { border: 0; width: auto; height: auto; color: #f5b942; }
+.widget .warn-mark::after { content: "\25B2"; font-size: 0.9em; }
+/* the banner is the lesson's, on the desk outside Puddleglen (AG-Q29), in the
+   Cyber Academy's big text */
+.widget.stop { box-shadow: none; border-radius: 0; font-size: 0.95em; }
+.widget.stop .body { padding: 0; }
+.widget.stop .warn { margin: 0; padding: 0.5em 0.8em; box-shadow: 0 0.25em 0.6em rgba(0, 0, 0, 0.35); }
+.widget.stop .warn-head { font-size: 1.25em; }
+
+/* round 7: the verdict, in the Cyber Academy's reveal style (its palette,
+   data/manim/theme.json in the Cyber Academy: card #13203a, ink #e8f0ff,
+   muted #9fb0cf, right #7ee0a0, phish #ff7a6b). The mark and the tag's
+   words carry the verdict as well as the colour (TONE 7). */
+.widget.verdict { background: #13203a; color: #e8f0ff; border: 0.18em solid #7ee0a0; border-radius: 0.7em; font-size: 0.85em; }
+.widget.verdict.skin-mistake { border-color: #ff7a6b; }
+.widget.verdict h2 { font-size: 1.9em; line-height: 1.1; color: #7ee0a0; margin: 0.15em 0 0.2em; }
+.widget.verdict.skin-mistake h2 { color: #ff7a6b; }
+.widget.verdict .tag { display: flex; align-items: center; gap: 0.45em; font-weight: 700; font-size: 1.1em; color: #6cc6ff; margin-bottom: 0.3em; }
+.widget.verdict.skin-mistake .tag { color: #ffb0a6; }
+.widget.verdict .tag .mark { width: 1.2em; height: 1.2em; color: #0b1426; }
+.widget.verdict .picked { color: #9fb0cf; }
+.widget.verdict .text { font-size: 1.05em; }
+.widget.verdict button { background: #e8f0ff; color: #0b1426; border-color: #e8f0ff; }
+#stage[data-settled="true"][data-motion="on"] #widgets .widget.verdict { animation: pop 360ms ease-in-out both; }
+
+/* the checkout and the saved card (T11) */
+.checkout { background: #f4f1e4; color: var(--game); border-radius: 0.4em; padding: 0.4em 0.6em; margin: 0.3em 0; }
+.checkout p { display: flex; justify-content: space-between; gap: 0.6em; margin: 0.15em 0; }
+.checkout .save { justify-content: flex-start; align-items: center; }
+.checkout .box { width: 1.1em; height: 1.1em; border: 0.12em solid var(--game); border-radius: 0.2em; display: inline-grid; place-items: center; flex: none; }
+.checkout .box.checked { background: var(--good); }
+.checkout .box.checked::after { content: "\2713"; font-weight: 700; }
+.widget .card { font-weight: 700; color: #ffe28a; }
+#bar-card { color: #ffe28a; font-weight: 700; }
+@media (pointer: coarse) {
+  kbd, #hint { display: none; }
+  button { min-height: 48px; }
+}
